@@ -1,0 +1,182 @@
+{
+ "pcb_sha256": "e26dd8993da1c1dd0441d1e1c102102c38fc55201d2f76fd17ef14fa1c1cf404",
+ "sch_sha256": "a915076b521d7a1c9dc41c04d9e430d88ee989d7f33fabb327cdf97aae2b0feb",
+ "pads": 461,
+ "tracks": 1009,
+ "vias": 172,
+ "pad_net_mismatches": [],
+ "shorts": [],
+ "open_nets": [],
+ "min_spacing_mm": {
+  "F.Cu": [
+   0.1643,
+   "/+3V3_RF",
+   "/CC1101_DCOUPL"
+  ],
+  "In1.Cu": [
+   0.2069,
+   "/GND",
+   "/USB_ACTIVE"
+  ],
+  "In2.Cu": [
+   0.1521,
+   "/VBUS_PROTECTED",
+   "/+3V3_USB"
+  ],
+  "B.Cu": [
+   0.1788,
+   "/VBUS_PROTECTED",
+   "/+3V3"
+  ]
+ },
+ "drill_edge_to_smd_pad": [
+  {
+   "pad": "U2.9",
+   "via": [
+    50.2,
+    20.55
+   ],
+   "drill": 0.2,
+   "gap_mm": 0.075
+  },
+  {
+   "pad": "C21.1",
+   "via": [
+    46.5,
+    18.9
+   ],
+   "drill": 0.2,
+   "gap_mm": -0.1
+  },
+  {
+   "pad": "C31.2",
+   "via": [
+    45.7218,
+    23.0053
+   ],
+   "drill": 0.3,
+   "gap_mm": -0.132
+  },
+  {
+   "pad": "C13.2",
+   "via": [
+    24,
+    9.975
+   ],
+   "drill": 0.3,
+   "gap_mm": -0.05
+  },
+  {
+   "pad": "U5.25",
+   "via": [
+    16,
+    19.4
+   ],
+   "drill": 0.2,
+   "gap_mm": -0.1
+  },
+  {
+   "pad": "R60.2",
+   "via": [
+    63.55,
+    20.75
+   ],
+   "drill": 0.3,
+   "gap_mm": 0.08
+  }
+ ],
+ "qfn_exposed_pad_grounding": {
+  "U2": {
+   "holes_in_pad": 9,
+   "nearest_outside_mm": []
+  },
+  "U3": {
+   "holes_in_pad": 0,
+   "nearest_outside_mm": [
+    1.34,
+    1.38
+   ]
+  },
+  "U4": {
+   "holes_in_pad": 0,
+   "nearest_outside_mm": [
+    1.38,
+    1.42,
+    1.53
+   ]
+  },
+  "U5": {
+   "holes_in_pad": 1,
+   "nearest_outside_mm": []
+  }
+ },
+ "schematic_bom": {
+  "would_export": 122,
+  "intended": 94,
+  "extra": [
+   "C43",
+   "C46",
+   "C48",
+   "C50",
+   "C51",
+   "C52",
+   "C53",
+   "C54",
+   "C8",
+   "D5",
+   "J3",
+   "PWR1",
+   "PWR2",
+   "PWR3",
+   "PWR4",
+   "PWR5",
+   "TP1",
+   "TP10",
+   "TP11",
+   "TP12",
+   "TP2",
+   "TP3",
+   "TP4",
+   "TP5",
+   "TP6",
+   "TP7",
+   "TP8",
+   "TP9"
+  ],
+  "missing": []
+ },
+ "c1_ground_to_u6_ground_mm": 6.88,
+ "radio_supply_paths": {
+  "U2.4-C21.1": {
+   "track_mm": 1.366,
+   "layer_changes": 0
+  },
+  "U2.9-C22.1": {
+   "track_mm": 7.204,
+   "layer_changes": 2
+  },
+  "U2.11-C23.1": {
+   "track_mm": 3.24,
+   "layer_changes": 0
+  },
+  "U2.14-C24.1": {
+   "track_mm": 2.699,
+   "layer_changes": 0
+  },
+  "U2.15-C25.1": {
+   "track_mm": 2.539,
+   "layer_changes": 0
+  },
+  "U2.18-C26.1": {
+   "track_mm": 2.611,
+   "layer_changes": 0
+  }
+ },
+ "rf_net_length_mm": {
+  "/RF_315_OUT": 7.98,
+  "/RF868_B": 11.6,
+  "/RF_COMBINED": 10.29,
+  "/RF_SMA": 10.92
+ },
+ "fiducials": 0
+}

@@ -1,7 +1,8 @@
 # From Rev A3 to five working boards
 
-**Next action · Claude reviews the public design and this plan, starting at 01.** The
-PCB is routed. All six reviews are pending. No hardware has been built or tested.
+**Next action · Codex takes [CL-01 to CL-09](reviews/ISSUES.md) as one A4 design branch.**
+Claude's [independent review](reviews/claude/A3-REVIEW.md) of A3 is done: do not order A3.
+All six human reviews are pending. No hardware has been built or tested.
 No contractor, spending or production release is authorized by this plan.
 
 The goal is **five assembled, programmed boards for personal use**. Each puts an
@@ -11,9 +12,25 @@ regulated **5 V USB wall charger or power bank**, without a computer. Keep
 computer access for setup, flashing and troubleshooting. The first acceptance
 test is receive-only. Transmit is a separate decision.
 
-[Start Claude](CLAUDE.md) · [Codex instructions](AGENTS.md) · [Design evidence](reviews/BASELINE.md) ·
+[Open issues](reviews/ISSUES.md) · [Start Claude](CLAUDE.md) · [Codex instructions](AGENTS.md) · [Design evidence](reviews/BASELINE.md) ·
 [Hiring and contact drafts](reviews/HIRING.md) · [Review scope](reviews/SCOPE.md) ·
 [Evaluate results](reviews/ACCEPTANCE.md) · [Bench record](reviews/BENCH.md)
+
+## Shorter path proposed by Claude · waiting for the owner
+
+The numbered plan below was sized for a product. This path reaches the same five boards
+with one small review and an early look at real hardware. Until the owner picks it, the
+plan below stands. The numbers show which steps each one replaces.
+
+1. **Fix.** Codex closes CL-01 to CL-09, publishes and freezes A4. *(02, 03)*
+2. **Recheck.** Claude reruns the independent checks. KiCad checks run in GitHub Actions. *(14, 15)*
+3. **Review.** One engineer covers [12 of the 36 checks](reviews/claude/A3-REVIEW.md#which-of-the-36-checks-to-buy) and one recheck. *(04–13)*
+4. **Build two.** Order two assembled boards. *(16–19)*
+5. **Prove them.** Test power, start-up and reception against the [proposed limits](reviews/claude/A3-REVIEW.md#proposed-pass-limits-for-each-board). Retune if needed. *(20–23)*
+6. **Build three.** Order the rest with the tuned values, then test all five. *(24)*
+
+Firmware (CL-12) starts now, alongside step 1. Posting, hiring and each order still need
+the owner's separate approval.
 
 ## What already exists
 
@@ -27,7 +44,7 @@ test is receive-only. Transmit is a separate decision.
 
 ## 1 · Choose the design to review
 
-- [ ] **01 Claude** · Read the brief and inspect the files at the pinned commit.
+- [x] **01 Claude** · Done 2026-12-24, [review](reviews/claude/A3-REVIEW.md) and [issues](reviews/ISSUES.md). Read the brief and inspect the files at the pinned commit.
       Report new blockers with file references, assumptions and disagreements.
       Verify the four band mappings and the three J4 positions. Flag inaccessible
       evidence explicitly. Draft the job and identify skills needed now.
