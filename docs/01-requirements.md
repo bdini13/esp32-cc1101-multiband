@@ -1,7 +1,7 @@
 # Rev A Requirements
 
-Status: initial requirements captured 2026-09-20; updated for A3 2026-09-26.
-These are target requirements, not assertions that the draft already satisfies them.
+Initial requirements captured 2026-09-20. Updated for the five personal
+prototypes on 2026-12-24. These are targets awaiting verification.
 
 ## Functional requirements
 
@@ -20,7 +20,13 @@ These are target requirements, not assertions that the draft already satisfies t
 
 ## Electrical requirements
 
-- USB input: nominal 5 V.
+- Daily use requires host-free operation on a verified regulated 5 V USB
+  wall charger or power bank. Check startup, sustained low load, restart
+  and bank shutoff over the agreed runtime. Use a computer for setup,
+  programming and troubleshooting. See the [commissioning record](../reviews/BENCH.md).
+- Ship J4 loose by default. After bridge setup, use AUTO 1–2 for computer
+  programming and EXT 2–3 only for a verified standalone 5 V source.
+  Disconnect power before changing J4. No second supply on J3.
 - Logic and radio rail: 3.3 V.
 - A3 uses AP63203 fixed 3.3 V buck, rated 2 A as an IC, not as a board.
   Actual board current is limited by USB source capability, voltage drop,
@@ -59,7 +65,9 @@ These are target requirements, not assertions that the draft already satisfies t
 
 ## Prototype quantity
 
-- Five assembled Rev A boards.
+- Five assembled and programmed personal prototypes. Verify power, boot,
+  programming and reception at 315, 433, 868 and 915 MHz on each unit.
+  Plan a first-article hold where available. Transmit testing stays separate.
 - Optional spare boards and band-appropriate antennas need a separately
   approved quote; no purchase is authorized by this requirements document.
 

@@ -1,6 +1,9 @@
 # A3 prototype engineering decisions
 
-Updated 2026-09-26. This is an engineering prototype, not a proven four-band
+Design checkpoint of 2026-09-26. See the [current review roadmap](../ROADMAP.md)
+and [host-free commissioning plan](../reviews/BENCH.md) for the five-unit build.
+
+This is an engineering prototype, not a proven four-band
 product. No board has been assembled or measured. Do not order historical A2
 files, mix A2 firmware with A3, or treat a clean DRC as RF qualification.
 
@@ -148,6 +151,8 @@ does not make an antenna broadband. No guaranteed range or sensitivity is claime
    board for shorts and polarity before powering all five.
 3. Configure/read back CP2102N with J4 open. Check USB enumeration, then AUTO
    power-up, suspend/resume, UART flashing and manual/automatic BOOT/RESET.
+   Unplug before moving J4. Test EXT 2–3 on the intended standalone regulated
+   5 V wall source and bank, including idle cutoff and restart without a host.
 4. Measure 3.3 V during startup and 0–500 mA load steps; check input current,
    fuse drop, regulator/inductor temperature and RF rail noise. Reject rail
    dips below the ESP32 module's 3.0 V minimum.

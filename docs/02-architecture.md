@@ -17,13 +17,15 @@ J4 ships open. Configure/read back a bus-powered 500 mA USB descriptor before
 using AUTO (1–2). EXT (2–3) needs a separately verified regulated 5 V source.
 There is no USB-PD negotiation, battery support or external-power source ORing.
 The buck's IC rating is not a board/USB current rating. High combined Wi-Fi/RF
-loads are not approved. USB suspend shuts down the main rail.
+loads are not approved. In AUTO, USB suspend shuts down the main rail.
+Daily operation requires verified standalone wall or power-bank operation
+in EXT. Disconnect power before moving the shunt.
 
 The RF rail passes through a ferrite and local bypass capacitors. CC1101
 DGUARD is supplied, not grounded. A 26 MHz four-pad crystal provides its clock;
 load capacitance and oscillator startup/frequency need bench verification.
 The refined diagonal placement meets both original distance targets and
-reduces the longest clock route to approximately 3.99 mm.
+has routed clock lengths of 4.299 and 3.994 mm.
 
 ## Radio path
 

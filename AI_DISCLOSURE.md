@@ -10,6 +10,12 @@ completed independent engineering review. An AI assistant or software check
 is not a substitute for a qualified electrical/RF engineer, fabricator review,
 physical measurements or compliance assessment.
 
+The [project workflow](CLAUDE.md) assigns review coordination and evidence
+auditing to Claude and implementation and reproducibility checks to Codex.
+Those assignments describe planned work. Attribute actual contributions in
+each handoff. Human reviewers and suppliers remain responsible for their
+own signed findings.
+
 ## What the evidence means
 
 - ERC/DRC reports describe configured checks at a recorded revision. They do
@@ -19,7 +25,7 @@ physical measurements or compliance assessment.
   may omit components with missing 3D models.
 - Manufacturer reference images are attributed, not AI-created project assets.
 - Partial routing is experimental and not approved for ordering.
-- No physical unit or measured four-band result exists at the A2 checkpoint.
+- No physical unit or measured four-band result exists at the A3 review checkpoint.
 
 Before fabrication or sale, independently review pin mappings, footprints,
 power/thermal budgets, USB/RF layout, source licenses and compliance. Record

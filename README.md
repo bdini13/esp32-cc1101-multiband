@@ -11,6 +11,11 @@ with one purpose-built PCB. The first intended build is **five assembled
 engineering prototypes**, after the pre-order checks are complete. Possible
 product sales are a future option, not a launch announcement.
 
+**Start with the [five-board roadmap](ROADMAP.md) and [Claude handoff](CLAUDE.md).**
+The [review kit](reviews/SCOPE.md) lists 36 checks, with [job and contact
+drafts](reviews/HIRING.md) and a [results worksheet](reviews/response.csv).
+Use the [pinned baseline](reviews/BASELINE.md) to identify the board under review.
+
 ## Current design
 
 ![A3 angled KiCad routed-board render, USB area left and SMA footprint right](output/routing-A3-3d.png)
@@ -140,7 +145,7 @@ Snapshot: **2026-09-26**, KiCad 10.0.6. Design-file checks, not lab results.
 | Fresh schematic / routed PCB comparison | Every numbered pad net, value and footprint name matches |
 | Layer constraints | No signal traces on In1; RF/clock top-only; documented USB crossover |
 | Candidate power routing | Main rails explicitly routed; 60 narrower branch/neck segments listed; critical copper paths quantitatively screened |
-| Parts selection | **94 / 94** populated positions have proposed exact parts; sourcing unapproved |
+| Parts selection | **94 / 94** fitted positions have proposed parts. Verify ordering codes, native BOM discrepancies and sourcing. |
 | Physical boards tested | **None** |
 
 Zero reported violations does not prove working or compliant hardware. A3's
@@ -156,21 +161,11 @@ configured before fitting J4, and full combined Wi-Fi/radio load is not approved
 
 ## Roadmap
 
-1. **Design capture — substantially complete:** schematic, placement, draft
-   BOM, local footprints, bring-up firmware and automated checks.
-2. **Prototype review — in progress:** routed connectivity and proposed parts
-   complete; crystal, power, mechanical, supplier and independent review open.
-3. **Five-board build — not ordered:** reviewed fabrication and assembly files,
-   then separately approved prototype procurement.
-4. **Bench and RF tuning — not started:** power/temperature, USB, crystal,
-   per-band matching, harmonics and receive performance.
-5. **Firmware/application — planned:** validated receive-first operation,
-   controlled band changes and deliberately configured regional limits.
-6. **Possible product — undecided:** hardware revision, compliance, enclosure,
-   test fixtures, sourcing, support and commercial terms.
-
-The [detailed roadmap](ROADMAP.md) uses acceptance criteria, not promised dates.
-There is no release date, sales price, preorder or claim of certification.
+The first milestone is an independent review of the routed candidate. The
+planned five boards must start on a verified regulated 5 V USB charger or
+power bank without a host. Keep all four bands and test each one separately.
+The [roadmap](ROADMAP.md) assigns the remaining steps through commissioning,
+first-unit acceptance and delivery. The order remains on hold.
 
 ## Open the project
 
