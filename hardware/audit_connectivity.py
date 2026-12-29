@@ -32,7 +32,10 @@ def compare(xml, pcb):
         for r,number in nets:
             if r==ref and number not in numbers: problems.append(ref+'.'+number+': missing pad')
     for ref in fps.keys()-comps.keys():
-        if not ref.startswith('MH'):problems.append(ref+': unexpected electrical footprint')
+        # Mounting holes and fiducials are board-only and must carry no net.
+        if (not ref.startswith(('MH','FID')) or
+                any(p.GetNumber() or p.GetNetname() for p in fps[ref].Pads())):
+            problems.append(ref+': unexpected electrical footprint')
     return problems
 
 if __name__=='__main__':

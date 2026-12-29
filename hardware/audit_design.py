@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Targeted regression checks; not a substitute for ERC/DRC or RF validation.
+"""Board-specific checks that ERC and DRC cannot make; not RF validation.
 
-Run with KiCad's bundled Python after regenerating schematic, XML, PCB and BOM.
-Checks the generated artifacts, not just the generator's intended assignments.
+Run with KiCad's bundled Python after changing the schematic, PCB or BOM.
+Checks the generated files, not just the generator's intended assignments.
 """
 import csv
 import argparse
@@ -18,12 +18,23 @@ HERE = Path(__file__).resolve().parent
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output',type=Path,default=HERE.parent/'reports/design-audit.json')
+    parser.add_argument('--metadata',type=Path,default=HERE/'design-revision.json')
+    parser.add_argument('--board',type=Path,help='Default: the board named in the design metadata')
+    parser.add_argument('--netlist',type=Path,default=HERE/'esp32-cc1101-multiband.xml',
+                        help='Fresh CLI-exported XML is required for release preflight')
+    parser.add_argument('--bom',type=Path,default=HERE/'bom.csv')
+    parser.add_argument('--output',type=Path,help='Optional JSON report')
     args=parser.parse_args()
-    root = ET.parse(HERE / "esp32-cc1101-multiband.xml").getroot()
-    board = pcbnew.LoadBoard(str(HERE / "A3-routing-candidate.kicad_pcb"))
-    placement = pcbnew.LoadBoard(str(HERE / "esp32-cc1101-multiband.kicad_pcb"))
-    footprints = {f.GetReference(): f for f in board.GetFootprints()}
+    metadata = json.loads(args.metadata.read_text())
+    if metadata.get('schema_version') != 1 or metadata.get('revision') != 'A5':
+        raise ValueError('These checks describe revision A5; update them with the design')
+    board_path = args.board or args.metadata.parent / metadata['board']
+    if not board_path.is_file():
+        raise ValueError('Board file is missing: ' + str(board_path))
+    root = ET.parse(args.netlist).getroot()
+    board = pcbnew.LoadBoard(str(board_path))
+    all_footprints = list(board.GetFootprints())
+    footprints = {f.GetReference(): f for f in all_footprints}
     comps = {c.attrib["ref"]: c for c in root.findall("components/comp")
              if c.findtext("footprint", "")}
     nets = {}
@@ -52,6 +63,12 @@ def main():
         bx, by = xy(b)
         return math.hypot(ax - bx, ay - by)
 
+    def value_is(ref, expected):
+        check(comps.get(ref) is not None and comps[ref].findtext('value') == expected,
+              f'{ref} value is {expected}')
+
+    check(len(footprints) == len(all_footprints), 'PCB references are unique')
+
     for pin in (4, 9, 11, 14, 15, 18):
         net_is("U2", pin, "+3V3_RF")
     for pin in (16, 19, 21):
@@ -64,6 +81,9 @@ def main():
     net_is("U5", 20, "UART_RX_USB")
     net_is("U5", 21, "UART_TX_USB")
     net_is("U5", 8, "USB_VBUS_SENSE")
+    net_is("U5", 14, "USB_STARTUP_CLAMP_GATE")
+    net_is("U5", 19, "AUTO_RTS_N")
+    net_is("U5", 23, "AUTO_DTR_N")
     for ref, p1, p2, value in (
         ("R5", "VBUS_PROTECTED", "USB_VBUS_SENSE", "22.1k 1%"),
         ("R6", "USB_VBUS_SENSE", "GND", "47.5k 1%"),
@@ -86,19 +106,70 @@ def main():
     check(comps["U6"].findtext("footprint") == "ESP32_CC1101_RF:Diodes_TSOT26",
           "Buck uses manufacturer TSOT26 land pattern")
     for ref, pins in {
-        'U7': {1:'VBUS_PROTECTED',2:'GND',3:'MAIN_POWER_EN',4:'POWER_SLEW',5:'VBUS_SWITCHED',6:'VBUS_SWITCHED'},
-        'U8': {1:'GND',2:'UART_TX_USB',3:'UART_RX_USB',4:'GND',5:'UART_TX_ESP',6:'UART_RX_ESP',7:'GND',8:'+3V3'},
+        'U7': {1:'VBUS_PROTECTED',2:'GND',3:'MAIN_POWER_EN',4:'POWER_SLEW',5:'MAIN_5V_SLEW',6:'MAIN_5V_SLEW'},
+        'U8': {1:'UART_TX_ESP',2:'GND',3:'+3V3_USB',4:'UART_RX_USB',5:'UART_TX_USB',6:'ESP_EN',7:'+3V3',8:'UART_RX_ESP'},
+        'U9': {1:'GND',2:'AUTO_DTR_N',3:'AUTO_RTS_MAIN_N',4:'GND',5:'AUTO_RTS_N',6:'AUTO_DTR_MAIN_N',7:'GND',8:'+3V3'},
+        'U10': {1:'MAIN_5V_SLEW',2:'GND',3:'VBUS_SWITCHED',4:'GND',5:'GND',6:'VBUS_SWITCHED'},
+        'U11': {1:'ESP_EN',2:'GND',3:'ESP_RESET_REQUEST_N',5:'+3V3',6:'+3V3'},
+        'Q1': {1:'AUTO_Q1_BASE',2:'AUTO_RTS_MAIN_N',3:'ESP_RESET_REQUEST_N'},
+        'Q2': {1:'AUTO_Q2_BASE',2:'AUTO_DTR_MAIN_N',3:'ESP_IO0'},
+        'Q3': {1:'USB_STARTUP_CLAMP_GATE',2:'GND',3:'USB_DP_CLAMP'},
+        'SJ1': {1:'USB_DP_CLAMP',2:'USB_DP'},
+        'R20': {1:'AUTO_DTR_MAIN_N',2:'AUTO_Q1_BASE'},
+        'R21': {1:'AUTO_RTS_MAIN_N',2:'AUTO_Q2_BASE'},
+        'R72': {1:'AUTO_DTR_MAIN_N',2:'+3V3'},
+        'R73': {1:'AUTO_RTS_MAIN_N',2:'+3V3'},
+        'R74': {1:'ESP_RESET_REQUEST_N',2:'+3V3'},
+        'R75': {1:'USB_STARTUP_CLAMP_GATE',2:'+3V3_USB'},
+        'R76': {1:'UART_RX_USB',2:'+3V3_USB'},
+        'R77': {1:'UART_RX_ESP',2:'+3V3'},
+        'SW1': {1:'ESP_RESET_REQUEST_N',2:'GND'},
+        'SW2': {1:'ESP_IO0',2:'GND'},
+        'R79': {1:'VBUS_PROTECTED',2:'VBUS_DAMP'}, 'C77': {1:'VBUS_DAMP',2:'GND'},
+        'R62': {1:'RF_SMA',2:'GND'}, 'D5': {1:'RF_SMA',2:'GND'},
+        'R80': {1:'EXP_GPIO13',2:'+3V3'}, 'R81': {1:'EXP_GPIO22',2:'+3V3'},
+        'J3': {1:'+3V3',2:'VBUS_PROTECTED',3:'GND',4:'EXP_GPIO13',5:'EXP_GPIO14',
+               6:'RF_OUT0',7:'RF_OUT1',8:'EXP_GPIO22',9:'EXP_GPIO34',10:'EXP_GPIO35'},
+        'J5': {1:'GND',2:'+3V3',3:'EXP_GPIO13',4:'EXP_GPIO22','MP':'GND'},
         'L1': {1:'BUCK_SW',2:'+3V3'}, 'C14': {1:'BUCK_BST',2:'BUCK_SW'},
         'C70': {1:'POWER_SLEW',2:'GND'}, 'R70': {1:'USB_ACTIVE',2:'GND'},
-        'R71': {1:'MAIN_POWER_EN',2:'GND'}, 'J4': {1:'USB_ACTIVE',2:'MAIN_POWER_EN',3:'+3V3_USB'},
+        'R71': {1:'MAIN_POWER_EN',2:'GND'}, 'R78': {1:'+3V3_USB',2:'MAIN_POWER_EN'},
+        'C76': {1:'VBUS_SWITCHED',2:'GND'},
+        'C1': {1:'VBUS_SWITCHED',2:'GND'},
+        'C73': {1:'MAIN_5V_SLEW',2:'GND'},
+        'C74': {1:'+3V3_USB',2:'GND'},
+        'C75': {1:'VBUS_PROTECTED',2:'GND'},
+        'C62': {1:'RF_FEED',2:'RF_SMA'},
     }.items():
         for pin, net in pins.items(): net_is(ref,pin,net)
-    for ref in ('C1','C2','C13'):
+    for net, expected_nodes in {
+        '/AUTO_DTR_N': {('U5','23'),('U9','2')},
+        '/AUTO_RTS_N': {('U5','19'),('U9','5')},
+    }.items():
+        check({node for node,name in nets.items() if name == net} == expected_nodes,
+              net+' crosses domains only into U9 input; no raw handshake path to transistor')
+    ct_net = nets.get(('U11','4'), '')
+    check(ct_net.startswith('unconnected-') and
+          {node for node,name in nets.items() if name == ct_net} == {('U11','4')},
+          'U11 CT is explicitly unconnected for 12..28ms delay')
+    check(not any(ref.startswith('C') and name == '/ESP_EN' for (ref,pin),name in nets.items()),
+          'No capacitor on ESP_EN; supervisor is not asked to discharge old C10')
+    for ref, expected in {
+        'U8':'TXU0202DCUR', 'U9':'SN74LVC2G125DCTR',
+        'U10':'LM66100DCKR', 'U11':'TPS3808G33DBVR',
+        'Q1':'MMBT3904-7-F', 'Q2':'MMBT3904-7-F', 'Q3':'SSM3K15AMFV,L3F',
+        'C10':'100nF', 'C72':'100nF', 'C73':'100nF', 'C74':'100nF', 'C75':'1uF',
+        'R72':'10k', 'R73':'10k', 'R74':'10k', 'R75':'100k', 'R76':'100k', 'R77':'100k',
+        'C62':'100pF C0G', 'C42':'DNP', 'L40':'5.6nH 2%', 'R62':'100k',
+        'R79':'0.47R 1%', 'R80':'4.7k', 'R81':'4.7k', 'D5':'PESD5V0F1BL', 'SJ1':'E110 ARM - DEFAULT OPEN',
+    }.items():
+        value_is(ref, expected)
+    for ref in ('C1','C2','C13','C77'):
         check(comps[ref].findtext('value') == '22uF 25V' and
               comps[ref].findtext('footprint') == 'Capacitor_SMD:C_1206_3216Metric',
               ref+' high-voltage 1206 capacitor selected for DC-bias margin')
     for ref, signal in [('R31','RF_SW0'),('R32','RF_SW1'),('R33','RF_DISABLE'),
-                        ('R34','RF_OUT0'),('R35','RF_OUT1')]:
+                        ('R34','RF_OUT0'),('R35','RF_OUT1'),('R36','CC1101_CSN')]:
         check({nets.get((ref,'1')),nets.get((ref,'2'))} == {'/'+signal,'/+3V3_RF'},
               ref+' pulls '+signal+' HIGH at reset')
         check(comps[ref].findtext('value') == '10k pullup', ref+' uses 10k, not weak 100k pullup')
@@ -111,7 +182,7 @@ def main():
     for ref,pins in {'U3':{14:'RF_315_IN',11:'RF_433_IN',8:'RF_868_915_IN',22:'RF_SWITCH_IN'},
                      'U4':{8:'RF_315_OUT',11:'RF_433_OUT',14:'RF868_B',22:'RF_COMBINED'}}.items():
         for pin,net in pins.items(): net_is(ref,pin,net)
-    for ref in ("C3", "C4", "C6", "C8", "C7", "C9", "C11", "C12", "C71"):
+    for ref in ("C3", "C4", "C6", "C8", "C7", "C9", "C10", "C11", "C12", "C71", "C72"):
         net_is(ref, 1, "+3V3_USB" if ref in ('C3','C4','C6','C8') else
                'VBUS_PROTECTED' if ref in ('C7','C9') else '+3V3')
         net_is(ref, 2, "GND")
@@ -128,7 +199,12 @@ def main():
         ("U2", 15, "C25", 3.5), ("U2", 18, "C26", 3.5),
         ("U3", 16, "C60", 2.5), ("U4", 16, "C61", 2.5),
         ("U5", 5, "C4", 2.5), ("U5", 6, "C6", 2.5),
-        ("U5", 7, "C7", 2.5),
+        ("U5", 7, "C7", 2.5), ("U5", 7, "C9", 3.5),
+        ("U5", 6, "C3", 3.5),
+        ("U7", 1, "C75", 3.0),
+        ("U8", 7, "C71", 3.0), ("U8", 3, "C74", 3.0),
+        ("U9", 8, "C72", 3.0),
+        ("U10", 1, "C73", 3.0), ("U11", 6, "C10", 3.0),
     ):
         d = distance(pad(ic, pin), pad(cap, 1))
         key = f"{ic}.{pin}_to_{cap}.1_mm"
@@ -169,15 +245,90 @@ def main():
           "ESP32 antenna feed lies beyond y=0 board edge")
     measurements["ESP32_antenna_tip_y_mm"] = round(ey - 12.75, 3)
     check(board.GetCopperLayerCount() == 4, "Four copper layers")
-    check(sum(isinstance(t, pcbnew.PCB_VIA) for t in placement.GetTracks()) == 8,
-          "Placement seed: eight initial power-area ground stitching vias")
-    check(all(t.GetNetname() == '/GND' for t in placement.GetTracks()
-              if isinstance(t,pcbnew.PCB_VIA)), 'Placement ground vias have not been reassigned by touching power pads')
     check(xy(pad('C42',1))[1] < xy(pad('C42',2))[1],
           'RF_N bridge pad lies above RF_P: no differential crossover')
     copper_zones = [z for z in board.Zones() if not z.GetIsRuleArea()]
-    check(len(copper_zones) == 3 and all(z.GetNetname() == "/GND" for z in copper_zones),
-          "Initial F.Cu / In1.Cu / B.Cu ground heat-spreading zones")
+    zone_layers = sorted(board.GetLayerName(z.GetFirstLayer()) for z in copper_zones)
+    check(zone_layers == ['B.Cu', 'F.Cu', 'F.Cu', 'In1.Cu'] and
+          all(z.GetNetname() == "/GND" for z in copper_zones),
+          "Ground zones: In1.Cu, B.Cu, F.Cu buck area and F.Cu RF area")
+
+    # DRC and net parity both pass with a badly grounded RF switch or an
+    # open via in a solder land, so check the geometry explicitly.
+    vias = [t for t in board.GetTracks() if t.Type() == pcbnew.PCB_VIA_T]
+    for ref in ('U3', 'U4'):
+        ep = pad(ref, 25)
+        count = sum(v.GetNetname() == '/GND' and ep.HitTest(v.GetPosition()) for v in vias)
+        check(count >= 9, f'{ref} exposed pad has at least nine direct ground vias')
+    in_land = []
+    for ref, fp in footprints.items():
+        for land in fp.Pads():
+            if land.GetDrillSize().x or (ref, land.GetNumber()) in {('U3','25'),('U4','25'),('U5','25')}:
+                continue
+            for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+                if land.IsOnLayer(layer):
+                    shape = land.GetEffectiveShape(layer)
+                    in_land += [f'{ref}.{land.GetNumber()}' for v in vias
+                                if shape.Collide(v.GetPosition(), v.GetDrillValue() // 2)]
+    check(not in_land, 'No via drill touches a component solder land (exposed pads excepted)')
+    measurements['via_drills_in_solder_lands'] = in_land
+    # In1 is the unbroken ground reference; RF, crystal and USB stay on top.
+    settings = json.loads(board_path.with_suffix('.kicad_pro').read_text())
+    classes = {e['pattern']: e['netclass'] for e in settings['net_settings']['netclass_patterns']}
+    tracks = [t for t in board.GetTracks() if t.Type() != pcbnew.PCB_VIA_T]
+    check(not any(t.GetLayer() == pcbnew.In1_Cu for t in tracks), 'No signal tracks on the In1 ground plane')
+    top_only = {'RF_LOCAL', 'ANALOG_LOCAL', 'USB'}
+    # One short bottom hop joins the two D- contacts of the USB-C connector.
+    strays = [t.GetNetname() for t in tracks if classes.get(t.GetNetname()) in top_only
+              and t.GetLayer() != pcbnew.F_Cu and t.GetNetname() != '/USB_DM_CONN']
+    strays += [v.GetNetname() for v in vias if classes.get(v.GetNetname()) in top_only
+               and v.GetNetname() != '/USB_DM_CONN']
+    check(not strays, 'RF, crystal and USB routes stay on the top layer')
+    check(classes.get('/RF_SMA') == 'RF_LOCAL' and classes.get('/CC1101_XOSC_Q1') == 'ANALOG_LOCAL',
+          'Net classes used by the layer check are present')
+    # Limit from simulation/power_input.py, which holds with twice this trace.
+    damper = distance(pad('R79', 1), pad('U7', 1))
+    measurements['R79.1_to_U7.1_mm'] = round(damper, 3)
+    check(damper <= 20, 'Plug-in damper is within 20 mm of the load switch input')
+    esd = distance(pad('D5', 1), pad('J2', 1))
+    measurements['D5.1_to_J2.1_mm'] = round(esd, 3)
+    check(esd <= 8, 'Antenna ESD clamp is within 8 mm of the SMA centre pin')
+    legends = {d.GetText() for d in board.GetDrawings() if d.Type() == pcbnew.PCB_TEXT_T}
+    check({'POWER: 5V WALL OR PC USB', 'LEAVE SJ1 OPEN'} <= legends,
+          'Board legend states the power source and the unused solder jumper')
+    # Boards arrive assembled: the main rail must not depend on a jumper or on
+    # USB enumeration (CP2102N SUSPENDb never releases on a charger).
+    check('J4' not in comps and 'J4' not in footprints and
+          {node for node, name in nets.items() if name == '/USB_ACTIVE'} == {('U5','15'),('R70','1')},
+          'No power jumper; USB enumeration state does not gate the main rail')
+    c76 = [math.hypot(xy(pad('C76', c))[0]-xy(pad('U6', u))[0], xy(pad('C76', c))[1]-xy(pad('U6', u))[1])
+           for c, u in ((1, 3), (2, 4))]
+    header = {d.GetText() for d in board.GetDrawings() if d.Type() == pcbnew.PCB_TEXT_T}
+    check({'3V3','5V','GND','13','14','RF','22','34','35','I2C'} <= header,
+          'Header and I2C port are labelled on the board')
+    check(max(c76) <= 1.6 and not footprints['C76'].IsFlipped(),
+          'C76 sits within 1.6 mm of both the buck VIN and GND pins')
+    measurements['buck_bypass_pad_distances_mm'] = c76
+
+    expected_footprints = {
+        'U8':'Package_SO:VSSOP-8_2.3x2mm_P0.5mm',
+        'U9':'Package_SO:SSOP-8_2.95x2.8mm_P0.65mm',
+        'U10':'Package_TO_SOT_SMD:SOT-363_SC-70-6',
+        'U11':'Package_TO_SOT_SMD:SOT-23-6',
+        'Q1':'Package_TO_SOT_SMD:SOT-23', 'Q2':'Package_TO_SOT_SMD:SOT-23',
+        'Q3':'Package_TO_SOT_SMD:SOT-723',
+        'SW1':'Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2',
+        'SW2':'Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2',
+        'SJ1':'Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm',
+        'C10':'Capacitor_SMD:C_0402_1005Metric', 'D5':'Diode_SMD:D_SOD-882',
+        'L1':'Inductor_SMD:L_Changjiang_FXL0420',
+        'J5':'Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal',
+        'J3':'Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical',
+        'C62':'Capacitor_SMD:C_0402_1005Metric',
+    }
+    for ref, expected in expected_footprints.items():
+        check(comps[ref].findtext('footprint') == expected,
+              ref+' uses the independently specified land pattern')
 
     mismatches = []
     for ref, comp in comps.items():
@@ -187,24 +338,80 @@ def main():
         fp = footprints[ref]
         if fp.GetValue() != comp.findtext("value"):
             mismatches.append(f"{ref}: value mismatch")
+        expected_id = comp.findtext('footprint')
+        lib, leaf = expected_id.split(':', 1)
+        actual_id = fp.GetFPID()
+        # pcbnew FootprintLoad stores local leaf IDs for generated footprints.
+        # A nonempty library nickname must also agree; leaf is never omitted.
+        if str(actual_id.GetLibItemName()) != leaf or str(actual_id.GetLibNickname()) not in ('', lib):
+            mismatches.append(f'{ref}: actual PCB footprint ID mismatch')
+        pad_numbers = set()
         for p in fp.Pads():
             number = p.GetNumber()
+            if number:
+                pad_numbers.add(number)
             if number and nets.get((ref, number), "") != p.GetNetname():
                 mismatches.append(f"{ref}.{number}: PCB/netlist net mismatch")
-    check(not mismatches, "All generated PCB pad nets and values match schematic XML")
-    with (HERE / "bom-draft.csv").open() as source:
+        for node in nets:
+            if node[0] == ref and node[1] not in pad_numbers:
+                mismatches.append(f'{ref}.{node[1]}: missing numbered PCB pad')
+    allowed_mechanical = {**{f'MH{i}': 'MountingHole_2.7mm_M2.5' for i in range(1, 5)},
+                          **{f'FID{i}': 'Fiducial_1mm_Mask2mm' for i in range(1, 7)}}
+    check(sum(ref.startswith('FID') and not fp.IsFlipped() for ref, fp in footprints.items()) == 3 and
+          sum(ref.startswith('FID') and fp.IsFlipped() for ref, fp in footprints.items()) == 3,
+          'Three assembly fiducials on each side')
+    for ref in set(footprints) - set(comps):
+        fp = footprints[ref]
+        if (ref not in allowed_mechanical or
+                str(fp.GetFPID().GetLibItemName()) != allowed_mechanical[ref] or
+                any(p.GetNumber() or p.GetNetname() for p in fp.Pads())):
+            mismatches.append(ref+': unexpected PCB footprint')
+    check(not mismatches, "All PCB references, actual footprint IDs, numbered pads, nets and values match XML")
+    with args.bom.open() as source:
         rows = list(csv.DictReader(source))
     check(len(rows) == len(comps) and {r["Reference"] for r in rows} == set(comps),
           "BOM contains exactly every schematic footprint once")
     check(all(r["Value"] == comps[r["Reference"]].findtext("value") and
               r["Footprint"] == comps[r["Reference"]].findtext("footprint") for r in rows),
           "BOM values and footprints match schematic")
+    bom_by_ref = {row['Reference']:row for row in rows}
+    expected_parts = {
+        'U5':'CP2102N-A02-GQFN24', 'U8':'TXU0202DCUR', 'U9':'SN74LVC2G125DCTR',
+        'U10':'LM66100DCKR', 'U11':'TPS3808G33DBVR',
+        'Q1':'MMBT3904-7-F', 'Q2':'MMBT3904-7-F', 'Q3':'SSM3K15AMFV,L3F',
+        'SW1':'KMR221NGULCLFS', 'SW2':'KMR221NGULCLFS',
+        'C40':'GRM1555C1H101JA01D', 'C41':'GRM1555C1H101JA01D', 'C62':'GRM1555C1H101JA01D',
+        'C10':'GRM155R71C104KA88D', 'C72':'GRM155R71C104KA88D',
+        'C73':'GRM155R71C104KA88D', 'C74':'GRM155R71C104KA88D', 'C75':'CC0603KRX7R7BB105',
+        'C76':'GRM155R71C104KA88D', 'R78':'RC0402JR-070RL',
+        'C77':'CC1206MKX5R8BB226', 'R79':'RL0805FR-070R47L', 'L1':'FXL0420-4R7-M',
+        'L40':'LQW15AN5N6B80D', 'R62':'RC0402FR-07100KL', 'D5':'PESD5V0F1BL,315',
+        'R80':'RC0402FR-074K7L', 'R81':'RC0402FR-074K7L',
+        'J3':'PZ254V-11-10P', 'J5':'SM04B-SRSS-TB(LF)(SN)', 'F1':'MF-NSMF075-2',
+        'R36':'RC0603FR-0710KL', 'R72':'RC0603FR-0710KL', 'R73':'RC0603FR-0710KL',
+        'R74':'RC0603FR-0710KL', 'R75':'RC0603FR-07100KL',
+        'R76':'RC0603FR-07100KL', 'R77':'RC0603FR-07100KL',
+    }
+    for ref, expected in expected_parts.items():
+        row = bom_by_ref.get(ref, {})
+        check(row.get('Proposed part') == expected and row.get('Qty per board') == '1' and row.get('DNP') == 'no',
+              ref+' populated BOM part is '+expected)
+    check(all(row['Proposed part'].strip() for row in rows if int(row['Qty per board']) > 0),
+          'Every populated BOM position has an exact purchasing number')
+    sj = bom_by_ref.get('SJ1', {})
+    check(sj.get('Qty per board') == '0' and sj.get('Status') == 'PCB_FEATURE_NO_PURCHASE' and
+          'OPEN' in sj.get('Value',''), 'SJ1 is an assembly-open PCB feature, not an omitted purchased part')
+    def shown(path):  # Reports are publishable: no home-directory paths.
+        path = path.resolve()
+        return str(path.relative_to(HERE.parent)) if HERE.parent in path.parents else path.name
     report = {"status": "PASS" if all(c["pass"] for c in checks) else "FAIL",
-              "scope": "Routed A3 candidate; initial-via checks explicitly use placement seed. Not manufacturing approval.",
+              "revision": metadata['revision'], "board": shown(board_path),
+              "netlist": shown(args.netlist), "bom": shown(args.bom),
+              "scope": "Pin, BOM and geometry checks on the design files, not bench validation.",
               "checks": checks, "measurements": measurements,
               "parity_mismatches": mismatches, "footprints": len(footprints)}
-    output = args.output
-    output.write_text(json.dumps(report, indent=2) + "\n")
+    if args.output:
+        args.output.write_text(json.dumps(report, indent=2) + "\n")
     print(f"{report['status']}: {sum(c['pass'] for c in checks)}/{len(checks)} checks")
     for c in checks:
         if not c["pass"]:

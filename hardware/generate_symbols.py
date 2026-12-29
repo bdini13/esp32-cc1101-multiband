@@ -36,9 +36,6 @@ def main():
           (15, 'AVDD', 'power_in'), (16, 'GND', 'power_in'),
           (17, 'RBIAS', 'passive'), (18, 'DGUARD', 'power_in'),
           (19, 'GND', 'power_in'), (20, 'SI', 'input'), (21, 'EP_GND', 'power_in')]
-    sw = [(1, 'VDD', 'power_in'), (2, 'V2', 'input'), (3, 'V1', 'input'),
-          (4, 'RF3', 'passive'), (5, 'RF1', 'passive'), (6, 'RFin', 'passive'),
-          (7, 'RF2', 'passive'), (8, 'GND', 'power_in')]
     bal = [(1, 'UNBAL_50R', 'passive'), (2, 'GND', 'passive'),
            (3, 'BAL_N', 'passive'), (4, 'BAL_P', 'passive'),
            (5, 'DNC', 'no_connect'), (6, 'NC', 'no_connect')]
@@ -56,6 +53,23 @@ def main():
                               (5, '2A', 'input'), (6, '1Y', 'tri_state'),
                               (7, '~{2OE}', 'input'), (8, 'VCC', 'power_in')],
                'Package_SO:SSOP-8_2.95x2.8mm_P0.65mm', 'https://www.ti.com/lit/ds/symlink/sn74lvc2g125.pdf'),
+        symbol('TXU0202', [(1, 'B2', 'input'), (2, 'GND', 'power_in'),
+                          (3, 'VCCA', 'power_in'), (4, 'A2Y', 'tri_state'),
+                          (5, 'A1', 'input'), (6, 'OE', 'input'),
+                          (7, 'VCCB', 'power_in'), (8, 'B1Y', 'tri_state')],
+               'Package_SO:VSSOP-8_2.3x2mm_P0.5mm', 'https://www.ti.com/lit/ds/symlink/txu0202.pdf'),
+        symbol('LM66100', [(1, 'VIN', 'power_in'), (2, 'GND', 'power_in'),
+                          (3, '~{CE}', 'input'), (4, 'NC', 'passive'),
+                          (5, '~{ST}', 'open_collector'), (6, 'VOUT', 'power_out')],
+               'Package_TO_SOT_SMD:SOT-363_SC-70-6', 'https://www.ti.com/lit/ds/symlink/lm66100.pdf'),
+        symbol('TPS3808G33', [(1, '~{RESET}', 'open_collector'), (2, 'GND', 'power_in'),
+                             (3, '~{MR}', 'input'), (4, 'CT', 'passive'),
+                             (5, 'SENSE', 'input'), (6, 'VDD', 'power_in')],
+               'Package_TO_SOT_SMD:SOT-23-6', 'https://www.ti.com/lit/ds/symlink/tps3808.pdf'),
+        symbol('SSM3K15AMFV', [(1, 'G', 'input'), (2, 'S', 'passive'),
+                              (3, 'D', 'passive')],
+               'Package_TO_SOT_SMD:SOT-723',
+               'https://toshiba.semicon-storage.com/info/SSM3K15AMFV_datasheet_en_20140301.pdf?did=2565&prodName=SSM3K15AMFV'),
         symbol('PE42442', [(n, {5:'RF4',8:'RF3',11:'RF2',14:'RF1',16:'VDD',
                                17:'V1',18:'V2',19:'V3',20:'VSS_EXT',22:'RFC',25:'EP_GND'}.get(n,'GND'),
                            'input' if n in (17,18,19) else 'passive' if n in (5,8,11,14,22) else 'power_in')
@@ -65,7 +79,6 @@ def main():
                        (3, 'XTAL2', 'passive'), (4, 'GND', 'passive')],
                'ESP32_CC1101_RF:Abracon_ABM8_4Pin_3.2x2.5mm', 'https://abracon.com/Resonators/abm8.pdf'),
         symbol('CC1101', cc, 'Package_DFN_QFN:Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm_ThermalVias', 'https://www.ti.com/lit/ds/symlink/cc1101.pdf'),
-        symbol('BGS13SN8', sw, 'ESP32_CC1101_RF:Infineon_PG-TSNP-8-1', 'https://www.infineon.com/assets/row/public/documents/24/49/infineon-bgs13sn8-datasheet-en.pdf'),
         symbol('B0310J50100AHF', bal, 'ESP32_CC1101_RF:TTM_B0310J50100AHF', 'https://cdn.ttm.com/repository/products/wireless-xinger/balun-transformers/B0310J50100AHF/B0310J50100AHF.pdf'),
     ]
     target = HERE / 'lib' / 'ESP32_CC1101.kicad_sym'

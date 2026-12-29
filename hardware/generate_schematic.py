@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Generate the Rev A architecture schematic.
+"""Generate the schematic.
 
 The RF topology and starting values follow the published M5Stack Cap CC1101
 Rev 0.3 reference schematic. They are captured as a reproducible design basis,
 not treated as proof that a different PCB layout is already tuned. Exact RF
-footprints, placement, controlled impedance, and bench/VNA validation remain
-pre-order gates. The generated schematic is therefore NOT an order candidate.
+matching can only be confirmed on a built board; the owner accepts that risk
+for a low-volume personal build.
 """
 
 from pathlib import Path
@@ -67,11 +67,11 @@ def main():
     sch.set_paper_size("A2")
     sch.set_title_block(
         title="ESP32-WROOM-32E + CC1101 Multiband",
-        date="2026-09-26",
-        rev="A3 DRAFT",
+        date="2026-12-28",
+        rev="A5 PROTOTYPE",
         company="Personal prototype",
         comments={
-            1: "NOT FOR MANUFACTURE - RF footprints/layout/tuning pending verification",
+            1: "Personal low-volume prototype - RF matching untuned, no board tested yet",
             2: "USB-C power/programming; software-selected 315/433/868/915 MHz",
         },
     )
@@ -141,8 +141,8 @@ def main():
     )
     labels(sch, "U6", {"1": "+3V3", "2": "VBUS_SWITCHED", "3": "VBUS_SWITCHED",
                         "4": "GND", "5": "BUCK_SW", "6": "BUCK_BST"})
-    passive_to_nets(sch, "Device:L", "L1", "4.7uH XAL4030", 170, 35,
-                    "BUCK_SW", "+3V3", "Inductor_SMD:L_Coilcraft_XAL4030-XXX")
+    passive_to_nets(sch, "Device:L", "L1", "4.7uH FXL0420", 170, 35,
+                    "BUCK_SW", "+3V3", "Inductor_SMD:L_Changjiang_FXL0420")
     passive_to_nets(sch, "Device:C", "C13", "22uF 25V", 180, 65,
                     "+3V3", "GND", "Capacitor_SMD:C_1206_3216Metric")
     passive_to_nets(sch, "Device:C", "C14", "100nF", 170, 50,
@@ -150,21 +150,43 @@ def main():
     add(sch, "ESP32_CC1101:TPS22918", "U7", "TPS22918DBVR", 430, 45,
         "Package_TO_SOT_SMD:SOT-23-6")
     labels(sch, "U7", {"1":"VBUS_PROTECTED", "2":"GND", "3":"MAIN_POWER_EN",
-                        "4":"POWER_SLEW", "5":"VBUS_SWITCHED", "6":"VBUS_SWITCHED"})
+                        "4":"POWER_SLEW", "5":"MAIN_5V_SLEW", "6":"MAIN_5V_SLEW"})
+    # Preserve U7's controlled inrush, but isolate downstream C1/buck energy
+    # from USB at turn-off. LM66100 CE must sense its own OUTPUT for RCB.
+    add(sch, "ESP32_CC1101:LM66100", "U10", "LM66100DCKR", 510, 45,
+        "Package_TO_SOT_SMD:SOT-363_SC-70-6")
+    labels(sch, "U10", {"1":"MAIN_5V_SLEW", "2":"GND", "3":"VBUS_SWITCHED",
+                         "4":"GND", "5":"GND", "6":"VBUS_SWITCHED"})
+    passive_to_nets(sch, "Device:C", "C73", "100nF", 540, 45,
+                    "MAIN_5V_SLEW", "GND", "Capacitor_SMD:C_0402_1005Metric")
+    passive_to_nets(sch, "Device:C", "C75", "1uF", 510, 75,
+                    "VBUS_PROTECTED", "GND", "Capacitor_SMD:C_0603_1608Metric")
+    # Cable inductance rings against the ceramic input capacitors at plug-in.
+    # Without this damper the simulated peak passes U7/U10's 6 V limit; see
+    # simulation/power_input.py.
+    passive_to_nets(sch, "Device:R", "R79", "0.47R 1%", 490, 75,
+                    "VBUS_PROTECTED", "VBUS_DAMP", "Resistor_SMD:R_0805_2012Metric")
+    passive_to_nets(sch, "Device:C", "C77", "22uF 25V", 490, 90,
+                    "VBUS_DAMP", "GND", "Capacitor_SMD:C_1206_3216Metric")
     passive_to_nets(sch, "Device:C", "C70", "10nF", 460, 40,
                     "POWER_SLEW", "GND", "Capacitor_SMD:C_0402_1005Metric")
     passive_to_nets(sch, "Device:R", "R70", "10k", 460, 55,
                     "USB_ACTIVE", "GND", "Resistor_SMD:R_0603_1608Metric")
     passive_to_nets(sch, "Device:R", "R71", "100k", 460, 70,
                     "MAIN_POWER_EN", "GND", "Resistor_SMD:R_0603_1608Metric")
-    add(sch, "Connector_Generic:Conn_01x03", "J4", "POWER ARM AUTO / EXT", 430, 83,
-        "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
-    labels(sch, "J4", {"1":"USB_ACTIVE", "2":"MAIN_POWER_EN", "3":"+3V3_USB"})
-    sch.add_text("J4: ship UNJUMPERED. Configure CP2102N for 500mA before AUTO (1-2).\nEXT (2-3) only with a known adequate 5V source; no USB power negotiation.", (405, 105), size=1)
+    # Fitted link, not a jumper: assembled boards must start on any 5 V source.
+    # CP2102N SUSPENDb (USB_ACTIVE) never releases on a charger, so it cannot
+    # be the enable. It keeps only its R70 pulldown.
+    passive_to_nets(sch, "Device:R", "R78", "0R", 430, 83,
+                    "+3V3_USB", "MAIN_POWER_EN", "Resistor_SMD:R_0402_1005Metric")
+    sch.add_text("R78 = ALWAYS ON: the main rail starts from a wall adapter or a PC.\nNo jumper, USB enumeration or CP2102N programming is needed.", (405, 105), size=1)
     passive_to_nets(
         sch, "Device:C", "C1", "22uF 25V", 130, 65,
         "VBUS_SWITCHED", "GND", "Capacitor_SMD:C_1206_3216Metric"
     )
+    # High-frequency bypass directly at U6.3/U6.4; C1 is too far to do this.
+    passive_to_nets(sch, "Device:C", "C76", "100nF", 540, 75,
+                    "VBUS_SWITCHED", "GND", "Capacitor_SMD:C_0402_1005Metric")
     passive_to_nets(
         sch, "Device:C", "C2", "22uF 25V", 160, 65,
         "+3V3", "GND", "Capacitor_SMD:C_1206_3216Metric"
@@ -190,10 +212,10 @@ def main():
             "5": "+3V3_USB", "6": "+3V3_USB", "7": "VBUS_PROTECTED",
             "8": "USB_VBUS_SENSE", "9": "CP2102_RST_N",
             "15": "USB_ACTIVE", "19": "AUTO_RTS_N", "20": "UART_RX_USB", "21": "UART_TX_USB",
-            "23": "AUTO_DTR_N",
+            "23": "AUTO_DTR_N", "14": "USB_STARTUP_CLAMP_GATE",
         },
     )
-    for pin in ("1", "10", "11", "12", "13", "14", "16", "17", "18", "22", "24"):
+    for pin in ("1", "10", "11", "12", "13", "16", "17", "18", "22", "24"):
         nc(sch, "U5", pin)
     passive_to_nets(
         sch, "Device:C", "C3", "4.7uF", 265, 35,
@@ -209,6 +231,7 @@ def main():
     )
     # CP2102N Figure 2.1: internal regulator powers only USB-side logic.
     # VIO shares VDD bulk C3; a second bulk capacitor is not fitted at VIO.
+    # C7/C9 must be physically local to U5 REGIN; C75 is U7's local input cap.
     for ref, value, x, y, fp in (
         ("C6", "100nF", 365, 35, "Capacitor_SMD:C_0402_1005Metric"),
         ("C7", "100nF", 380, 35, "Capacitor_SMD:C_0402_1005Metric"),
@@ -217,12 +240,46 @@ def main():
     ):
         passive_to_nets(sch, "Device:C", ref, value, x, y,
                         "VBUS_PROTECTED" if ref in ("C7", "C9") else "+3V3_USB", "GND", fp)
-    add(sch, "ESP32_CC1101:SN74LVC2G125", "U8", "SN74LVC2G125DCTR", 430, 145,
-        "Package_SO:SSOP-8_2.95x2.8mm_P0.65mm")
-    labels(sch, "U8", {"1":"GND", "2":"UART_TX_USB", "3":"UART_RX_USB", "4":"GND",
-                        "5":"UART_TX_ESP", "6":"UART_RX_ESP", "7":"GND", "8":"+3V3"})
+    # Dual-supply isolation also protects CP2102N when USB falls before the
+    # held-up main rail. A main-powered single-supply UART buffer cannot do so.
+    add(sch, "ESP32_CC1101:TXU0202", "U8", "TXU0202DCUR", 430, 145,
+        "Package_SO:VSSOP-8_2.3x2mm_P0.5mm")
+    labels(sch, "U8", {"1":"UART_TX_ESP", "2":"GND", "3":"+3V3_USB", "4":"UART_RX_USB",
+                        "5":"UART_TX_USB", "6":"ESP_EN", "7":"+3V3", "8":"UART_RX_ESP"})
     passive_to_nets(sch, "Device:C", "C71", "100nF", 460, 145,
                     "+3V3", "GND", "Capacitor_SMD:C_0402_1005Metric")
+    passive_to_nets(sch, "Device:C", "C74", "100nF", 475, 145,
+                    "+3V3_USB", "GND", "Capacitor_SMD:C_0402_1005Metric")
+    passive_to_nets(sch, "Device:R", "R76", "100k", 460, 165,
+                    "UART_RX_USB", "+3V3_USB", "Resistor_SMD:R_0603_1608Metric")
+    passive_to_nets(sch, "Device:R", "R77", "100k", 475, 165,
+                    "UART_RX_ESP", "+3V3", "Resistor_SMD:R_0603_1608Metric")
+
+    # Both bases AND emitters of Q1/Q2 stay in the switched main domain.
+    # U9's Ioff-qualified inputs accept USB-side levels while main VCC is zero.
+    add(sch, "ESP32_CC1101:SN74LVC2G125", "U9", "SN74LVC2G125DCTR", 510, 205,
+        "Package_SO:SSOP-8_2.95x2.8mm_P0.65mm")
+    labels(sch, "U9", {"1":"GND", "2":"AUTO_DTR_N", "3":"AUTO_RTS_MAIN_N", "4":"GND",
+                        "5":"AUTO_RTS_N", "6":"AUTO_DTR_MAIN_N", "7":"GND", "8":"+3V3"})
+    passive_to_nets(sch, "Device:C", "C72", "100nF", 540, 205,
+                    "+3V3", "GND", "Capacitor_SMD:C_0402_1005Metric")
+    passive_to_nets(sch, "Device:R", "R72", "10k", 490, 235,
+                    "AUTO_DTR_MAIN_N", "+3V3", "Resistor_SMD:R_0603_1608Metric")
+    passive_to_nets(sch, "Device:R", "R73", "10k", 515, 235,
+                    "AUTO_RTS_MAIN_N", "+3V3", "Resistor_SMD:R_0603_1608Metric")
+
+    # Silicon Labs E110 workaround. The GPIO reset latch MUST first be
+    # configured LOW with SJ1 OPEN; the factory HIGH latch otherwise clamps
+    # USB D+ indefinitely and prevents initial configuration/enumeration.
+    add(sch, "ESP32_CC1101:SSM3K15AMFV", "Q3", "SSM3K15AMFV,L3F", 430, 265,
+        "Package_TO_SOT_SMD:SOT-723")
+    labels(sch, "Q3", {"1":"USB_STARTUP_CLAMP_GATE", "2":"GND", "3":"USB_DP_CLAMP"})
+    passive_to_nets(sch, "Jumper:SolderJumper_2_Open", "SJ1", "E110 ARM - DEFAULT OPEN", 465, 265,
+                    "USB_DP_CLAMP", "USB_DP", "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm")
+    passive_to_nets(sch, "Device:R", "R75", "100k", 465, 285,
+                    "USB_STARTUP_CLAMP_GATE", "+3V3_USB", "Resistor_SMD:R_0603_1608Metric")
+    sch.add_text("SJ1 stays OPEN. This E110 clamp is an unused option on A5; no CP2102N programming is needed.\nClosing SJ1 before setting GPIO.0 latch LOW stops USB from enumerating.",
+                 (460, 310), size=1)
     passive_to_nets(sch, "Device:R", "R5", "22.1k 1%", 365, 70,
                     "VBUS_PROTECTED", "USB_VBUS_SENSE", "Resistor_SMD:R_0603_1608Metric")
     passive_to_nets(sch, "Device:R", "R6", "47.5k 1%", 380, 70,
@@ -232,23 +289,23 @@ def main():
     # asserted together from holding the ESP32 in reset.
     passive_to_nets(
         sch, "Device:R", "R20", "10k", 285, 52,
-        "AUTO_DTR_N", "AUTO_Q1_BASE", "Resistor_SMD:R_0603_1608Metric"
+        "AUTO_DTR_MAIN_N", "AUTO_Q1_BASE", "Resistor_SMD:R_0603_1608Metric"
     )
     passive_to_nets(
         sch, "Device:R", "R21", "10k", 285, 72,
-        "AUTO_RTS_N", "AUTO_Q2_BASE", "Resistor_SMD:R_0603_1608Metric"
+        "AUTO_RTS_MAIN_N", "AUTO_Q2_BASE", "Resistor_SMD:R_0603_1608Metric"
     )
     add(
-        sch, "Transistor_BJT:Q_NPN_BEC", "Q1", "MMBT3904",
+        sch, "Transistor_BJT:Q_NPN_BEC", "Q1", "MMBT3904-7-F",
         315, 52, "Package_TO_SOT_SMD:SOT-23"
     )
-    labels(sch, "Q1", {"1": "AUTO_Q1_BASE", "2": "AUTO_RTS_N",
-                        "3": "ESP_EN"})
+    labels(sch, "Q1", {"1": "AUTO_Q1_BASE", "2": "AUTO_RTS_MAIN_N",
+                        "3": "ESP_RESET_REQUEST_N"})
     add(
-        sch, "Transistor_BJT:Q_NPN_BEC", "Q2", "MMBT3904",
+        sch, "Transistor_BJT:Q_NPN_BEC", "Q2", "MMBT3904-7-F",
         315, 72, "Package_TO_SOT_SMD:SOT-23"
     )
-    labels(sch, "Q2", {"1": "AUTO_Q2_BASE", "2": "AUTO_DTR_N",
+    labels(sch, "Q2", {"1": "AUTO_Q2_BASE", "2": "AUTO_DTR_MAIN_N",
                         "3": "ESP_IO0"})
 
     # --------------------------------------------------------------- ESP32
@@ -277,13 +334,20 @@ def main():
         sch, "Device:R", "R10", "10k", 125, 120,
         "ESP_EN", "+3V3", "Resistor_SMD:R_0603_1608Metric"
     )
-    passive_to_nets(
-        sch, "Device:C", "C10", "1uF", 145, 120,
-        "ESP_EN", "GND", "Capacitor_SMD:C_0603_1608Metric"
-    )
+    # Supervisor replaces the EN RC: it also receives reset requests through
+    # MR so its output never has to discharge the former 1uF EN capacitor.
+    add(sch, "ESP32_CC1101:TPS3808G33", "U11", "TPS3808G33DBVR", 510, 145,
+        "Package_TO_SOT_SMD:SOT-23-6")
+    labels(sch, "U11", {"1":"ESP_EN", "2":"GND", "3":"ESP_RESET_REQUEST_N",
+                         "5":"+3V3", "6":"+3V3"})
+    nc(sch, "U11", "4")  # CT open: specified reset delay 12..28ms.
+    passive_to_nets(sch, "Device:C", "C10", "100nF", 540, 145,
+                    "+3V3", "GND", "Capacitor_SMD:C_0402_1005Metric")
+    passive_to_nets(sch, "Device:R", "R74", "10k", 540, 165,
+                    "ESP_RESET_REQUEST_N", "+3V3", "Resistor_SMD:R_0603_1608Metric")
     passive_to_nets(
         sch, "Switch:SW_Push", "SW1", "RESET", 165, 120,
-        "ESP_EN", "GND", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2"
+        "ESP_RESET_REQUEST_N", "GND", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2"
     )
     passive_to_nets(
         sch, "Device:R", "R11", "10k", 125, 135,
@@ -310,7 +374,7 @@ def main():
         "GND", "POWER_LED_A", "LED_SMD:LED_0603_1608Metric"
     )
     add(
-        sch, "Connector_Generic:Conn_01x10", "J3", "EXPANSION (DNP)",
+        sch, "Connector_Generic:Conn_01x10", "J3", "EXPANSION",
         195, 175, "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical"
     )
     labels(
@@ -320,6 +384,15 @@ def main():
          "7": "RF_OUT1", "8": "EXP_GPIO22", "9": "EXP_GPIO34",
          "10": "EXP_GPIO35"},
     )
+
+    # Plug-in I2C port, Qwiic / STEMMA QT pin order. Shares GPIO13 and GPIO22
+    # with J3. Powered from the main 3.3 V rail, not the filtered RF rail.
+    add(sch, "Connector_Generic_MountingPin:Conn_01x04_MountingPin", "J5", "I2C 3V3", 195, 225,
+        "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal")
+    labels(sch, "J5", {"1": "GND", "2": "+3V3", "3": "EXP_GPIO13", "4": "EXP_GPIO22", "MP": "GND"})
+    for ref, net, y in (("R80", "EXP_GPIO13", 220), ("R81", "EXP_GPIO22", 232)):
+        passive_to_nets(sch, "Device:R", ref, "4.7k", 225, y, net, "+3V3",
+                        "Resistor_SMD:R_0402_1005Metric")
 
     # Local ESP32 supply storage; C2 at the regulator is not a substitute.
     passive_to_nets(sch, "Device:C", "C11", "10uF", 210, 205,
@@ -398,14 +471,18 @@ def main():
     for ref, net, x in (("R34", "RF_OUT0", 375), ("R35", "RF_OUT1", 395)):
         passive_to_nets(sch, "Device:R", ref, "10k pullup", x, 215,
                         net, "+3V3_RF", "Resistor_SMD:R_0603_1608Metric")
+    passive_to_nets(sch, "Device:R", "R36", "10k pullup", 415, 215,
+                    "CC1101_CSN", "+3V3_RF", "Resistor_SMD:R_0603_1608Metric")
 
     # -------------------------------------------------------------- RF PATH
     sch.add_text("MULTIBAND RF PATH - REFERENCE VALUES; VNA TUNING REQUIRED",
                  (85, 230), size=2.0)
 
-    # Differential CC1101 port to the 50-ohm broadband balun. C42 provides
-    # differential trim; C40/C41 are the series coupling capacitors used by the
-    # M5Stack Rev 0.3 reference design.
+    # Differential CC1101 port to the 50-ohm broadband balun. C40/C41 are the
+    # series coupling capacitors used by the M5Stack Rev 0.3 reference design.
+    # C42 (0.6 pF there) stays empty and L40 is 5.6 nH instead of 3.3 nH: the
+    # CC1101 wants an inductive load, and simulation/rf_chain.py shows these two
+    # changes cut the 868/915 MHz mismatch across the unknown strays.
     passive_to_nets(
         sch, "Device:C", "C40", "100pF C0G", 28, 250,
         "CC1101_RF_N", "BAL_N", "Capacitor_SMD:C_0402_1005Metric"
@@ -415,7 +492,7 @@ def main():
         "CC1101_RF_P", "BAL_P", "Capacitor_SMD:C_0402_1005Metric"
     )
     passive_to_nets(
-        sch, "Device:C", "C42", "0.6pF C0G", 28, 300,
+        sch, "Device:C", "C42", "DNP", 28, 300,
         "CC1101_RF_N", "CC1101_RF_P", "Capacitor_SMD:C_0402_1005Metric"
     )
     add(
@@ -428,7 +505,7 @@ def main():
     nc(sch, "B1", "6")
 
     passive_to_nets(
-        sch, "Device:L", "L40", "3.3nH 5%", 72, 250,
+        sch, "Device:L", "L40", "5.6nH 2%", 72, 250,
         "BALUN_50R", "BALUN_M1", "Inductor_SMD:L_0402_1005Metric"
     )
     passive_to_nets(
@@ -508,19 +585,20 @@ def main():
     passive_to_nets(sch, "Device:C", "C51", "DNP", 220, 317,
                     "RF868_B", "GND", "Capacitor_SMD:C_0402_1005Metric")
 
-    # Output trim and antenna interface. D5/C53/C54 are DNP on the first build.
+    # Output trim and antenna interface. C52/C53 are empty trim lands. R62 drains
+    # static from the antenna; D5 clamps ESD at the connector.
     passive_to_nets(sch, "Device:C", "C52", "DNP", 310, 300,
                     "RF_COMBINED", "GND", "Capacitor_SMD:C_0402_1005Metric")
     passive_to_nets(sch, "Device:L", "L52", "2.2nH 5%", 320, 250,
                     "RF_COMBINED", "RF_FEED", "Inductor_SMD:L_0402_1005Metric")
-    passive_to_nets(sch, "Device:R", "R41", "0R", 335, 250,
-                    "RF_FEED", "RF_SMA", "Resistor_SMD:R_0402_1005Metric")
+    passive_to_nets(sch, "Device:C", "C62", "100pF C0G", 335, 250,
+                    "RF_FEED", "RF_SMA", "Capacitor_SMD:C_0402_1005Metric")
     passive_to_nets(sch, "Device:C", "C53", "DNP", 330, 300,
                     "RF_FEED", "GND", "Capacitor_SMD:C_0402_1005Metric")
-    passive_to_nets(sch, "Device:C", "C54", "DNP", 345, 300,
-                    "RF_SMA", "GND", "Capacitor_SMD:C_0402_1005Metric")
-    passive_to_nets(sch, "Device:D_TVS", "D5", "RF ESD DNP", 360, 300,
-                    "RF_SMA", "GND", "Diode_SMD:D_0402_1005Metric")
+    passive_to_nets(sch, "Device:R", "R62", "100k", 345, 300,
+                    "RF_SMA", "GND", "Resistor_SMD:R_0402_1005Metric")
+    passive_to_nets(sch, "Device:D_TVS", "D5", "PESD5V0F1BL", 360, 300,
+                    "RF_SMA", "GND", "Diode_SMD:D_SOD-882")
 
     add(
         sch, "Connector:Conn_Coaxial", "J2", "SMA FEMALE VERTICAL 50 OHM",
@@ -528,14 +606,14 @@ def main():
     )
     labels(sch, "J2", {"1": "RF_SMA", "2": "GND"})
     sch.add_text(
-        "RF VALUES ABOVE ARE STARTING VALUES FROM M5STACK CAP CC1101 REV 0.3, NOT A TUNE CERTIFICATE.\n"
-        "Do not order until custom RF footprints, placement, impedance geometry, and peer review are complete.",
+        "RF VALUES START FROM M5STACK CAP CC1101 REV 0.3; C42 AND L40 ADJUSTED BY SIMULATION. NOT A TUNE CERTIFICATE.\n"
+        "Expect to retune matching parts after measurement. Owner accepts first-build RF risk.",
         (380, 365), size=1.0,
     )
 
     # Board-level note.
     sch.add_text(
-        "REV A ARCHITECTURE CHECKPOINT\n"
+        "REV A5 PERSONAL PROTOTYPE\n"
         "Transmit disabled by default. Use the correct removable antenna for each band.\n"
         "Regulatory limits depend on region, modulation, power, and application.",
         (285, 18), size=1.2,

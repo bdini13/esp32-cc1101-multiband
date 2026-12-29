@@ -2,16 +2,16 @@
 <export version="E">
   <design>
     <source>hardware/esp32-cc1101-multiband.kicad_sch</source>
-    <date>2026-09-26T09:13:09</date>
+    <date>2026-12-28T23:19:32</date>
     <tool>Eeschema 10.0.6</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
         <title>ESP32-WROOM-32E + CC1101 Multiband</title>
         <company>Personal prototype</company>
-        <rev>A3 DRAFT</rev>
-        <date>2026-09-26</date>
+        <rev>A5 PROTOTYPE</rev>
+        <date>2026-12-28</date>
         <source>esp32-cc1101-multiband.kicad_sch</source>
-        <comment number="1" value="NOT FOR MANUFACTURE - RF footprints/layout/tuning pending verification"/>
+        <comment number="1" value="Personal low-volume prototype - RF matching untuned, no board tested yet"/>
         <comment number="2" value="USB-C power/programming; software-selected 315/433/868/915 MHz"/>
         <comment number="3" value=""/>
         <comment number="4" value=""/>
@@ -36,7 +36,7 @@
       <property name="Sheetname" value="esp32-cc1101-multiband"/>
       <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f82b3737-927a-48dd-adc2-33d9e7c8e022</tstamps>
+      <tstamps>43464f39-371b-430e-b47b-6b0bb753d6e0</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -64,7 +64,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>14e0846c-2b4c-4d1e-8313-25b5743be468</tstamps>
+      <tstamps>f6179d12-d9cc-40d9-99ea-2ec3779b9738</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -88,7 +88,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4a42b2e7-7ded-43ba-b22f-8a8cff1d2a58</tstamps>
+      <tstamps>914037f4-2558-412a-a9e8-d71d7a559eb5</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -112,7 +112,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e1ed7e43-0b8f-4a8d-9dd8-fae7da5f2022</tstamps>
+      <tstamps>79308296-19c0-4f5f-81cf-5c7a8a8f12a3</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -136,7 +136,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>acd46615-2442-4a80-bf51-9e02a5ab859f</tstamps>
+      <tstamps>e00cc373-1f45-488b-b9d5-a070e98b8970</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -160,7 +160,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>770a1add-f412-46c0-aca3-7561d4294d15</tstamps>
+      <tstamps>475d3370-26c2-4ecc-8f67-10774ba000b6</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -184,7 +184,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>856d8cdb-b738-441c-ac79-a1d463e9582f</tstamps>
+      <tstamps>a9a0dcbf-752a-4b17-84bb-15735120c079</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -208,7 +208,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1548ab35-b1ed-40e6-80f4-166fa36f9c8b</tstamps>
+      <tstamps>b8e92e50-73ab-4e51-862d-85da50efc8fa</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -232,7 +232,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6520e520-5734-4b27-8a9c-2199f9082b03</tstamps>
+      <tstamps>1d46f831-dfa5-4902-b76d-9eb68fe52163</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -256,7 +256,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>bc97b909-a88a-4d0c-970f-c61fab8baa85</tstamps>
+      <tstamps>002b146d-57a0-41c0-a5db-e26779d53e73</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -267,10 +267,10 @@
       </units>
     </comp>
     <comp ref="C10">
-      <value>1uF</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <fields>
-        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -280,7 +280,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5e74cef9-2a28-4692-afbf-37ca24ab995f</tstamps>
+      <tstamps>1729398d-c23e-4708-a2f0-7909c446a529</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -304,7 +304,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>767f918b-4b0a-431e-801e-7632f9e306c3</tstamps>
+      <tstamps>ff640b44-3bcf-4c57-bfe2-86c370160196</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -328,7 +328,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>79b2c310-cef8-4bd7-b3db-a46cdb288443</tstamps>
+      <tstamps>d39401e4-367a-45c2-bfa1-1c3921b24fdd</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -352,7 +352,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3db6b514-21b6-45b9-a607-0e352c0b80d8</tstamps>
+      <tstamps>22e4ea3a-6209-41bd-84e2-379f74ec7f69</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -376,7 +376,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>fe5bb325-4062-481b-8024-628c8a7ce470</tstamps>
+      <tstamps>f8f0e506-620f-460c-8435-3fd55a0edaec</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -400,7 +400,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>53d6e6d2-451a-4f99-b310-bc1f0327f634</tstamps>
+      <tstamps>c7c1569f-18f0-4e40-a951-b00a767ccbd4</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -424,7 +424,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>cfdc7cc3-fe89-4147-9567-0afdcb958bb0</tstamps>
+      <tstamps>3751ba0a-3cff-4f7a-b784-6a22d2bb2e0d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -448,7 +448,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c0596e13-bf9e-48b1-a23f-1da1bcb64c54</tstamps>
+      <tstamps>4e445386-a4dc-4f9a-a522-7ab80dac0fa7</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -472,7 +472,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5af5992a-ae55-482a-8c0f-7f880708ae40</tstamps>
+      <tstamps>2a4837dc-d8bf-4537-a9c6-d10c0dcab07a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -496,7 +496,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>da13526e-099f-431f-add3-ca8888f187a8</tstamps>
+      <tstamps>a4ea95bb-3259-4be6-929c-206ef638df1e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -520,7 +520,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2b7e5672-2834-4dc7-9b50-87bf11a562c7</tstamps>
+      <tstamps>58765794-8743-4fd0-8a16-ce5c7e237a0b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -544,7 +544,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>337ae252-9834-4f8b-ad85-aaf48604596e</tstamps>
+      <tstamps>b5343cda-bed4-4dad-a414-3b907200aee7</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -568,7 +568,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0f62bb43-74fc-4335-9400-e375faf8cc49</tstamps>
+      <tstamps>9c4126e7-f40c-4293-bd05-6396ca0d55b2</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -592,7 +592,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8e7ad22e-ef13-4129-89a2-060897250f08</tstamps>
+      <tstamps>b1b2a443-9933-422d-ab90-9eb76d86ffd4</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -616,7 +616,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>bdf443ab-a189-4a06-8e56-c1b50aca12d3</tstamps>
+      <tstamps>7856f461-b599-41c6-846f-dc689d86585c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -640,7 +640,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>bfee4387-cc89-41d2-9fcc-328fde844d12</tstamps>
+      <tstamps>364ccf2c-628c-4e44-b7d1-334d44fee1ee</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -664,7 +664,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6eff2b3f-5ab6-4217-9ac3-661bc37df9dd</tstamps>
+      <tstamps>ec8d3e7a-922a-425f-be95-c1ad45af3547</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -675,7 +675,7 @@
       </units>
     </comp>
     <comp ref="C42">
-      <value>0.6pF C0G</value>
+      <value>DNP</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <fields>
         <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
@@ -688,7 +688,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>905d8c94-d54a-44ab-862c-a9c241403522</tstamps>
+      <tstamps>58dd9761-cfba-43e1-bd18-50ffbb1ffc1e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -712,7 +712,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>cf633acd-98d6-4f60-8445-82eec7b320f2</tstamps>
+      <tstamps>61203927-c8d7-4de3-81f8-f65a959e272d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -736,7 +736,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c76b45cd-7f9b-4f24-b28d-348fef7a25f4</tstamps>
+      <tstamps>5bae5f9a-1950-4548-be8e-e9665f25fd15</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -760,7 +760,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b2b0ffdc-4818-4932-a7d1-40e440babafd</tstamps>
+      <tstamps>ec871083-3c3a-49e6-bef7-5825474df0a8</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -784,7 +784,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6fa8db8d-ce29-4a91-aeea-625d32439eb6</tstamps>
+      <tstamps>93ca4bac-fe3d-461b-97a1-07eb6e531431</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -808,7 +808,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a9d981d2-77ac-45ee-98c0-f403c72f7431</tstamps>
+      <tstamps>bd32186a-2139-4dbf-bb3c-b2174405cd71</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -832,7 +832,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e7203241-7487-4f46-b182-66cad18fe6a3</tstamps>
+      <tstamps>28bec4cc-092f-4f68-b8b6-9e5f0c0a74ac</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -856,7 +856,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>618f97dc-860a-4514-86ff-e912df15b6ea</tstamps>
+      <tstamps>14a697c7-f21f-452b-becf-ce7abe94a4ca</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -880,7 +880,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f2e785fc-664f-41fa-a856-d6920b86d763</tstamps>
+      <tstamps>088358aa-0415-4ff0-84dd-4178e95a2164</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -904,7 +904,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>047b3867-b672-4dfa-993c-c0fa1b0b3d97</tstamps>
+      <tstamps>706f263e-6685-4209-8678-ddd64afe429e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -928,7 +928,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>29449d23-510d-413c-a347-b288ae8620a6</tstamps>
+      <tstamps>626dacb0-5c1a-47f4-9bb1-2749a25c495d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -952,31 +952,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0ddfd391-ae09-4d82-9f9b-6b015723eca0</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C54">
-      <value>DNP</value>
-      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
-      <fields>
-        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Sheetname" value="esp32-cc1101-multiband"/>
-      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>7aa9d27c-5627-4852-8d46-f8f6f96cf1ed</tstamps>
+      <tstamps>db6ef11a-3be7-484a-a5a0-88f00c66776e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1000,7 +976,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f6195c44-785b-4008-b156-e0ac088af50b</tstamps>
+      <tstamps>21eaa0d9-ca72-42ff-8dfb-c35c915020e4</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1024,7 +1000,31 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>948e94bd-00d3-48f4-8092-40fda52be7cd</tstamps>
+      <tstamps>7317458e-8196-42e9-ab08-5db618d4120b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C62">
+      <value>100pF C0G</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1da70f91-4210-4b52-98ca-a3e98d259356</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1048,7 +1048,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0b1dde9a-ae07-4805-85a5-9b812fbccfac</tstamps>
+      <tstamps>7fd25229-45a5-4128-a56c-09da8212a0e7</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1072,7 +1072,151 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1f7e8524-98de-410f-80ee-530c0036c2db</tstamps>
+      <tstamps>e5d32e22-bc1a-4066-993f-478ec1c0102a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C72">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>46136918-cc88-4748-b324-44de4cdb522e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C73">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fc7b4bd5-3d0d-4f5f-b30c-f1ad4670cb18</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C74">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d6d1ccb7-7fc9-4478-81f7-7daecd6299b5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C75">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>821da044-1028-44c9-acc5-d7ada8455f9b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C76">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>53fc48c2-e77d-47f5-8cca-b22ff5859739</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C77">
+      <value>22uF 25V</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>71e9c29b-7808-4dfb-904e-4323b60466aa</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1096,7 +1240,7 @@
       <property name="ki_keywords" value="usb ethernet video"/>
       <property name="ki_fp_filters" value="SOT?23*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8f311460-7eab-461a-9a01-7f9e84032ae7</tstamps>
+      <tstamps>dd972237-4f9d-4305-8ca1-75269137de9e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1124,7 +1268,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>cca8bb13-39eb-46f1-aea9-4f665aebf5fd</tstamps>
+      <tstamps>308a852e-8555-4d83-95b1-e1ef84d82376</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1148,7 +1292,7 @@
       <property name="ki_keywords" value="LED diode"/>
       <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e5b9e8c3-4613-46d9-8303-5560d078b672</tstamps>
+      <tstamps>9bcf8e83-4647-44ec-810c-29e14adda736</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1172,7 +1316,7 @@
       <property name="ki_keywords" value="LED diode"/>
       <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c84fbbae-e77a-4059-a1f8-d2a80e232830</tstamps>
+      <tstamps>327ffc47-4c47-4808-96d3-3598ac539f05</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1183,10 +1327,10 @@
       </units>
     </comp>
     <comp ref="D5">
-      <value>RF ESD DNP</value>
-      <footprint>Diode_SMD:D_0402_1005Metric</footprint>
+      <value>PESD5V0F1BL</value>
+      <footprint>Diode_SMD:D_SOD-882</footprint>
       <fields>
-        <field name="Footprint">Diode_SMD:D_0402_1005Metric</field>
+        <field name="Footprint">Diode_SMD:D_SOD-882</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1196,7 +1340,7 @@
       <property name="ki_keywords" value="diode TVS thyrector"/>
       <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e4e157e2-21e8-4768-b094-482586c82632</tstamps>
+      <tstamps>861df1ad-73ee-4d31-91fb-0c6424459561</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1220,7 +1364,7 @@
       <property name="ki_keywords" value="resettable fuse PTC PPTC polyfuse polyswitch"/>
       <property name="ki_fp_filters" value="*polyfuse* *PTC*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>9f533cf4-e982-4c2f-a271-e31d23c57ef4</tstamps>
+      <tstamps>450d986e-b05f-43fd-9f22-86f270e3eb0f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1244,7 +1388,7 @@
       <property name="ki_keywords" value="L ferrite bead inductor filter"/>
       <property name="ki_fp_filters" value="Inductor_* L_* *Ferrite*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>705f73a4-7362-43ff-b488-3406becd23e5</tstamps>
+      <tstamps>f960bf94-cbf2-4254-b513-2a38cc83ec8e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1268,7 +1412,7 @@
       <property name="ki_keywords" value="usb universal serial bus type-C USB2.0"/>
       <property name="ki_fp_filters" value="USB*C*Receptacle*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c3768564-1ff1-48ec-8f06-d2487cefd0fc</tstamps>
+      <tstamps>e4f8c152-377a-4d9a-b48e-be8212774a07</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1307,7 +1451,7 @@
       <property name="ki_keywords" value="BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"/>
       <property name="ki_fp_filters" value="*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5cc52dc5-e6f1-457e-85ce-9ef29847b673</tstamps>
+      <tstamps>c0b203a1-52ac-4c17-9867-b9ab83964c33</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1318,7 +1462,7 @@
       </units>
     </comp>
     <comp ref="J3">
-      <value>EXPANSION (DNP)</value>
+      <value>EXPANSION</value>
       <footprint>Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical</footprint>
       <fields>
         <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical</field>
@@ -1331,7 +1475,7 @@
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>18178710-ad2d-4f7b-9007-c10bdf247b69</tstamps>
+      <tstamps>6125e45d-4d94-4572-9647-530a80e58120</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1349,36 +1493,38 @@
         </unit>
       </units>
     </comp>
-    <comp ref="J4">
-      <value>POWER ARM AUTO / EXT</value>
-      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</footprint>
+    <comp ref="J5">
+      <value>I2C 3V3</value>
+      <footprint>Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal</footprint>
       <fields>
-        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</field>
+        <field name="Footprint">Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="Connector_Generic" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <libsource lib="Connector_Generic_MountingPin" part="Conn_01x04_MountingPin" description="Generic connectable mounting pin connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="Sheetname" value="esp32-cc1101-multiband"/>
       <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
-      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??-1MP*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c8f914d7-2c6a-486b-a44e-eb8ac01c30f9</tstamps>
+      <tstamps>7aa06e4c-577e-49ef-80b4-f4a6027a51fd</tstamps>
       <units>
         <unit name="A">
           <pins>
             <pin num="1"/>
             <pin num="2"/>
             <pin num="3"/>
+            <pin num="4"/>
+            <pin num="MP"/>
           </pins>
         </unit>
       </units>
     </comp>
     <comp ref="L1">
-      <value>4.7uH XAL4030</value>
-      <footprint>Inductor_SMD:L_Coilcraft_XAL4030-XXX</footprint>
+      <value>4.7uH FXL0420</value>
+      <footprint>Inductor_SMD:L_Changjiang_FXL0420</footprint>
       <fields>
-        <field name="Footprint">Inductor_SMD:L_Coilcraft_XAL4030-XXX</field>
+        <field name="Footprint">Inductor_SMD:L_Changjiang_FXL0420</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1388,7 +1534,7 @@
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>00d4dbc8-f8a7-4385-a2f3-2099b912c6d5</tstamps>
+      <tstamps>b874922c-5c1a-4fe4-a23a-21086fe123a9</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1399,7 +1545,7 @@
       </units>
     </comp>
     <comp ref="L40">
-      <value>3.3nH 5%</value>
+      <value>5.6nH 2%</value>
       <footprint>Inductor_SMD:L_0402_1005Metric</footprint>
       <fields>
         <field name="Footprint">Inductor_SMD:L_0402_1005Metric</field>
@@ -1412,7 +1558,7 @@
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>92fd7545-75a4-42cc-916a-19a2a78d6790</tstamps>
+      <tstamps>91738888-d077-400d-a08d-e7fae0f70f64</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1436,7 +1582,7 @@
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ba3440da-9157-4028-8794-6abc3b6d824e</tstamps>
+      <tstamps>ec94e71a-8953-4d1c-84f0-c601eac00021</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1460,7 +1606,7 @@
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>978c4c89-ebb0-4329-92a7-b9fa97d3ca60</tstamps>
+      <tstamps>84fa93b6-4516-4308-becc-73997989d659</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1484,7 +1630,7 @@
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d32c342f-096a-461a-8713-ce3a048b5bbd</tstamps>
+      <tstamps>bdb06328-6afc-4ff7-aec8-d46b2e8e2a84</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1508,7 +1654,7 @@
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6c8df5e6-1b88-4031-ad8b-d8f2357c8f0d</tstamps>
+      <tstamps>622f2ad1-fcc0-45c8-ace4-4749b43b8875</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1532,7 +1678,7 @@
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>57e3c4cb-ec43-4eee-bed5-e0ec999f864d</tstamps>
+      <tstamps>8fcf2bd4-4b41-441f-8d78-d7614e5834a1</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1556,7 +1702,7 @@
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e251feca-efab-4da4-be4a-b8554d838a8f</tstamps>
+      <tstamps>3b293107-3da8-4f51-a774-9d5f584dab82</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1580,7 +1726,7 @@
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d3b923d1-bca8-4446-b79d-f67e4ab0e08b</tstamps>
+      <tstamps>991577e7-57e0-428b-8301-120696d296e8</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1604,7 +1750,7 @@
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d1e1a3f4-6844-47dc-9a1d-c24547ca49d6</tstamps>
+      <tstamps>d1f751a4-7c4a-4aa8-b459-e28ffcffe69b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1628,7 +1774,7 @@
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a6292150-9f11-4f11-a2d3-95d68d2e9b8c</tstamps>
+      <tstamps>40114693-e88e-4356-97ae-7c278bdad37d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1652,7 +1798,7 @@
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a0f610c7-a2cc-4333-8d4e-4de809781b17</tstamps>
+      <tstamps>affc2812-f237-4f0a-bb94-dac6e1e92bc1</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1676,7 +1822,7 @@
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ee69b6ee-e680-42cf-a154-4525949fbfed</tstamps>
+      <tstamps>99daa544-0237-4251-b53d-435cdf3e0192</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1700,7 +1846,7 @@
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5582a73d-750f-4be3-919f-92fcf4a6b731</tstamps>
+      <tstamps>fb10719a-96c8-43b7-9f3b-0067ce838307</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1722,7 +1868,7 @@
       <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
       <property name="ki_keywords" value="flag power"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>fac316d6-5300-4e44-b3da-4c7c194ec3e1</tstamps>
+      <tstamps>2524653a-a6fb-4dfd-8751-736ae86df372</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1743,7 +1889,7 @@
       <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
       <property name="ki_keywords" value="flag power"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8e49d5e1-19fe-471a-bafd-23616b9e9eb5</tstamps>
+      <tstamps>66e60d51-541a-4893-a0b8-61e512261b53</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1764,7 +1910,7 @@
       <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
       <property name="ki_keywords" value="flag power"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>22e131cc-7355-4ba4-84de-07ff67947e5e</tstamps>
+      <tstamps>be463f28-2b77-4906-9d7f-f1a4c6ba8605</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1785,7 +1931,7 @@
       <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
       <property name="ki_keywords" value="flag power"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7e5b7753-2be5-4c0b-84b1-790db6258a29</tstamps>
+      <tstamps>79c69a87-0825-47cd-8d88-0da9c2f14073</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1806,7 +1952,7 @@
       <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
       <property name="ki_keywords" value="flag power"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2f2cb300-9100-4cea-8c9e-337e9778c65b</tstamps>
+      <tstamps>1295b895-0645-4fb0-81e3-7334f7595459</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1816,7 +1962,7 @@
       </units>
     </comp>
     <comp ref="Q1">
-      <value>MMBT3904</value>
+      <value>MMBT3904-7-F</value>
       <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
       <fields>
         <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
@@ -1828,7 +1974,7 @@
       <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
       <property name="ki_keywords" value="BJT"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>257e0c94-e904-4f1c-b5db-c9927ebb5fed</tstamps>
+      <tstamps>c8421616-986e-473c-a010-c111cc0cbcd0</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1840,7 +1986,7 @@
       </units>
     </comp>
     <comp ref="Q2">
-      <value>MMBT3904</value>
+      <value>MMBT3904-7-F</value>
       <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
       <fields>
         <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
@@ -1852,13 +1998,36 @@
       <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
       <property name="ki_keywords" value="BJT"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>336b5a92-5b74-41bc-a334-5fc5c223ef27</tstamps>
+      <tstamps>a5129c69-d804-4012-81b7-cfeabcb80fbd</tstamps>
       <units>
         <unit name="A">
           <pins>
             <pin num="1"/>
             <pin num="3"/>
             <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q3">
+      <value>SSM3K15AMFV,L3F</value>
+      <footprint>Package_TO_SOT_SMD:SOT-723</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-723</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="ESP32_CC1101" part="SSM3K15AMFV" description=""/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4de419c8-955d-464b-b0ce-8a08bd1e66ba</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
           </pins>
         </unit>
       </units>
@@ -1877,7 +2046,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>193c6db4-f3e7-4ac6-8601-79a569b9be78</tstamps>
+      <tstamps>131533b9-57ee-4d1a-8aee-a1e89b774a91</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1901,7 +2070,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>19ca2292-9bae-4340-89de-28e45a8ab1de</tstamps>
+      <tstamps>5ec26f27-b275-42ed-9538-3a8a82a53e17</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1925,7 +2094,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>bd129856-1bb2-4933-9abf-6f84ac924147</tstamps>
+      <tstamps>f6ed21db-265c-4e05-af5e-da0420677661</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1949,7 +2118,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>221bf37d-3717-4493-bc29-ad5ef77f096a</tstamps>
+      <tstamps>15cc362f-7dff-49d4-8d76-2039cd35a92e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1973,7 +2142,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e2c80750-bb51-45e1-989f-2976ccf2d4c5</tstamps>
+      <tstamps>953a3548-3c0a-48e8-9af5-96f090c25f8f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1997,7 +2166,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a4903a6e-3fce-4224-8c5a-b58579b797bd</tstamps>
+      <tstamps>9321b525-03ec-4e77-951c-f6a2a93a6eb9</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2021,7 +2190,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7363388a-4a22-4c38-ae27-40c5e8b29457</tstamps>
+      <tstamps>49bde86e-fca9-4476-88fd-78f2d6b89d70</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2045,7 +2214,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f26b60b2-ef22-4193-90dc-d1d06a4750aa</tstamps>
+      <tstamps>fd508671-ba45-49d5-9605-d0e6f0d1ab32</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2069,7 +2238,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>72036e32-2e26-46c2-a35e-773ad74fc25a</tstamps>
+      <tstamps>6b39ba8b-5f9c-4102-ac29-c1c37c33896f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2093,7 +2262,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>82d65975-2200-4adf-87c5-68e325ed78f0</tstamps>
+      <tstamps>a6ebb89e-755e-485f-ad9e-cea37869eef7</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2117,7 +2286,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b98b8926-89d3-4a08-af35-f9670d1966e1</tstamps>
+      <tstamps>ef79bd17-2796-4273-b96d-8a952c845d9c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2141,7 +2310,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7f155ca3-d3cf-4f57-9b5e-affbb2ced1d6</tstamps>
+      <tstamps>e29f2ae5-8f82-44c5-85e0-3b8f73d1bcca</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2165,7 +2334,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5bd1534a-9d2a-4685-b653-e264677f5d6a</tstamps>
+      <tstamps>ae494496-c449-44dd-99e6-5bb80490845e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2189,7 +2358,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>086efc0d-7378-432e-9044-f62f77fc7363</tstamps>
+      <tstamps>98ba35db-780e-430a-9285-e76473e321c6</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2213,7 +2382,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f5beb88d-fb99-4852-9b48-1c89e691e88e</tstamps>
+      <tstamps>fae0258a-1ec4-4a92-ba37-df2db58cac9e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2237,7 +2406,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>abb125f1-4f80-4012-af80-4417fe311a02</tstamps>
+      <tstamps>05c01a2e-b397-437b-a017-15dd8dff0648</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2261,7 +2430,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d4dc2bbf-1cf6-43a2-b4c1-63939d48a133</tstamps>
+      <tstamps>f1e685f4-8cae-4ed3-9a26-4f231c262863</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2285,7 +2454,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>886108e8-cb92-45a0-bba2-5f820b60ed29</tstamps>
+      <tstamps>0503e547-4f3a-4481-a20c-01827ab29402</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2295,11 +2464,11 @@
         </unit>
       </units>
     </comp>
-    <comp ref="R41">
-      <value>0R</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+    <comp ref="R36">
+      <value>10k pullup</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
-        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2309,7 +2478,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6441be47-e2b2-48fa-9fb8-eba6023aaac5</tstamps>
+      <tstamps>d7d9973a-adb3-44bf-adec-56a6c7b75a65</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2333,7 +2502,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7290521a-01d2-402d-9fec-8e2a5402f09a</tstamps>
+      <tstamps>8350beea-d771-46c5-a278-4e05440a45d7</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2357,7 +2526,31 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>770d1ffc-acb6-4ab7-bc79-8bd6308f4704</tstamps>
+      <tstamps>dfed326e-08b1-433f-af94-dc84bdda0a59</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R62">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>90fc2a8e-37a9-405e-a48a-b7d0940f5f68</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2381,7 +2574,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d15dadc8-d376-47f7-8d3a-f31d4fb055fb</tstamps>
+      <tstamps>ff530fd3-1759-4ce8-87c3-dcd93010f382</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2405,7 +2598,271 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>77192475-73d1-40f4-ae7d-1cff0d8aa069</tstamps>
+      <tstamps>98e2e2c8-d65f-4668-ab45-4fabba85899f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R72">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>95fe07c2-d272-4005-9ffe-abdb734b57e2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R73">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4ced8581-abe4-4381-b58d-efb6189a1498</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R74">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9d69ca2b-4479-4dee-8085-a07d6d2fc855</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R75">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0935b648-673f-477b-bc12-b9710cb81b51</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R76">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>56e4d598-2d32-49cb-805d-f6c7477b7105</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R77">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6d44e236-7ec2-466c-8184-0c54418716b2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R78">
+      <value>0R</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0f11f2f8-28d8-4636-aa19-7b0be44e19ac</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R79">
+      <value>0.47R 1%</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>226996d3-aa51-47f8-a7dc-f66229413018</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R80">
+      <value>4.7k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>29976567-13f1-494f-91d1-77e29f222622</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R81">
+      <value>4.7k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>63b1a411-3584-4ab1-af2f-1f055a4d4a6c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SJ1">
+      <value>E110 ARM - DEFAULT OPEN</value>
+      <footprint>Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm</footprint>
+      <fields>
+        <field name="Footprint">Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Jumper" part="SolderJumper_2_Open" description="Solder Jumper, 2-pole, open"/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <property name="ki_keywords" value="solder jumper SPST"/>
+      <property name="ki_fp_filters" value="SolderJumper*Open*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bfa0c7c0-adf6-4278-97f6-2237a52c06f1</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2428,7 +2885,7 @@
       <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1706d89e-a9a5-410f-b96b-e8d294e423df</tstamps>
+      <tstamps>2ed06e8d-34fb-4eb1-bdf6-7e8d27aa133d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2451,7 +2908,7 @@
       <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1c10a158-1e6d-441c-a965-2b8fff171c06</tstamps>
+      <tstamps>19b073ce-2bd7-4c34-831a-98a636b381e5</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2475,7 +2932,7 @@
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ee5598a1-9290-42fb-924c-b7bf90b8b9b5</tstamps>
+      <tstamps>e18157b7-1ed5-4ec7-9730-f53d5ed7b189</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2498,7 +2955,7 @@
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>71559a41-3243-4405-b2a9-39b8ed6b2a97</tstamps>
+      <tstamps>26ce5d62-26a8-4cd0-8999-e3bedc07be12</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2521,7 +2978,7 @@
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a15df7cb-97a3-419a-a5f5-6cb0680d20eb</tstamps>
+      <tstamps>e66e7b18-b1cd-43a4-a3d4-9c3581b22804</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2544,7 +3001,7 @@
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5901a81a-1ac8-4534-8f62-1e66c34db2d3</tstamps>
+      <tstamps>800e0da9-2f45-4572-8916-171f46d9e642</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2567,7 +3024,7 @@
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>bed7cd89-a23e-47da-87b6-997511abf4ab</tstamps>
+      <tstamps>5e7906e7-8969-4d03-8229-aa366f791ae5</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2590,7 +3047,7 @@
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0a4ccfc0-0820-48fb-af00-2ce30c42ef1b</tstamps>
+      <tstamps>41be8a9d-4839-41c0-aff1-13788151848f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2613,7 +3070,7 @@
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e6c1a4f0-b0fe-4abe-987b-9aa3bd102d15</tstamps>
+      <tstamps>0bcd549b-d136-4ee7-8e46-af5d45f50b32</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2636,7 +3093,7 @@
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>785a30de-1222-403c-86e1-35c994a7d7f5</tstamps>
+      <tstamps>850d919d-a4ff-4419-99c6-cbe799d8859a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2659,7 +3116,7 @@
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>caf90109-cf58-4dc6-bc63-426f2d529994</tstamps>
+      <tstamps>da8a9501-1811-4ff4-9fd2-0fe4d3e83263</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2682,7 +3139,7 @@
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>9dd967ed-49f7-49ff-b699-41422ae4468b</tstamps>
+      <tstamps>173e3ab5-5318-436b-8474-6f70190ab36a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2705,7 +3162,7 @@
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a45d8c83-3ff3-433a-8ba4-22661fed7ece</tstamps>
+      <tstamps>6087c88c-d8b6-4c8f-b046-f9bf0af182eb</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2728,7 +3185,7 @@
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e4bdb021-e9d8-42a7-89f8-2bc77ce5e498</tstamps>
+      <tstamps>abc844c7-4b6c-44f9-8728-cd0a5c088c52</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2751,7 +3208,7 @@
       <property name="ki_keywords" value="RF Radio BT ESP ESP32 Espressif onboard PCB antenna"/>
       <property name="ki_fp_filters" value="ESP32?WROOM?32E*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7d96b1a2-b247-47d0-8245-2f60ea3f4e69</tstamps>
+      <tstamps>0fa321bb-bf3c-4b35-9362-79b8d5faedc8</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2810,7 +3267,7 @@
       <property name="Sheetname" value="esp32-cc1101-multiband"/>
       <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f3f683ee-3a07-40ec-8e1a-6ac97c43c87e</tstamps>
+      <tstamps>68241a8b-093c-45b8-ae03-941f847a1371</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2851,7 +3308,7 @@
       <property name="Sheetname" value="esp32-cc1101-multiband"/>
       <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>518ae9b1-bc86-40a3-9d9f-05938ea1eaef</tstamps>
+      <tstamps>f8d46252-45d8-4a13-bd5f-fae85460b04d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2896,7 +3353,7 @@
       <property name="Sheetname" value="esp32-cc1101-multiband"/>
       <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>cecee680-ebdf-45db-bc30-f80f3270ed89</tstamps>
+      <tstamps>9e975cb7-884c-46ff-a925-25e598a35086</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2943,7 +3400,7 @@
       <property name="ki_keywords" value="USB UART bridge"/>
       <property name="ki_fp_filters" value="QFN*4x4mm*P0.5mm*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c5080f20-b6e1-4188-aa3e-6d3677da0a8c</tstamps>
+      <tstamps>069bdfe6-6ce5-49d6-91c8-790a9282caf0</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2988,7 +3445,7 @@
       <property name="Sheetname" value="esp32-cc1101-multiband"/>
       <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8ea38238-72fb-4c42-b29b-025d0d3a960e</tstamps>
+      <tstamps>78d35165-2e53-4761-b959-7a2876a4b142</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3014,7 +3471,7 @@
       <property name="Sheetname" value="esp32-cc1101-multiband"/>
       <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>9d4d124f-91a7-4cf9-b9ce-29ab2c210836</tstamps>
+      <tstamps>0a1d8418-e09c-4fc0-a91c-be8ee9163d19</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3029,18 +3486,18 @@
       </units>
     </comp>
     <comp ref="U8">
-      <value>SN74LVC2G125DCTR</value>
-      <footprint>Package_SO:SSOP-8_2.95x2.8mm_P0.65mm</footprint>
+      <value>TXU0202DCUR</value>
+      <footprint>Package_SO:VSSOP-8_2.3x2mm_P0.5mm</footprint>
       <fields>
-        <field name="Footprint">Package_SO:SSOP-8_2.95x2.8mm_P0.65mm</field>
+        <field name="Footprint">Package_SO:VSSOP-8_2.3x2mm_P0.5mm</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="ESP32_CC1101" part="SN74LVC2G125" description=""/>
+      <libsource lib="ESP32_CC1101" part="TXU0202" description=""/>
       <property name="Sheetname" value="esp32-cc1101-multiband"/>
       <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0b0492ac-d484-402d-b316-f7d0d5760e6e</tstamps>
+      <tstamps>733b89e8-387f-4a2b-ae26-e7958ff7f25f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3052,6 +3509,86 @@
             <pin num="6"/>
             <pin num="7"/>
             <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U9">
+      <value>SN74LVC2G125DCTR</value>
+      <footprint>Package_SO:SSOP-8_2.95x2.8mm_P0.65mm</footprint>
+      <fields>
+        <field name="Footprint">Package_SO:SSOP-8_2.95x2.8mm_P0.65mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="ESP32_CC1101" part="SN74LVC2G125" description=""/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>255d0f6d-fd7f-442c-a8e3-6cbdcd00ceb5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U10">
+      <value>LM66100DCKR</value>
+      <footprint>Package_TO_SOT_SMD:SOT-363_SC-70-6</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-363_SC-70-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="ESP32_CC1101" part="LM66100" description=""/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>03375e54-e6e2-4417-9ed7-d758243f04ec</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U11">
+      <value>TPS3808G33DBVR</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-6</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="ESP32_CC1101" part="TPS3808G33" description=""/>
+      <property name="Sheetname" value="esp32-cc1101-multiband"/>
+      <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>62145eb6-a390-4d00-9e46-acecd5006547</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
           </pins>
         </unit>
       </units>
@@ -3068,7 +3605,7 @@
       <property name="Sheetname" value="esp32-cc1101-multiband"/>
       <property name="Sheetfile" value="esp32-cc1101-multiband.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f096550b-ed9f-40ca-9cf9-810f5a10a6fa</tstamps>
+      <tstamps>ae11f7c7-d5b2-44ec-830e-ef79d0655e63</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3157,24 +3694,6 @@
         <pin num="SH" name="SHIELD" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="Connector_Generic" part="Conn_01x03">
-      <description>Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
-      <footprints>
-        <fp>Connector*:*_1x??_*</fp>
-      </footprints>
-      <fields>
-        <field name="Reference">J</field>
-        <field name="Value">Conn_01x03</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description">Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
-      </fields>
-      <pins>
-        <pin num="1" name="Pin_1" type="passive"/>
-        <pin num="2" name="Pin_2" type="passive"/>
-        <pin num="3" name="Pin_3" type="passive"/>
-      </pins>
-    </libpart>
     <libpart lib="Connector_Generic" part="Conn_01x10">
       <description>Generic connector, single row, 01x10, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
       <footprints>
@@ -3198,6 +3717,26 @@
         <pin num="8" name="Pin_8" type="passive"/>
         <pin num="9" name="Pin_9" type="passive"/>
         <pin num="10" name="Pin_10" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic_MountingPin" part="Conn_01x04_MountingPin">
+      <description>Generic connectable mounting pin connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??-1MP*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x04_MountingPin</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connectable mounting pin connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="MP" name="MountPin" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="Device" part="C">
@@ -3436,6 +3975,24 @@
         <pin num="21" name="EP_GND" type="power_in"/>
       </pins>
     </libpart>
+    <libpart lib="ESP32_CC1101" part="LM66100">
+      <docs>https://www.ti.com/lit/ds/symlink/lm66100.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LM66100</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-363_SC-70-6</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/lm66100.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="~{CE}" type="input"/>
+        <pin num="4" name="NC" type="passive"/>
+        <pin num="5" name="~{ST}" type="open_collector"/>
+        <pin num="6" name="VOUT" type="power_out"/>
+      </pins>
+    </libpart>
     <libpart lib="ESP32_CC1101" part="PE42442">
       <docs>https://psemi.com/pdf/datasheets/pe42442ds.pdf</docs>
       <fields>
@@ -3493,6 +4050,21 @@
         <pin num="8" name="VCC" type="power_in"/>
       </pins>
     </libpart>
+    <libpart lib="ESP32_CC1101" part="SSM3K15AMFV">
+      <docs>https://toshiba.semicon-storage.com/info/SSM3K15AMFV_datasheet_en_20140301.pdf?did=2565&amp;prodName=SSM3K15AMFV</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SSM3K15AMFV</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-723</field>
+        <field name="Datasheet">https://toshiba.semicon-storage.com/info/SSM3K15AMFV_datasheet_en_20140301.pdf?did=2565&amp;prodName=SSM3K15AMFV</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="input"/>
+        <pin num="2" name="S" type="passive"/>
+        <pin num="3" name="D" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="ESP32_CC1101" part="TPS22918">
       <docs>https://www.ti.com/lit/ds/symlink/tps22918.pdf</docs>
       <fields>
@@ -3509,6 +4081,44 @@
         <pin num="4" name="CT" type="passive"/>
         <pin num="5" name="QOD" type="passive"/>
         <pin num="6" name="VOUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="ESP32_CC1101" part="TPS3808G33">
+      <docs>https://www.ti.com/lit/ds/symlink/tps3808.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS3808G33</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps3808.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~{RESET}" type="open_collector"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="~{MR}" type="input"/>
+        <pin num="4" name="CT" type="passive"/>
+        <pin num="5" name="SENSE" type="input"/>
+        <pin num="6" name="VDD" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="ESP32_CC1101" part="TXU0202">
+      <docs>https://www.ti.com/lit/ds/symlink/txu0202.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TXU0202</field>
+        <field name="Footprint">Package_SO:VSSOP-8_2.3x2mm_P0.5mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/txu0202.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="B2" type="input"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="VCCA" type="power_in"/>
+        <pin num="4" name="A2Y" type="tri_state"/>
+        <pin num="5" name="A1" type="input"/>
+        <pin num="6" name="OE" type="input"/>
+        <pin num="7" name="VCCB" type="power_in"/>
+        <pin num="8" name="B1Y" type="tri_state"/>
       </pins>
     </libpart>
     <libpart lib="Interface_USB" part="CP2102N-Axx-xQFN24">
@@ -3550,6 +4160,23 @@
         <pin num="23" name="~{DTR}" type="output"/>
         <pin num="24" name="~{DCD}" type="input"/>
         <pin num="25" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Jumper" part="SolderJumper_2_Open">
+      <description>Solder Jumper, 2-pole, open</description>
+      <footprints>
+        <fp>SolderJumper*Open*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value">SolderJumper_2_Open</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Solder Jumper, 2-pole, open</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="B" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="Power_Protection" part="USBLC6-2SC6">
@@ -3690,6 +4317,9 @@
     <library logical="Interface_USB">
       <uri>${KICAD10_SYMBOL_DIR}/Interface_USB.kicad_sym</uri>
     </library>
+    <library logical="Jumper">
+      <uri>${KICAD10_SYMBOL_DIR}/Jumper.kicad_sym</uri>
+    </library>
     <library logical="Power_Protection">
       <uri>${KICAD10_SYMBOL_DIR}/Power_Protection.kicad_sym</uri>
     </library>
@@ -3708,22 +4338,34 @@
   </libraries>
   <nets>
     <net code="1" name="/+3V3" class="POWER">
+      <node ref="C10" pin="1" pintype="passive"/>
       <node ref="C11" pin="1" pintype="passive"/>
       <node ref="C12" pin="1" pintype="passive"/>
       <node ref="C13" pin="1" pintype="passive"/>
       <node ref="C2" pin="1" pintype="passive"/>
       <node ref="C71" pin="1" pintype="passive"/>
+      <node ref="C72" pin="1" pintype="passive"/>
       <node ref="FB1" pin="1" pintype="passive"/>
       <node ref="J3" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J5" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="L1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="PWR5" pin="1" pintype="power_out"/>
       <node ref="R10" pin="2" pintype="passive"/>
       <node ref="R11" pin="2" pintype="passive"/>
       <node ref="R13" pin="1" pintype="passive"/>
+      <node ref="R72" pin="2" pintype="passive"/>
+      <node ref="R73" pin="2" pintype="passive"/>
+      <node ref="R74" pin="2" pintype="passive"/>
+      <node ref="R77" pin="2" pintype="passive"/>
+      <node ref="R80" pin="2" pintype="passive"/>
+      <node ref="R81" pin="2" pintype="passive"/>
       <node ref="TP3" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="2" pinfunction="VDD_2" pintype="power_in"/>
+      <node ref="U11" pin="5" pinfunction="SENSE_5" pintype="input"/>
+      <node ref="U11" pin="6" pinfunction="VDD_6" pintype="power_in"/>
       <node ref="U6" pin="1" pinfunction="FB_1" pintype="input"/>
-      <node ref="U8" pin="8" pinfunction="VCC_8" pintype="power_in"/>
+      <node ref="U8" pin="7" pinfunction="VCCB_7" pintype="power_in"/>
+      <node ref="U9" pin="8" pinfunction="VCC_8" pintype="power_in"/>
     </net>
     <net code="2" name="/+3V3_RF" class="POWER">
       <node ref="C20" pin="1" pintype="passive"/>
@@ -3742,6 +4384,7 @@
       <node ref="R33" pin="2" pintype="passive"/>
       <node ref="R34" pin="2" pintype="passive"/>
       <node ref="R35" pin="2" pintype="passive"/>
+      <node ref="R36" pin="2" pintype="passive"/>
       <node ref="U2" pin="11" pinfunction="AVDD_11" pintype="power_in"/>
       <node ref="U2" pin="14" pinfunction="AVDD_14" pintype="power_in"/>
       <node ref="U2" pin="15" pinfunction="AVDD_15" pintype="power_in"/>
@@ -3755,143 +4398,167 @@
       <node ref="C3" pin="1" pintype="passive"/>
       <node ref="C4" pin="1" pintype="passive"/>
       <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="C74" pin="1" pintype="passive"/>
       <node ref="C8" pin="1" pintype="passive"/>
-      <node ref="J4" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="PWR4" pin="1" pintype="power_out"/>
       <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="R75" pin="2" pintype="passive"/>
+      <node ref="R76" pin="2" pintype="passive"/>
+      <node ref="R78" pin="1" pintype="passive"/>
       <node ref="U5" pin="5" pinfunction="VIO_5" pintype="power_in"/>
       <node ref="U5" pin="6" pinfunction="VDD_6" pintype="power_in"/>
+      <node ref="U8" pin="3" pinfunction="VCCA_3" pintype="power_in"/>
     </net>
-    <net code="4" name="/AUTO_DTR_N" class="Default">
+    <net code="4" name="/AUTO_DTR_MAIN_N" class="Default">
       <node ref="Q2" pin="2" pinfunction="E_2" pintype="passive"/>
       <node ref="R20" pin="1" pintype="passive"/>
-      <node ref="U5" pin="23" pinfunction="~{DTR}_23" pintype="output"/>
+      <node ref="R72" pin="1" pintype="passive"/>
+      <node ref="U9" pin="6" pinfunction="1Y_6" pintype="tri_state"/>
     </net>
-    <net code="5" name="/AUTO_Q1_BASE" class="Default">
+    <net code="5" name="/AUTO_DTR_N" class="Default">
+      <node ref="U5" pin="23" pinfunction="~{DTR}_23" pintype="output"/>
+      <node ref="U9" pin="2" pinfunction="1A_2" pintype="input"/>
+    </net>
+    <net code="6" name="/AUTO_Q1_BASE" class="Default">
       <node ref="Q1" pin="1" pinfunction="B_1" pintype="input"/>
       <node ref="R20" pin="2" pintype="passive"/>
     </net>
-    <net code="6" name="/AUTO_Q2_BASE" class="Default">
+    <net code="7" name="/AUTO_Q2_BASE" class="Default">
       <node ref="Q2" pin="1" pinfunction="B_1" pintype="input"/>
       <node ref="R21" pin="2" pintype="passive"/>
     </net>
-    <net code="7" name="/AUTO_RTS_N" class="Default">
+    <net code="8" name="/AUTO_RTS_MAIN_N" class="Default">
       <node ref="Q1" pin="2" pinfunction="E_2" pintype="passive"/>
       <node ref="R21" pin="1" pintype="passive"/>
-      <node ref="U5" pin="19" pinfunction="~{RTS}_19" pintype="output"/>
+      <node ref="R73" pin="1" pintype="passive"/>
+      <node ref="U9" pin="3" pinfunction="2Y_3" pintype="tri_state"/>
     </net>
-    <net code="8" name="/BALUN_50R" class="RF_LOCAL">
+    <net code="9" name="/AUTO_RTS_N" class="Default">
+      <node ref="U5" pin="19" pinfunction="~{RTS}_19" pintype="output"/>
+      <node ref="U9" pin="5" pinfunction="2A_5" pintype="input"/>
+    </net>
+    <net code="10" name="/BALUN_50R" class="RF_LOCAL">
       <node ref="B1" pin="1" pinfunction="UNBAL_50R_1" pintype="passive"/>
       <node ref="L40" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="9" name="/BALUN_M1" class="RF_LOCAL">
+    <net code="11" name="/BALUN_M1" class="RF_LOCAL">
       <node ref="C43" pin="1" pintype="passive"/>
       <node ref="L40" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="L41" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="10" name="/BAL_N" class="RF_LOCAL">
+    <net code="12" name="/BAL_N" class="RF_LOCAL">
       <node ref="B1" pin="3" pinfunction="BAL_N_3" pintype="passive"/>
       <node ref="C40" pin="2" pintype="passive"/>
     </net>
-    <net code="11" name="/BAL_P" class="RF_LOCAL">
+    <net code="13" name="/BAL_P" class="RF_LOCAL">
       <node ref="B1" pin="4" pinfunction="BAL_P_4" pintype="passive"/>
       <node ref="C41" pin="2" pintype="passive"/>
     </net>
-    <net code="12" name="/BUCK_BST" class="Default">
+    <net code="14" name="/BUCK_BST" class="Default">
       <node ref="C14" pin="1" pintype="passive"/>
       <node ref="U6" pin="6" pinfunction="BST_6" pintype="passive"/>
     </net>
-    <net code="13" name="/BUCK_SW" class="POWER">
+    <net code="15" name="/BUCK_SW" class="POWER">
       <node ref="C14" pin="2" pintype="passive"/>
       <node ref="L1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U6" pin="5" pinfunction="SW_5" pintype="power_out"/>
     </net>
-    <net code="14" name="/CC1101_CSN" class="Default">
+    <net code="16" name="/CC1101_CSN" class="Default">
+      <node ref="R36" pin="1" pintype="passive"/>
       <node ref="TP7" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="33" pinfunction="IO21_33" pintype="bidirectional"/>
       <node ref="U2" pin="7" pinfunction="~{CSn}_7" pintype="input"/>
     </net>
-    <net code="15" name="/CC1101_DCOUPL" class="ANALOG_LOCAL">
+    <net code="17" name="/CC1101_DCOUPL" class="ANALOG_LOCAL">
       <node ref="C30" pin="1" pintype="passive"/>
       <node ref="U2" pin="5" pinfunction="DCOUPL_5" pintype="power_out"/>
     </net>
-    <net code="16" name="/CC1101_GDO0" class="Default">
+    <net code="18" name="/CC1101_GDO0" class="Default">
       <node ref="TP8" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="11" pinfunction="IO26_11" pintype="bidirectional"/>
       <node ref="U2" pin="6" pinfunction="GDO0_6" pintype="bidirectional"/>
     </net>
-    <net code="17" name="/CC1101_GDO2" class="Default">
+    <net code="19" name="/CC1101_GDO2" class="Default">
       <node ref="TP9" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="12" pinfunction="IO27_12" pintype="bidirectional"/>
       <node ref="U2" pin="3" pinfunction="GDO2_3" pintype="output"/>
     </net>
-    <net code="18" name="/CC1101_RBIAS" class="ANALOG_LOCAL">
+    <net code="20" name="/CC1101_RBIAS" class="ANALOG_LOCAL">
       <node ref="R30" pin="1" pintype="passive"/>
       <node ref="U2" pin="17" pinfunction="RBIAS_17" pintype="passive"/>
     </net>
-    <net code="19" name="/CC1101_RF_N" class="RF_LOCAL">
+    <net code="21" name="/CC1101_RF_N" class="RF_LOCAL">
       <node ref="C40" pin="1" pintype="passive"/>
       <node ref="C42" pin="1" pintype="passive"/>
       <node ref="U2" pin="13" pinfunction="RF_N_13" pintype="passive"/>
     </net>
-    <net code="20" name="/CC1101_RF_P" class="RF_LOCAL">
+    <net code="22" name="/CC1101_RF_P" class="RF_LOCAL">
       <node ref="C41" pin="1" pintype="passive"/>
       <node ref="C42" pin="2" pintype="passive"/>
       <node ref="U2" pin="12" pinfunction="RF_P_12" pintype="passive"/>
     </net>
-    <net code="21" name="/CC1101_XOSC_Q1" class="ANALOG_LOCAL">
+    <net code="23" name="/CC1101_XOSC_Q1" class="ANALOG_LOCAL">
       <node ref="C31" pin="1" pintype="passive"/>
       <node ref="U2" pin="8" pinfunction="XOSC_Q1_8" pintype="passive"/>
       <node ref="Y1" pin="1" pinfunction="XTAL1_1" pintype="passive"/>
     </net>
-    <net code="22" name="/CC1101_XOSC_Q2" class="ANALOG_LOCAL">
+    <net code="24" name="/CC1101_XOSC_Q2" class="ANALOG_LOCAL">
       <node ref="C32" pin="1" pintype="passive"/>
       <node ref="U2" pin="10" pinfunction="XOSC_Q2_10" pintype="passive"/>
       <node ref="Y1" pin="3" pinfunction="XTAL2_3" pintype="passive"/>
     </net>
-    <net code="23" name="/CHASSIS" class="Default">
+    <net code="25" name="/CHASSIS" class="Default">
       <node ref="C5" pin="1" pintype="passive"/>
       <node ref="J1" pin="SH" pinfunction="SHIELD_SH" pintype="passive"/>
       <node ref="R4" pin="1" pintype="passive"/>
     </net>
-    <net code="24" name="/CP2102_RST_N" class="Default">
+    <net code="26" name="/CP2102_RST_N" class="Default">
       <node ref="R3" pin="1" pintype="passive"/>
       <node ref="U5" pin="9" pinfunction="~{RST}_9" pintype="input"/>
     </net>
-    <net code="25" name="/ESP_EN" class="Default">
-      <node ref="C10" pin="1" pintype="passive"/>
-      <node ref="Q1" pin="3" pinfunction="C_3" pintype="passive"/>
+    <net code="27" name="/ESP_EN" class="Default">
       <node ref="R10" pin="1" pintype="passive"/>
-      <node ref="SW1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="3" pinfunction="EN_3" pintype="input"/>
+      <node ref="U11" pin="1" pinfunction="~{RESET}_1" pintype="open_collector"/>
+      <node ref="U8" pin="6" pinfunction="OE_6" pintype="input"/>
     </net>
-    <net code="26" name="/ESP_IO0" class="Default">
+    <net code="28" name="/ESP_IO0" class="Default">
       <node ref="Q2" pin="3" pinfunction="C_3" pintype="passive"/>
       <node ref="R11" pin="1" pintype="passive"/>
       <node ref="SW2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="25" pinfunction="IO0_25" pintype="bidirectional"/>
     </net>
-    <net code="27" name="/EXP_GPIO13" class="Default">
+    <net code="29" name="/ESP_RESET_REQUEST_N" class="Default">
+      <node ref="Q1" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="R74" pin="1" pintype="passive"/>
+      <node ref="SW1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U11" pin="3" pinfunction="~{MR}_3" pintype="input"/>
+    </net>
+    <net code="30" name="/EXP_GPIO13" class="Default">
       <node ref="J3" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="J5" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="R80" pin="1" pintype="passive"/>
       <node ref="U1" pin="16" pinfunction="IO13_16" pintype="bidirectional"/>
     </net>
-    <net code="28" name="/EXP_GPIO14" class="Default">
+    <net code="31" name="/EXP_GPIO14" class="Default">
       <node ref="J3" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
       <node ref="U1" pin="13" pinfunction="IO14_13" pintype="bidirectional"/>
     </net>
-    <net code="29" name="/EXP_GPIO22" class="Default">
+    <net code="32" name="/EXP_GPIO22" class="Default">
       <node ref="J3" pin="8" pinfunction="Pin_8_8" pintype="passive"/>
+      <node ref="J5" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="R81" pin="1" pintype="passive"/>
       <node ref="U1" pin="36" pinfunction="IO22_36" pintype="bidirectional"/>
     </net>
-    <net code="30" name="/EXP_GPIO34" class="Default">
+    <net code="33" name="/EXP_GPIO34" class="Default">
       <node ref="J3" pin="9" pinfunction="Pin_9_9" pintype="passive"/>
       <node ref="U1" pin="6" pinfunction="IO34_6" pintype="input"/>
     </net>
-    <net code="31" name="/EXP_GPIO35" class="Default">
+    <net code="34" name="/EXP_GPIO35" class="Default">
       <node ref="J3" pin="10" pinfunction="Pin_10_10" pintype="passive"/>
       <node ref="U1" pin="7" pinfunction="IO35_7" pintype="input"/>
     </net>
-    <net code="32" name="/GND" class="Default">
+    <net code="35" name="/GND" class="Default">
       <node ref="B1" pin="2" pinfunction="GND_2" pintype="passive"/>
       <node ref="C1" pin="2" pintype="passive"/>
       <node ref="C10" pin="2" pintype="passive"/>
@@ -3923,13 +4590,18 @@
       <node ref="C51" pin="2" pintype="passive"/>
       <node ref="C52" pin="2" pintype="passive"/>
       <node ref="C53" pin="2" pintype="passive"/>
-      <node ref="C54" pin="2" pintype="passive"/>
       <node ref="C6" pin="2" pintype="passive"/>
       <node ref="C60" pin="2" pintype="passive"/>
       <node ref="C61" pin="2" pintype="passive"/>
       <node ref="C7" pin="2" pintype="passive"/>
       <node ref="C70" pin="2" pintype="passive"/>
       <node ref="C71" pin="2" pintype="passive"/>
+      <node ref="C72" pin="2" pintype="passive"/>
+      <node ref="C73" pin="2" pintype="passive"/>
+      <node ref="C74" pin="2" pintype="passive"/>
+      <node ref="C75" pin="2" pintype="passive"/>
+      <node ref="C76" pin="2" pintype="passive"/>
+      <node ref="C77" pin="2" pintype="passive"/>
       <node ref="C8" pin="2" pintype="passive"/>
       <node ref="C9" pin="2" pintype="passive"/>
       <node ref="D1" pin="2" pinfunction="GND_2" pintype="passive"/>
@@ -3943,7 +4615,10 @@
       <node ref="J1" pin="B12" pinfunction="GND_B12" pintype="passive"/>
       <node ref="J2" pin="2" pinfunction="Ext_2" pintype="passive"/>
       <node ref="J3" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="J5" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J5" pin="MP" pinfunction="MountPin_MP" pintype="passive"/>
       <node ref="PWR1" pin="1" pintype="power_out"/>
+      <node ref="Q3" pin="2" pinfunction="S_2" pintype="passive"/>
       <node ref="R1" pin="2" pintype="passive"/>
       <node ref="R2" pin="2" pintype="passive"/>
       <node ref="R30" pin="2" pintype="passive"/>
@@ -3951,6 +4626,7 @@
       <node ref="R6" pin="2" pintype="passive"/>
       <node ref="R60" pin="2" pintype="passive"/>
       <node ref="R61" pin="2" pintype="passive"/>
+      <node ref="R62" pin="2" pintype="passive"/>
       <node ref="R70" pin="2" pintype="passive"/>
       <node ref="R71" pin="2" pintype="passive"/>
       <node ref="SW1" pin="2" pinfunction="2_2" pintype="passive"/>
@@ -3960,6 +4636,10 @@
       <node ref="U1" pin="15" pinfunction="GND_15" pintype="power_in"/>
       <node ref="U1" pin="38" pinfunction="GND_38" pintype="power_in"/>
       <node ref="U1" pin="39" pinfunction="GND_39" pintype="power_in"/>
+      <node ref="U10" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U10" pin="4" pinfunction="NC_4" pintype="passive"/>
+      <node ref="U10" pin="5" pinfunction="~{ST}_5" pintype="open_collector"/>
+      <node ref="U11" pin="2" pinfunction="GND_2" pintype="power_in"/>
       <node ref="U2" pin="16" pinfunction="GND_16" pintype="power_in"/>
       <node ref="U2" pin="19" pinfunction="GND_19" pintype="power_in"/>
       <node ref="U2" pin="21" pinfunction="EP_GND_21" pintype="power_in"/>
@@ -3999,228 +4679,251 @@
       <node ref="U5" pin="25" pinfunction="GND_25" pintype="passive"/>
       <node ref="U6" pin="4" pinfunction="GND_4" pintype="power_in"/>
       <node ref="U7" pin="2" pinfunction="GND_2" pintype="power_in"/>
-      <node ref="U8" pin="1" pinfunction="~{1OE}_1" pintype="input"/>
-      <node ref="U8" pin="4" pinfunction="GND_4" pintype="power_in"/>
-      <node ref="U8" pin="7" pinfunction="~{2OE}_7" pintype="input"/>
+      <node ref="U8" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U9" pin="1" pinfunction="~{1OE}_1" pintype="input"/>
+      <node ref="U9" pin="4" pinfunction="GND_4" pintype="power_in"/>
+      <node ref="U9" pin="7" pinfunction="~{2OE}_7" pintype="input"/>
       <node ref="Y1" pin="2" pinfunction="GND_2" pintype="passive"/>
       <node ref="Y1" pin="4" pinfunction="GND_4" pintype="passive"/>
     </net>
-    <net code="33" name="/MAIN_POWER_EN" class="Default">
-      <node ref="J4" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+    <net code="36" name="/MAIN_5V_SLEW" class="POWER">
+      <node ref="C73" pin="1" pintype="passive"/>
+      <node ref="U10" pin="1" pinfunction="VIN_1" pintype="power_in"/>
+      <node ref="U7" pin="5" pinfunction="QOD_5" pintype="passive"/>
+      <node ref="U7" pin="6" pinfunction="VOUT_6" pintype="power_out"/>
+    </net>
+    <net code="37" name="/MAIN_POWER_EN" class="Default">
       <node ref="R71" pin="1" pintype="passive"/>
+      <node ref="R78" pin="2" pintype="passive"/>
       <node ref="U7" pin="3" pinfunction="ON_3" pintype="input"/>
     </net>
-    <net code="34" name="/POWER_LED_A" class="Default">
+    <net code="38" name="/POWER_LED_A" class="Default">
       <node ref="D4" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="R13" pin="2" pintype="passive"/>
     </net>
-    <net code="35" name="/POWER_SLEW" class="Default">
+    <net code="39" name="/POWER_SLEW" class="Default">
       <node ref="C70" pin="1" pintype="passive"/>
       <node ref="U7" pin="4" pinfunction="CT_4" pintype="passive"/>
     </net>
-    <net code="36" name="/RF315_A" class="RF_LOCAL">
+    <net code="40" name="/RF315_A" class="RF_LOCAL">
       <node ref="L42" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="L43" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="L45" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="37" name="/RF315_B" class="RF_LOCAL">
+    <net code="41" name="/RF315_B" class="RF_LOCAL">
       <node ref="C46" pin="1" pintype="passive"/>
       <node ref="L43" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="L44" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="38" name="/RF315_TRAP" class="RF_LOCAL">
+    <net code="42" name="/RF315_TRAP" class="RF_LOCAL">
       <node ref="C45" pin="1" pintype="passive"/>
       <node ref="L45" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="39" name="/RF433_A" class="RF_LOCAL">
+    <net code="43" name="/RF433_A" class="RF_LOCAL">
       <node ref="C47" pin="1" pintype="passive"/>
       <node ref="L46" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="L47" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="40" name="/RF433_B" class="RF_LOCAL">
+    <net code="44" name="/RF433_B" class="RF_LOCAL">
       <node ref="C48" pin="1" pintype="passive"/>
       <node ref="L47" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="L48" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="41" name="/RF433_C" class="RF_LOCAL">
+    <net code="45" name="/RF433_C" class="RF_LOCAL">
       <node ref="C49" pin="1" pintype="passive"/>
       <node ref="L48" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="L49" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="42" name="/RF868_A" class="RF_LOCAL">
+    <net code="46" name="/RF868_A" class="RF_LOCAL">
       <node ref="C50" pin="1" pintype="passive"/>
       <node ref="L50" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="L51" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="43" name="/RF868_B" class="RF_LOCAL">
+    <net code="47" name="/RF868_B" class="RF_LOCAL">
       <node ref="C51" pin="1" pintype="passive"/>
       <node ref="L51" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U4" pin="14" pinfunction="RF1_14" pintype="passive"/>
     </net>
-    <net code="44" name="/RF_315_IN" class="RF_LOCAL">
+    <net code="48" name="/RF_315_IN" class="RF_LOCAL">
       <node ref="L42" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U3" pin="14" pinfunction="RF1_14" pintype="passive"/>
     </net>
-    <net code="45" name="/RF_315_OUT" class="RF_LOCAL">
+    <net code="49" name="/RF_315_OUT" class="RF_LOCAL">
       <node ref="L44" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U4" pin="8" pinfunction="RF3_8" pintype="passive"/>
     </net>
-    <net code="46" name="/RF_433_IN" class="RF_LOCAL">
+    <net code="50" name="/RF_433_IN" class="RF_LOCAL">
       <node ref="L46" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U3" pin="11" pinfunction="RF2_11" pintype="passive"/>
     </net>
-    <net code="47" name="/RF_433_OUT" class="RF_LOCAL">
+    <net code="51" name="/RF_433_OUT" class="RF_LOCAL">
       <node ref="L49" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U4" pin="11" pinfunction="RF2_11" pintype="passive"/>
     </net>
-    <net code="48" name="/RF_868_915_IN" class="RF_LOCAL">
+    <net code="52" name="/RF_868_915_IN" class="RF_LOCAL">
       <node ref="L50" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U3" pin="8" pinfunction="RF3_8" pintype="passive"/>
     </net>
-    <net code="49" name="/RF_COMBINED" class="RF_LOCAL">
+    <net code="53" name="/RF_COMBINED" class="RF_LOCAL">
       <node ref="C52" pin="1" pintype="passive"/>
       <node ref="L52" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U4" pin="22" pinfunction="RFC_22" pintype="passive"/>
     </net>
-    <net code="50" name="/RF_DISABLE" class="Default">
+    <net code="54" name="/RF_DISABLE" class="Default">
       <node ref="R33" pin="1" pintype="passive"/>
       <node ref="U1" pin="26" pinfunction="IO4_26" pintype="bidirectional"/>
       <node ref="U3" pin="19" pinfunction="V3_19" pintype="input"/>
       <node ref="U4" pin="19" pinfunction="V3_19" pintype="input"/>
     </net>
-    <net code="51" name="/RF_FEED" class="RF_LOCAL">
+    <net code="55" name="/RF_FEED" class="RF_LOCAL">
       <node ref="C53" pin="1" pintype="passive"/>
+      <node ref="C62" pin="1" pintype="passive"/>
       <node ref="L52" pin="2" pinfunction="2_2" pintype="passive"/>
-      <node ref="R41" pin="1" pintype="passive"/>
     </net>
-    <net code="52" name="/RF_OUT0" class="Default">
+    <net code="56" name="/RF_OUT0" class="Default">
       <node ref="J3" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
       <node ref="R34" pin="1" pintype="passive"/>
       <node ref="U1" pin="27" pinfunction="IO16_27" pintype="bidirectional"/>
       <node ref="U4" pin="17" pinfunction="V1_17" pintype="input"/>
     </net>
-    <net code="53" name="/RF_OUT1" class="Default">
+    <net code="57" name="/RF_OUT1" class="Default">
       <node ref="J3" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
       <node ref="R35" pin="1" pintype="passive"/>
       <node ref="U1" pin="28" pinfunction="IO17_28" pintype="bidirectional"/>
       <node ref="U4" pin="18" pinfunction="V2_18" pintype="input"/>
     </net>
-    <net code="54" name="/RF_SMA" class="RF_LOCAL">
-      <node ref="C54" pin="1" pintype="passive"/>
+    <net code="58" name="/RF_SMA" class="RF_LOCAL">
+      <node ref="C62" pin="2" pintype="passive"/>
       <node ref="D5" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="J2" pin="1" pinfunction="In_1" pintype="passive"/>
-      <node ref="R41" pin="2" pintype="passive"/>
+      <node ref="R62" pin="1" pintype="passive"/>
     </net>
-    <net code="55" name="/RF_SW0" class="Default">
+    <net code="59" name="/RF_SW0" class="Default">
       <node ref="R31" pin="1" pintype="passive"/>
       <node ref="TP10" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="8" pinfunction="IO32_8" pintype="bidirectional"/>
       <node ref="U3" pin="17" pinfunction="V1_17" pintype="input"/>
     </net>
-    <net code="56" name="/RF_SW1" class="Default">
+    <net code="60" name="/RF_SW1" class="Default">
       <node ref="R32" pin="1" pintype="passive"/>
       <node ref="TP11" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="9" pinfunction="IO33_9" pintype="bidirectional"/>
       <node ref="U3" pin="18" pinfunction="V2_18" pintype="input"/>
     </net>
-    <net code="57" name="/RF_SWITCH_IN" class="RF_LOCAL">
+    <net code="61" name="/RF_SWITCH_IN" class="RF_LOCAL">
       <node ref="C44" pin="1" pintype="passive"/>
       <node ref="L41" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U3" pin="22" pinfunction="RFC_22" pintype="passive"/>
     </net>
-    <net code="58" name="/SPI_MISO" class="Default">
+    <net code="62" name="/SPI_MISO" class="Default">
       <node ref="TP5" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="31" pinfunction="IO19_31" pintype="bidirectional"/>
       <node ref="U2" pin="2" pinfunction="SO_GDO1_2" pintype="output"/>
     </net>
-    <net code="59" name="/SPI_MOSI" class="Default">
+    <net code="63" name="/SPI_MOSI" class="Default">
       <node ref="TP6" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="37" pinfunction="IO23_37" pintype="bidirectional"/>
       <node ref="U2" pin="20" pinfunction="SI_20" pintype="input"/>
     </net>
-    <net code="60" name="/SPI_SCLK" class="Default">
+    <net code="64" name="/SPI_SCLK" class="Default">
       <node ref="TP4" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="30" pinfunction="IO18_30" pintype="bidirectional"/>
       <node ref="U2" pin="1" pinfunction="SCLK_1" pintype="input"/>
     </net>
-    <net code="61" name="/STATUS_LED" class="Default">
+    <net code="65" name="/STATUS_LED" class="Default">
       <node ref="R12" pin="1" pintype="passive"/>
       <node ref="U1" pin="10" pinfunction="IO25_10" pintype="bidirectional"/>
     </net>
-    <net code="62" name="/STATUS_LED_A" class="Default">
+    <net code="66" name="/STATUS_LED_A" class="Default">
       <node ref="D3" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="R12" pin="2" pintype="passive"/>
     </net>
-    <net code="63" name="/U3_RF4_TERM" class="Default">
+    <net code="67" name="/U3_RF4_TERM" class="Default">
       <node ref="R60" pin="1" pintype="passive"/>
       <node ref="U3" pin="5" pinfunction="RF4_5" pintype="passive"/>
     </net>
-    <net code="64" name="/U4_RF4_TERM" class="Default">
+    <net code="68" name="/U4_RF4_TERM" class="Default">
       <node ref="R61" pin="1" pintype="passive"/>
       <node ref="U4" pin="5" pinfunction="RF4_5" pintype="passive"/>
     </net>
-    <net code="65" name="/UART_RX_ESP" class="Default">
+    <net code="69" name="/UART_RX_ESP" class="Default">
+      <node ref="R77" pin="1" pintype="passive"/>
       <node ref="U1" pin="34" pinfunction="RXD0/IO3_34" pintype="bidirectional"/>
-      <node ref="U8" pin="6" pinfunction="1Y_6" pintype="tri_state"/>
+      <node ref="U8" pin="8" pinfunction="B1Y_8" pintype="tri_state"/>
     </net>
-    <net code="66" name="/UART_RX_USB" class="Default">
+    <net code="70" name="/UART_RX_USB" class="Default">
+      <node ref="R76" pin="1" pintype="passive"/>
       <node ref="U5" pin="20" pinfunction="RXD_20" pintype="input"/>
-      <node ref="U8" pin="3" pinfunction="2Y_3" pintype="tri_state"/>
+      <node ref="U8" pin="4" pinfunction="A2Y_4" pintype="tri_state"/>
     </net>
-    <net code="67" name="/UART_TX_ESP" class="Default">
+    <net code="71" name="/UART_TX_ESP" class="Default">
       <node ref="TP12" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="35" pinfunction="TXD0/IO1_35" pintype="bidirectional"/>
-      <node ref="U8" pin="5" pinfunction="2A_5" pintype="input"/>
+      <node ref="U8" pin="1" pinfunction="B2_1" pintype="input"/>
     </net>
-    <net code="68" name="/UART_TX_USB" class="Default">
+    <net code="72" name="/UART_TX_USB" class="Default">
       <node ref="U5" pin="21" pinfunction="TXD_21" pintype="output"/>
-      <node ref="U8" pin="2" pinfunction="1A_2" pintype="input"/>
+      <node ref="U8" pin="5" pinfunction="A1_5" pintype="input"/>
     </net>
-    <net code="69" name="/USB_ACTIVE" class="Default">
-      <node ref="J4" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+    <net code="73" name="/USB_ACTIVE" class="Default">
       <node ref="R70" pin="1" pintype="passive"/>
       <node ref="U5" pin="15" pinfunction="~{SUSPEND}_15" pintype="output"/>
     </net>
-    <net code="70" name="/USB_CC1" class="Default">
+    <net code="74" name="/USB_CC1" class="Default">
       <node ref="J1" pin="A5" pinfunction="CC1_A5" pintype="bidirectional"/>
       <node ref="R1" pin="1" pintype="passive"/>
     </net>
-    <net code="71" name="/USB_CC2" class="Default">
+    <net code="75" name="/USB_CC2" class="Default">
       <node ref="J1" pin="B5" pinfunction="CC2_B5" pintype="bidirectional"/>
       <node ref="R2" pin="1" pintype="passive"/>
     </net>
-    <net code="72" name="/USB_DM" class="USB">
+    <net code="76" name="/USB_DM" class="USB">
       <node ref="D1" pin="4" pinfunction="I/O2_4" pintype="passive"/>
       <node ref="U5" pin="4" pinfunction="D-_4" pintype="bidirectional"/>
     </net>
-    <net code="73" name="/USB_DM_CONN" class="USB">
+    <net code="77" name="/USB_DM_CONN" class="USB">
       <node ref="D1" pin="3" pinfunction="I/O2_3" pintype="passive"/>
       <node ref="J1" pin="A7" pinfunction="D-_A7" pintype="bidirectional"/>
       <node ref="J1" pin="B7" pinfunction="D-_B7" pintype="bidirectional"/>
     </net>
-    <net code="74" name="/USB_DP" class="USB">
+    <net code="78" name="/USB_DP" class="USB">
       <node ref="D1" pin="6" pinfunction="I/O1_6" pintype="passive"/>
+      <node ref="SJ1" pin="2" pinfunction="B_2" pintype="passive"/>
       <node ref="U5" pin="3" pinfunction="D+_3" pintype="bidirectional"/>
     </net>
-    <net code="75" name="/USB_DP_CONN" class="USB">
+    <net code="79" name="/USB_DP_CLAMP" class="Default">
+      <node ref="Q3" pin="3" pinfunction="D_3" pintype="passive"/>
+      <node ref="SJ1" pin="1" pinfunction="A_1" pintype="passive"/>
+    </net>
+    <net code="80" name="/USB_DP_CONN" class="USB">
       <node ref="D1" pin="1" pinfunction="I/O1_1" pintype="passive"/>
       <node ref="J1" pin="A6" pinfunction="D+_A6" pintype="bidirectional"/>
       <node ref="J1" pin="B6" pinfunction="D+_B6" pintype="bidirectional"/>
     </net>
-    <net code="76" name="/USB_VBUS_SENSE" class="Default">
+    <net code="81" name="/USB_STARTUP_CLAMP_GATE" class="Default">
+      <node ref="Q3" pin="1" pinfunction="G_1" pintype="input"/>
+      <node ref="R75" pin="1" pintype="passive"/>
+      <node ref="U5" pin="14" pinfunction="~{TXT}/GPIO.0_14" pintype="bidirectional"/>
+    </net>
+    <net code="82" name="/USB_VBUS_SENSE" class="Default">
       <node ref="R5" pin="2" pintype="passive"/>
       <node ref="R6" pin="1" pintype="passive"/>
       <node ref="U5" pin="8" pinfunction="VBUS_8" pintype="input"/>
     </net>
-    <net code="77" name="/VBUS_IN" class="POWER">
+    <net code="83" name="/VBUS_DAMP" class="Default">
+      <node ref="C77" pin="1" pintype="passive"/>
+      <node ref="R79" pin="2" pintype="passive"/>
+    </net>
+    <net code="84" name="/VBUS_IN" class="POWER">
       <node ref="F1" pin="1" pintype="passive"/>
       <node ref="J1" pin="A4" pinfunction="VBUS_A4" pintype="passive"/>
       <node ref="J1" pin="A9" pinfunction="VBUS_A9" pintype="passive"/>
       <node ref="J1" pin="B4" pinfunction="VBUS_B4" pintype="passive"/>
       <node ref="J1" pin="B9" pinfunction="VBUS_B9" pintype="passive"/>
     </net>
-    <net code="78" name="/VBUS_PROTECTED" class="POWER">
+    <net code="85" name="/VBUS_PROTECTED" class="POWER">
       <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="C75" pin="1" pintype="passive"/>
       <node ref="C9" pin="1" pintype="passive"/>
       <node ref="D1" pin="5" pinfunction="VBUS_5" pintype="passive"/>
       <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
@@ -4228,100 +4931,102 @@
       <node ref="J3" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="PWR2" pin="1" pintype="power_out"/>
       <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="R79" pin="1" pintype="passive"/>
       <node ref="TP2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U5" pin="7" pinfunction="VREGIN_7" pintype="power_in"/>
       <node ref="U7" pin="1" pinfunction="VIN_1" pintype="power_in"/>
     </net>
-    <net code="79" name="/VBUS_SWITCHED" class="POWER">
+    <net code="86" name="/VBUS_SWITCHED" class="POWER">
       <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C76" pin="1" pintype="passive"/>
+      <node ref="U10" pin="3" pinfunction="~{CE}_3" pintype="input"/>
+      <node ref="U10" pin="6" pinfunction="VOUT_6" pintype="power_out"/>
       <node ref="U6" pin="2" pinfunction="EN_2" pintype="input"/>
       <node ref="U6" pin="3" pinfunction="VIN_3" pintype="power_in"/>
-      <node ref="U7" pin="5" pinfunction="QOD_5" pintype="passive"/>
-      <node ref="U7" pin="6" pinfunction="VOUT_6" pintype="power_out"/>
     </net>
-    <net code="80" name="unconnected-(B1-DNC-Pad5)" class="Default">
+    <net code="87" name="unconnected-(B1-DNC-Pad5)" class="Default">
       <node ref="B1" pin="5" pinfunction="DNC_5" pintype="no_connect"/>
     </net>
-    <net code="81" name="unconnected-(B1-NC-Pad6)" class="Default">
+    <net code="88" name="unconnected-(B1-NC-Pad6)" class="Default">
       <node ref="B1" pin="6" pinfunction="NC_6" pintype="no_connect"/>
     </net>
-    <net code="82" name="unconnected-(J1-SBU1-PadA8)" class="Default">
+    <net code="89" name="unconnected-(J1-SBU1-PadA8)" class="Default">
       <node ref="J1" pin="A8" pinfunction="SBU1_A8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="83" name="unconnected-(J1-SBU2-PadB8)" class="Default">
+    <net code="90" name="unconnected-(J1-SBU2-PadB8)" class="Default">
       <node ref="J1" pin="B8" pinfunction="SBU2_B8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="84" name="unconnected-(U1-IO2-Pad24)" class="Default">
+    <net code="91" name="unconnected-(U1-IO2-Pad24)" class="Default">
       <node ref="U1" pin="24" pinfunction="IO2_24" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="85" name="unconnected-(U1-IO5-Pad29)" class="Default">
+    <net code="92" name="unconnected-(U1-IO5-Pad29)" class="Default">
       <node ref="U1" pin="29" pinfunction="IO5_29" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="86" name="unconnected-(U1-IO12-Pad14)" class="Default">
+    <net code="93" name="unconnected-(U1-IO12-Pad14)" class="Default">
       <node ref="U1" pin="14" pinfunction="IO12_14" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="87" name="unconnected-(U1-IO15-Pad23)" class="Default">
+    <net code="94" name="unconnected-(U1-IO15-Pad23)" class="Default">
       <node ref="U1" pin="23" pinfunction="IO15_23" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="88" name="unconnected-(U1-NC-Pad17)" class="Default">
+    <net code="95" name="unconnected-(U1-NC-Pad17)" class="Default">
       <node ref="U1" pin="17" pinfunction="NC_17" pintype="no_connect"/>
     </net>
-    <net code="89" name="unconnected-(U1-NC-Pad18)" class="Default">
+    <net code="96" name="unconnected-(U1-NC-Pad18)" class="Default">
       <node ref="U1" pin="18" pinfunction="NC_18" pintype="no_connect"/>
     </net>
-    <net code="90" name="unconnected-(U1-NC-Pad19)" class="Default">
+    <net code="97" name="unconnected-(U1-NC-Pad19)" class="Default">
       <node ref="U1" pin="19" pinfunction="NC_19" pintype="no_connect"/>
     </net>
-    <net code="91" name="unconnected-(U1-NC-Pad20)" class="Default">
+    <net code="98" name="unconnected-(U1-NC-Pad20)" class="Default">
       <node ref="U1" pin="20" pinfunction="NC_20" pintype="no_connect"/>
     </net>
-    <net code="92" name="unconnected-(U1-NC-Pad21)" class="Default">
+    <net code="99" name="unconnected-(U1-NC-Pad21)" class="Default">
       <node ref="U1" pin="21" pinfunction="NC_21" pintype="no_connect"/>
     </net>
-    <net code="93" name="unconnected-(U1-NC-Pad22)" class="Default">
+    <net code="100" name="unconnected-(U1-NC-Pad22)" class="Default">
       <node ref="U1" pin="22" pinfunction="NC_22" pintype="no_connect"/>
     </net>
-    <net code="94" name="unconnected-(U1-NC-Pad32)" class="Default">
+    <net code="101" name="unconnected-(U1-NC-Pad32)" class="Default">
       <node ref="U1" pin="32" pinfunction="NC_32" pintype="no_connect"/>
     </net>
-    <net code="95" name="unconnected-(U1-SENSOR_VN-Pad5)" class="Default">
+    <net code="102" name="unconnected-(U1-SENSOR_VN-Pad5)" class="Default">
       <node ref="U1" pin="5" pinfunction="SENSOR_VN_5" pintype="input+no_connect"/>
     </net>
-    <net code="96" name="unconnected-(U1-SENSOR_VP-Pad4)" class="Default">
+    <net code="103" name="unconnected-(U1-SENSOR_VP-Pad4)" class="Default">
       <node ref="U1" pin="4" pinfunction="SENSOR_VP_4" pintype="input+no_connect"/>
     </net>
-    <net code="97" name="unconnected-(U5-NC-Pad10)" class="Default">
+    <net code="104" name="unconnected-(U5-NC-Pad10)" class="Default">
       <node ref="U5" pin="10" pinfunction="NC_10" pintype="no_connect"/>
     </net>
-    <net code="98" name="unconnected-(U5-NC-Pad16)" class="Default">
+    <net code="105" name="unconnected-(U5-NC-Pad16)" class="Default">
       <node ref="U5" pin="16" pinfunction="NC_16" pintype="no_connect"/>
     </net>
-    <net code="99" name="unconnected-(U5-RS485/GPIO.2-Pad12)" class="Default">
+    <net code="106" name="unconnected-(U5-RS485/GPIO.2-Pad12)" class="Default">
       <node ref="U5" pin="12" pinfunction="RS485/GPIO.2_12" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="100" name="unconnected-(U5-SUSPEND-Pad17)" class="Default">
+    <net code="107" name="unconnected-(U5-SUSPEND-Pad17)" class="Default">
       <node ref="U5" pin="17" pinfunction="SUSPEND_17" pintype="output+no_connect"/>
     </net>
-    <net code="101" name="unconnected-(U5-~{CTS}-Pad18)" class="Default">
+    <net code="108" name="unconnected-(U5-~{CTS}-Pad18)" class="Default">
       <node ref="U5" pin="18" pinfunction="~{CTS}_18" pintype="input+no_connect"/>
     </net>
-    <net code="102" name="unconnected-(U5-~{DCD}-Pad24)" class="Default">
+    <net code="109" name="unconnected-(U5-~{DCD}-Pad24)" class="Default">
       <node ref="U5" pin="24" pinfunction="~{DCD}_24" pintype="input+no_connect"/>
     </net>
-    <net code="103" name="unconnected-(U5-~{DSR}-Pad22)" class="Default">
+    <net code="110" name="unconnected-(U5-~{DSR}-Pad22)" class="Default">
       <node ref="U5" pin="22" pinfunction="~{DSR}_22" pintype="input+no_connect"/>
     </net>
-    <net code="104" name="unconnected-(U5-~{RI}/CLK-Pad1)" class="Default">
+    <net code="111" name="unconnected-(U5-~{RI}/CLK-Pad1)" class="Default">
       <node ref="U5" pin="1" pinfunction="~{RI}/CLK_1" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="105" name="unconnected-(U5-~{RXT}/GPIO.1-Pad13)" class="Default">
+    <net code="112" name="unconnected-(U5-~{RXT}/GPIO.1-Pad13)" class="Default">
       <node ref="U5" pin="13" pinfunction="~{RXT}/GPIO.1_13" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="106" name="unconnected-(U5-~{TXT}/GPIO.0-Pad14)" class="Default">
-      <node ref="U5" pin="14" pinfunction="~{TXT}/GPIO.0_14" pintype="bidirectional+no_connect"/>
-    </net>
-    <net code="107" name="unconnected-(U5-~{WAKEUP}/GPIO.3-Pad11)" class="Default">
+    <net code="113" name="unconnected-(U5-~{WAKEUP}/GPIO.3-Pad11)" class="Default">
       <node ref="U5" pin="11" pinfunction="~{WAKEUP}/GPIO.3_11" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="114" name="unconnected-(U11-CT-Pad4)" class="Default">
+      <node ref="U11" pin="4" pinfunction="CT_4" pintype="passive+no_connect"/>
     </net>
   </nets>
 </export>

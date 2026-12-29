@@ -123,13 +123,16 @@ def oscillator_clearances(board,classes):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--pcb',type=Path,default=ROOT/'hardware/A3-routing-candidate.kicad_pcb')
-    ap.add_argument('--output',type=Path,default=ROOT/'reports/route-margins-A3.json')
+    meta=json.loads((ROOT/'hardware/design-revision.json').read_text())
+    ap.add_argument('--board','--pcb',dest='pcb',type=Path,default=ROOT/'hardware'/meta['board'])
+    ap.add_argument('--project',type=Path)
+    ap.add_argument('--output',type=Path,default=ROOT/'reports'/('route-margins-'+meta['revision']+'.json'))
     args=ap.parse_args();b=p.LoadBoard(str(args.pcb));fps={f.GetReference():f for f in b.GetFootprints()}
     def pad(key):r,n=key.split('.');return next(q for q in fps[r].Pads() if q.GetNumber()==n)
     nets={};paths=[]
+    diode_paths=([('U7.6','U10.1',.5),('U10.6','U6.3',.5)] if 'U10' in fps else [('U7.6','U6.3',.5)])
     for start,end,current in [('J1.A4','F1.1',.5),('J1.A9','F1.1',.5),('F1.2','U7.1',.5),
-        ('F1.2','U5.7',.02),('U7.6','U6.3',.5),('L1.2','U1.2',.5),('L1.2','FB1.1',.1),
+        ('F1.2','U5.7',.02),*diode_paths,('L1.2','U1.2',.5),('L1.2','FB1.1',.1),
         ('FB1.2','U2.4',.1),('FB1.2','U2.9',.1),('FB1.2','U3.16',.1),('FB1.2','U4.16',.1),
         ('U5.6','U5.5',.02),('U2.8','Y1.1',0),('U2.10','Y1.3',0)]:
         net=pad(start).GetNetname();assert net==pad(end).GetNetname(),(start,end)
@@ -140,7 +143,7 @@ def main():
             'copper_path_length_mm':round(sum(e.get('length_mm',0) for e in edges),3),
             'via_transitions':sum(e['kind']=='via' for e in edges),
             'minimum_trace_width_mm':round(min(e['width_mm'] for e in edges if e['kind']=='trace'),3)})
-    settings=json.loads(args.pcb.with_suffix('.kicad_pro').read_text())
+    settings=json.loads((args.project or args.pcb.with_suffix('.kicad_pro')).read_text())
     classes={n['pattern']:n['netclass'] for n in settings['net_settings']['netclass_patterns']}
     near=oscillator_clearances(b,classes)
     checks=[{'check':'Digital copper clears projected Q1 pad by >=0.20 mm on every layer',
@@ -156,6 +159,9 @@ def main():
                    'pass':all(q['modeled_drop_mV']<50 for q in paths if q['to']=='F1.1')})
     checks.append({'check':'RF branch copper paths modeled drop <25 mV at 0.1 A (bead excluded)',
                    'pass':all(q['modeled_drop_mV']<25 for q in paths if q['net']=='/+3V3_RF')})
+    if 'U10' in fps:
+        checks.append({'check':'Switched 5V copper paths each modeled drop <25 mV at 0.5 A (ICs excluded)',
+                       'pass':all(q['modeled_drop_mV']<25 for q in paths if q['from'] in ('U7.6','U10.6'))})
     report={'status':'PASS_SCREEN_ONLY' if all(c['pass'] for c in checks) else 'FAIL_SCREEN',
         'board':args.pcb.name,'paths':paths,'checks':checks,
         'screen_limits':'Project engineering screens, not quoted manufacturer maxima. Individual load cases are independent, not an approved simultaneous-load budget.',
