@@ -18,7 +18,7 @@ yet**, and the pictures are KiCad renders.
 
 ![Labelled top view of the board](docs/images/overview.png)
 
-| | |
+| Feature | Details |
 |---|---|
 | **Controller** | ESP32-WROOM-32E: Wi-Fi, Bluetooth, 8 MB flash |
 | **Radio** | TI CC1101 with a 26 MHz crystal |
