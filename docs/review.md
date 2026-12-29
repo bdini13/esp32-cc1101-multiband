@@ -3,8 +3,8 @@
 Date: 2026-12-28. Revision A5. **No board has been built. Everything here is a
 design check or a simulation, not a measurement.**
 
-The design passes every automated check and is ready for a quote once the owner
-signs off this exact version. The review was done by an AI assistant, not by an
+The design passes every automated check. The owner signed it off for a quote on
+2026-12-29; an order still needs separate approval. The review was done by an AI assistant, not by an
 RF engineer.
 
 ## Problems found and fixed
