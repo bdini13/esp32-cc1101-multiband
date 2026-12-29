@@ -4,20 +4,26 @@ One USB-C board with an ESP32 module, a CC1101 radio, and software-selected
 filters for 315, 433 and 868/915 MHz. The [schematic](schematic.pdf) has every
 part and pin.
 
+**Power and USB**
+
 ```mermaid
 flowchart LR
-  USB[USB-C 5 V] --> F[Fuse and surge damper] --> SW[Soft-start and reverse-current block] --> BUCK[3.3 V converter]
-  USB <--> UART[CP2102N USB to serial] <--> ESP
-  BUCK --> ESP[ESP32-WROOM-32E]
-  BUCK --> CC
-  ESP <-- SPI --> CC[CC1101] --> BAL[Balun] --> S1[Band switch]
-  S1 --> A[315 MHz filter] --> S2[Band switch]
-  S1 --> B[433 MHz filter] --> S2
-  S1 --> C[868/915 MHz filter] --> S2
-  S2 --> SMA[SMA antenna]
+  USB["USB-C, 5 V"] --> F["Fuse and<br/>surge damper"] --> SW["Soft start and<br/>reverse block"] --> BUCK["3.3 V<br/>converter"] --> LOAD["ESP32 and<br/>CC1101"]
+  USB <--> UART["CP2102N<br/>USB to serial"] <--> LOAD
 ```
 
-Radio signals travel both ways along the filter path.
+**Radio**
+
+```mermaid
+flowchart LR
+  CC["CC1101"] <--> BAL["Balun"] <--> S1["Band<br/>switch"]
+  S1 <--> A["315 MHz filter"] <--> S2["Band<br/>switch"]
+  S1 <--> B["433 MHz filter"] <--> S2
+  S1 <--> C["868/915 MHz filter"] <--> S2
+  S2 <--> SMA["SMA<br/>antenna"]
+```
+
+The ESP32 controls the radio over SPI and sets both band switches.
 
 ## Pins
 
