@@ -35,7 +35,8 @@ Boards are bought fully assembled, so there is nothing to solder.
 
 - [x] Circuit and layout
 - [x] [Pre-order review](docs/review.md) with radio and power simulations
-- [ ] Owner sign-off, quote and order of five assembled boards
+- [x] Owner sign-off for a quote
+- [ ] Quote and order of five assembled boards
 - [ ] First-board checks: power, USB, wall adapter, reception on each band
 - [ ] Receive firmware with band selection
 - [ ] Simple Wi-Fi or serial control

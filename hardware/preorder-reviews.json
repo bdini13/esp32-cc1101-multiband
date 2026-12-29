@@ -3,12 +3,11 @@
   "reviews": [
     {
       "id": "owner",
-      "status": "pending",
-      "reviewer": "",
-      "evidence": "",
+      "status": "approved",
+      "reviewer": "Bobby Dini (project owner)",
+      "evidence": "On 2026-12-29 the owner approved this version in chat, after being told that no engineer has reviewed it and the radio is untuned, so that the sign-off could be recorded and files exported for a quote. Recorded by the AI assistant. The only later edits are the two status lines about this sign-off in README.md and docs/review.md. Not an order approval.",
       "requirement": "Owner accepts building this exact design for personal use with all automated checks passing, knowing that no outside engineer has reviewed it and that the RF matching is untuned.",
-      "design_fingerprint": "",
-      "note": "The owner approved an earlier A5 layout for a quote on 2026-12-28. The pre-order review then changed parts and layout, so the owner has to sign off again before files are exported."
+      "design_fingerprint": "ed81df1728841fcfe3400852506b041736b1f732c72f8375f8d2514b103c2848"
     }
   ]
 }
