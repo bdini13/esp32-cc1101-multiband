@@ -1,0 +1,140 @@
+Reference,Value,Footprint,Proposed part,DNP,Qty per board,Qty for five,Status,Notes
+B1,B0310J50100AHF,ESP32_CC1101_RF:TTM_B0310J50100AHF,B0310J50100AHF,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
+C1,22uF 25V,Capacitor_SMD:C_1206_3216Metric,CC1206MKX5R8BB226,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"22uF 25V X5R 1206, chosen for DC-bias margin."
+C2,22uF 25V,Capacitor_SMD:C_1206_3216Metric,CC1206MKX5R8BB226,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"22uF 25V X5R 1206, chosen for DC-bias margin."
+C3,4.7uF,Capacitor_SMD:C_0603_1608Metric,GRM188R61A475KE15D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C4,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C5,4.7nF 1kV,Capacitor_SMD:C_1206_3216Metric,CC1206KKX7RCBB472,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C6,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C7,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C8,DNP,Capacitor_SMD:C_0603_1608Metric,GRM188R61A475KE15D,yes,0,0,DNP_DEFAULT,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C9,4.7uF,Capacitor_SMD:C_0603_1608Metric,GRM188R61A475KE15D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Bulk capacitor at U5 pin 7, next to C7."
+C10,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"U11 supply bypass, not an ESP_EN timing capacitor."
+C11,10uF,Capacitor_SMD:C_0603_1608Metric,CC0603KRX5R6BB106,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C12,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C13,22uF 25V,Capacitor_SMD:C_1206_3216Metric,CC1206MKX5R8BB226,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"22uF 25V X5R 1206, chosen for DC-bias margin."
+C14,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C20,10uF,Capacitor_SMD:C_0603_1608Metric,CC0603KRX5R6BB106,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C21,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C22,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C23,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C24,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C25,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C26,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C30,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C31,15pF C0G,Capacitor_SMD:C_0402_1005Metric,CC0402JRNPO9BN150,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,15 pF C0G starting value uses TI typical 2.5 pF total stray: 15/2+2.5=10 pF. Measure/trim.
+C32,15pF C0G,Capacitor_SMD:C_0402_1005Metric,CC0402JRNPO9BN150,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,15 pF C0G starting value uses TI typical 2.5 pF total stray: 15/2+2.5=10 pF. Measure/trim.
+C40,100pF C0G,Capacitor_SMD:C_0402_1005Metric,GRM1555C1H101JA01D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Murata C0G100pF50V +/-5% RF DC block; verify complete RF path with device models and conducted measurements.
+C41,100pF C0G,Capacitor_SMD:C_0402_1005Metric,GRM1555C1H101JA01D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Murata C0G100pF50V +/-5% RF DC block; verify complete RF path with device models and conducted measurements.
+C42,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+C43,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+C44,1.2pF C0G,Capacitor_SMD:C_0402_1005Metric,CC0402BRNPO9BN1R2,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+C45,8pF C0G,Capacitor_SMD:C_0402_1005Metric,CC0402CRNPO9BN8R0,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+C46,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+C47,10pF C0G,Capacitor_SMD:C_0402_1005Metric,CC0402JRNPO9BN100,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+C48,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+C49,6.2pF C0G,Capacitor_SMD:C_0402_1005Metric,CC0402CRNPO9BN6R2,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+C50,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+C51,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+C52,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+C53,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+C60,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C61,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C62,100pF C0G,Capacitor_SMD:C_0402_1005Metric,GRM1555C1H101JA01D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Murata C0G100pF50V +/-5% RF DC block; verify complete RF path with device models and conducted measurements.
+C70,10nF,Capacitor_SMD:C_0402_1005Metric,CC0402KRX7R9BB103,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C71,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C72,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C73,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C74,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C75,1uF,Capacitor_SMD:C_0603_1608Metric,CC0603KRX7R7BB105,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Local 1 uF input bypass for U7.
+C76,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Buck input high-frequency bypass, directly at U6 pins 3 and 4."
+C77,22uF 25V,Capacitor_SMD:C_1206_3216Metric,CC1206MKX5R8BB226,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Plug-in damper: keeps cable ringing below U7/U10's 6 V limit in simulation. Do not omit.
+D1,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,USBLC6-2SC6,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
+D2,PESD5V0S1UL,Diode_SMD:D_SOD-882,"PESD5V0S1UL,315",no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Nexperia SOD-882, 5 V unidirectional clamp on the USB supply."
+D3,STATUS GREEN,LED_SMD:LED_0603_1608Metric,APT1608LZGCK,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
+D4,POWER GREEN,LED_SMD:LED_0603_1608Metric,APT1608LZGCK,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
+D5,PESD5V0F1BL,Diode_SMD:D_SOD-882,"PESD5V0F1BL,315",no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Antenna static bleed and low-capacitance bidirectional ESD clamp at the SMA.
+F1,750mA PTC,Fuse:Fuse_1206_3216Metric,MF-NSMF075-2,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Bourns 1206, hold 0.75 A at 23 C, 6 V. NOT a USB current limiter; test fault/thermal behavior."
+FB1,600R@100MHz,Inductor_SMD:L_0603_1608Metric,BLM18AG601SN1D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Murata 0603, 600 ohm at 100 MHz, 0.5 A, DCR <=0.38 ohm."
+J1,USB-C USB2.0,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,TYPE-C-31-M-12,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,HRO base M-12 variant; do not substitute M-12A/B/C without drawing review.
+J2,SMA FEMALE VERTICAL 50 OHM,Connector_Coaxial:SMA_Amphenol_132134_Vertical,132134,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Amphenol standard SMA female, straight through-hole, 50 ohm."
+J3,EXPANSION,Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical,PZ254V-11-10P,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
+J5,I2C 3V3,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,SM04B-SRSS-TB(LF)(SN),no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
+L1,4.7uH FXL0420,Inductor_SMD:L_Changjiang_FXL0420,FXL0420-4R7-M,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Molded 4.7uH +/-20%, 105 mohm DCR, 3 A saturation."
+L40,5.6nH 2%,Inductor_SMD:L_0402_1005Metric,LQW15AN5N6B80D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+L41,6.8nH 5%,Inductor_SMD:L_0402_1005Metric,0402HP-6N8XJRW,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+L42,10nH 5%,Inductor_SMD:L_0402_1005Metric,0402HP-10NXJRW,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+L43,0R,Inductor_SMD:L_0402_1005Metric,RC0402JR-070RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+L44,10nH 5%,Inductor_SMD:L_0402_1005Metric,0402HP-10NXJRW,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+L45,3.6nH 5%,Inductor_SMD:L_0402_1005Metric,0402HP-3N6XJRW,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+L46,0R,Inductor_SMD:L_0402_1005Metric,RC0402JR-070RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+L47,0R,Inductor_SMD:L_0402_1005Metric,RC0402JR-070RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+L48,15nH 5%,Inductor_SMD:L_0402_1005Metric,0402HP-15NXJRW,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+L49,0R,Inductor_SMD:L_0402_1005Metric,RC0402JR-070RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+L50,0R,Inductor_SMD:L_0402_1005Metric,RC0402JR-070RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+L51,10nH 5%,Inductor_SMD:L_0402_1005Metric,0402HP-10NXJRW,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+L52,2.2nH 5%,Inductor_SMD:L_0402_1005Metric,0402HP-2N2XJRW,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+Q1,MMBT3904-7-F,Package_TO_SOT_SMD:SOT-23,MMBT3904-7-F,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
+Q2,MMBT3904-7-F,Package_TO_SOT_SMD:SOT-23,MMBT3904-7-F,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
+Q3,"SSM3K15AMFV,L3F",Package_TO_SOT_SMD:SOT-723,"SSM3K15AMFV,L3F",no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Optional CP2102N E110 D+ clamp, inactive while SJ1 is open."
+R1,5.1k 1%,Resistor_SMD:R_0603_1608Metric,RC0603FR-075K1L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R2,5.1k 1%,Resistor_SMD:R_0603_1608Metric,RC0603FR-075K1L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R3,1k,Resistor_SMD:R_0603_1608Metric,RC0603FR-071KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R4,1M,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R5,22.1k 1%,Resistor_SMD:R_0603_1608Metric,RC0603FR-0722K1L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R6,47.5k 1%,Resistor_SMD:R_0603_1608Metric,RC0603FR-0747K5L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R10,10k,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R11,10k,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R12,330R 1%,Resistor_SMD:R_0603_1608Metric,RC0603FR-07330RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R13,330R 1%,Resistor_SMD:R_0603_1608Metric,RC0603FR-07330RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R20,10k,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R21,10k,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R30,56k 1%,Resistor_SMD:R_0402_1005Metric,RC0402FR-0756KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R31,10k pullup,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R32,10k pullup,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R33,10k pullup,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R34,10k pullup,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R35,10k pullup,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R36,10k pullup,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R60,49.9R 1%,Resistor_SMD:R_0402_1005Metric,RC0402FR-0749R9L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R61,49.9R 1%,Resistor_SMD:R_0402_1005Metric,RC0402FR-0749R9L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R62,100k,Resistor_SMD:R_0402_1005Metric,RC0402FR-07100KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Antenna static bleed and low-capacitance bidirectional ESD clamp at the SMA.
+R70,10k,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R71,100k,Resistor_SMD:R_0603_1608Metric,RC0603FR-07100KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R72,10k,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R73,10k,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R74,10k,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R75,100k,Resistor_SMD:R_0603_1608Metric,RC0603FR-07100KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R76,100k,Resistor_SMD:R_0603_1608Metric,RC0603FR-07100KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R77,100k,Resistor_SMD:R_0603_1608Metric,RC0603FR-07100KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R78,0R,Resistor_SMD:R_0402_1005Metric,RC0402JR-070RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Fitted 0 ohm link: the main rail starts on a wall adapter or a computer.
+R79,0.47R 1%,Resistor_SMD:R_0805_2012Metric,RL0805FR-070R47L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Plug-in damper: keeps cable ringing below U7/U10's 6 V limit in simulation. Do not omit.
+R80,4.7k,Resistor_SMD:R_0402_1005Metric,RC0402FR-074K7L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R81,4.7k,Resistor_SMD:R_0402_1005Metric,RC0402FR-074K7L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+SJ1,E110 ARM - DEFAULT OPEN,Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,"PCB solder jumper; LEAVE OPEN. Only close after CP2102N GPIO.0 is configured LOW, otherwise USB cannot enumerate."
+SW1,RESET,Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2,KMR221NGULCLFS,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"C&K/Littelfuse KMR221NG ULC LFS (Y78B22124FP): ultra-low-current, no ground-terminal variant; no ordinary KMR221G substitution."
+SW2,BOOT,Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2,KMR221NGULCLFS,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"C&K/Littelfuse KMR221NG ULC LFS (Y78B22124FP): ultra-low-current, no ground-terminal variant; no ordinary KMR221G substitution."
+TP1,GND,TestPoint:TestPoint_Pad_D1.0mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,
+TP2,VBUS_PROTECTED,TestPoint:TestPoint_Pad_D1.0mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,
+TP3,+3V3,TestPoint:TestPoint_Pad_D1.0mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,
+TP4,SPI_SCLK,TestPoint:TestPoint_Pad_D1.0mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,
+TP5,SPI_MISO,TestPoint:TestPoint_Pad_D1.0mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,
+TP6,SPI_MOSI,TestPoint:TestPoint_Pad_D1.0mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,
+TP7,CC1101_CSN,TestPoint:TestPoint_Pad_D1.0mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,
+TP8,CC1101_GDO0,TestPoint:TestPoint_Pad_D1.0mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,
+TP9,CC1101_GDO2,TestPoint:TestPoint_Pad_D1.0mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,
+TP10,RF_SW0,TestPoint:TestPoint_Pad_D1.0mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,
+TP11,RF_SW1,TestPoint:TestPoint_Pad_D1.0mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,
+TP12,UART_TX_ESP,TestPoint:TestPoint_Pad_D1.0mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,
+U1,ESP32-WROOM-32E-N8,RF_Module:ESP32-WROOM-32E,ESP32-WROOM-32E-N8,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
+U2,CC1101RGPR,Package_DFN_QFN:Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm_ThermalVias,CC1101RGPR,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
+U3,PE42442A-Z,ESP32_CC1101_RF:pSemi_PE42442_QFN24,PE42442A-Z,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,30 MHz to 6 GHz switch; its rating does not validate the complete RF chain.
+U4,PE42442A-Z,ESP32_CC1101_RF:pSemi_PE42442_QFN24,PE42442A-Z,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,30 MHz to 6 GHz switch; its rating does not validate the complete RF chain.
+U5,CP2102N-A02-GQFN24,Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm,CP2102N-A02-GQFN24,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
+U6,AP63203WU-7,ESP32_CC1101_RF:Diodes_TSOT26,AP63203WU-7,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Fixed 3.3 V buck; input must stay >=3.8 V. 2 A IC rating is NOT USB/board capacity.
+U7,TPS22918DBVR,Package_TO_SOT_SMD:SOT-23-6,TPS22918DBVR,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
+U8,TXU0202DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,TXU0202DCUR,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Dual-supply UART isolation; VCCA=USB3V3, VCCB=main3V3; OE=ESP_EN. Do not substitute a single-supply buffer."
+U9,SN74LVC2G125DCTR,Package_SO:SSOP-8_2.95x2.8mm_P0.65mm,SN74LVC2G125DCTR,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Main-domain DTR/RTS buffer with Ioff; both Q1/Q2 bases and emitters must use buffered signals.
+U10,LM66100DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,LM66100DCKR,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Ideal diode after U7; CE tied to own VOUT for reverse blocking. ST/NC grounded; QOD only discharges pre-diode node.
+U11,TPS3808G33DBVR,Package_TO_SOT_SMD:SOT-23-6,TPS3808G33DBVR,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"3.07 V supervisor; CT open gives a 12 to 28 ms reset delay. Q1 and SW1 drive MR, RESET drives ESP_EN."
+Y1,ABM8-26.000MHZ-10-1-U-T,ESP32_CC1101_RF:Abracon_ABM8_4Pin_3.2x2.5mm,ABM8-26.000MHZ-10-1-U-T,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"26 MHz, four pads, CL 10 pF, ESR 50 ohm; -10 to +60 C part rating. Startup and load trim pending."

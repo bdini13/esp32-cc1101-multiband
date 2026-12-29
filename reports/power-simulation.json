@@ -1,0 +1,48 @@
+{
+  "kind": "SIMULATION_NOT_MEASUREMENT",
+  "limit_v": 6.0,
+  "supply_v": 5.25,
+  "plug_in_peak_v_at_u7": {
+    "short stiff cable": {
+      "without_damper": 7.18,
+      "with_r79_c77": 5.24
+    },
+    "typical 1 m": {
+      "without_damper": 6.98,
+      "with_r79_c77": 5.22
+    },
+    "thin 2 m": {
+      "without_damper": 6.69,
+      "with_r79_c77": 5.15
+    },
+    "low-loss worst case": {
+      "without_damper": 7.84,
+      "with_r79_c77": 5.25
+    }
+  },
+  "start_up": {
+    "rise_ms": 27.6,
+    "inrush_ma": 3.2
+  },
+  "running_at_40c_ambient": [
+    {
+      "load_a": 0.15,
+      "buck_input_v": 4.93,
+      "input_a": 0.114,
+      "buck_junction_c": 46
+    },
+    {
+      "load_a": 0.35,
+      "buck_input_v": 4.82,
+      "input_a": 0.272,
+      "buck_junction_c": 53
+    },
+    {
+      "load_a": 0.56,
+      "buck_input_v": 4.71,
+      "input_a": 0.446,
+      "buck_junction_c": 59
+    }
+  ],
+  "lowest_adapter_v_at_0.56a": 4.16
+}

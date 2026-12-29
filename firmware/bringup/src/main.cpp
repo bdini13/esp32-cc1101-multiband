@@ -12,6 +12,7 @@ constexpr uint8_t kStatusLed = 25;
 struct RfPins {
   void high(uint8_t pin) { digitalWrite(pin,HIGH); }
   void output(uint8_t pin) { pinMode(pin,OUTPUT); }
+  void delayUs(uint32_t value) { delayMicroseconds(value); }
 };
 
 SPIClass radioSpi(VSPI);
@@ -22,6 +23,7 @@ struct RadioHal {
     digitalWrite(Pins::kMosi, LOW);
     pinMode(Pins::kSclk, OUTPUT);
     pinMode(Pins::kMosi, OUTPUT);
+    pinMode(Pins::kMiso, INPUT);
   }
   void endResetPins() {
     radioSpi.begin(Pins::kSclk, Pins::kMiso, Pins::kMosi, Pins::kChipSelect);
@@ -40,12 +42,11 @@ struct RadioHal {
   void isolateRf() {
     RfPins pins;
     RfBoot::isolate(pins);
-    delayMicroseconds(10);
   }
 };
 
 void setup() {
-  // A3 ONLY: PE42442 V3/V2/V1=111 is all-off. External pullups protect
+  // PE42442 V3/V2/V1=111 is all-off. External pullups protect
   // RF selection during reset/boot, before firmware has executed.
   digitalWrite(Pins::kChipSelect, HIGH);
   pinMode(Pins::kChipSelect, OUTPUT);
@@ -62,16 +63,16 @@ void setup() {
 
   Serial.begin(115200);
   delay(300);
-  Serial.println("ESP32 + CC1101 A3 digital diagnostics v3 (PE42442)");
+  Serial.println("ESP32 + CC1101 digital diagnostics v4 (PE42442 pin map)");
   radioSpi.begin(Pins::kSclk, Pins::kMiso, Pins::kMosi, Pins::kChipSelect);
   RadioHal hal;
   Diagnostics::Radio<RadioHal> radio(hal);
   const auto result = radio.run();
-  Serial.printf("RESULT=%s PARTNUM=0x%02X VERSION=0x%02X MARCSTATE=0x%02X\n",
+  Serial.printf("RESULT=%s PARTNUM=0x%02X VERSION=0x%02X MARCSTATE=0x%02X IOCFG0=0x%02X\n",
                 Diagnostics::errorName(result.error), result.part,
-                result.version, result.state);
+                result.version, result.state, result.gdo0);
   digitalWrite(Pins::kStatusLed, result.ok() ? HIGH : LOW);
-  Serial.println("RF paths remain isolated. No RX/TX profile or command issued.");
+  Serial.println("RF controls commanded all-off. No RX/TX profile or command issued.");
   Serial.println("Digital check only; this is not RF or board qualification.");
 }
 

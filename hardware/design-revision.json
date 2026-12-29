@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "revision": "A5",
+  "board": "esp32-cc1101-multiband.kicad_pcb",
+  "schematic": "esp32-cc1101-multiband.kicad_sch",
+  "engineering_items_file": "engineering-items.json",
+  "reviews_file": "preorder-reviews.json",
+  "evidence_paths": [
+    "docs/images/hero.jpg",
+    "docs/images/overview.png",
+    "docs/images/bottom.jpg",
+    "docs/schematic.pdf"
+  ]
+}

@@ -428,6 +428,10 @@
         "pattern": "/CC1101_XOSC_Q2"
       },
       {
+        "netclass": "POWER",
+        "pattern": "/MAIN_5V_SLEW"
+      },
+      {
         "netclass": "RF_LOCAL",
         "pattern": "/RF315_A"
       },
@@ -549,5 +553,13 @@
       "version": 0
     },
     "tuning_profiles_impedance_geometric": []
+  },
+  "erc": {
+    "erc_exclusions": [
+      [
+        "pin_to_pin|5232400|444500|f68da1f6-df97-426e-b8b4-5a6143c840dd|195dff94-a5b1-440b-9004-b52c0a6f7619|/ce38d606-715e-4393-8ff6-27d5421b4460|/ce38d606-715e-4393-8ff6-27d5421b4460|/ce38d606-715e-4393-8ff6-27d5421b4460",
+        "A4-LM66100-ST-GND: U10.5 unused open-drain ST intentionally tied to GND per TI LM66100 SLVSEZ8A section 5. Only U10.5/PWR1.1 is excluded. https://www.ti.com/lit/ds/symlink/lm66100.pdf"
+      ]
+    ]
   }
 }

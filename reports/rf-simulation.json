@@ -1,0 +1,87 @@
+{
+  "kind": "SIMULATION_NOT_MEASUREMENT",
+  "borrowed_values": {
+    "315": {
+      "mismatch_db": 0.21,
+      "mismatch_p95_db": 0.33,
+      "total_loss_db": 3.31,
+      "return_loss_at_balun_db": 15.5
+    },
+    "433.92": {
+      "mismatch_db": 0.12,
+      "mismatch_p95_db": 0.32,
+      "total_loss_db": 3.41,
+      "return_loss_at_balun_db": 12.9
+    },
+    "868.35": {
+      "mismatch_db": 1.68,
+      "mismatch_p95_db": 2.02,
+      "total_loss_db": 4.11,
+      "return_loss_at_balun_db": 15.1
+    },
+    "915": {
+      "mismatch_db": 1.38,
+      "mismatch_p95_db": 1.84,
+      "total_loss_db": 3.81,
+      "return_loss_at_balun_db": 16.9
+    }
+  },
+  "fitted_values": {
+    "315": {
+      "mismatch_db": 0.12,
+      "mismatch_p95_db": 0.23,
+      "total_loss_db": 3.23,
+      "return_loss_at_balun_db": 14.0
+    },
+    "433.92": {
+      "mismatch_db": 0.03,
+      "mismatch_p95_db": 0.19,
+      "total_loss_db": 3.33,
+      "return_loss_at_balun_db": 11.3
+    },
+    "868.35": {
+      "mismatch_db": 0.84,
+      "mismatch_p95_db": 1.04,
+      "total_loss_db": 3.29,
+      "return_loss_at_balun_db": 19.3
+    },
+    "915": {
+      "mismatch_db": 0.6,
+      "mismatch_p95_db": 0.82,
+      "total_loss_db": 3.05,
+      "return_loss_at_balun_db": 29.2
+    }
+  },
+  "harmonic_rejection_db": {
+    "315": [
+      10.2,
+      15.8
+    ],
+    "433.92": [
+      16.7,
+      35.4
+    ],
+    "868.35": [
+      8.6,
+      20.5
+    ],
+    "915": [
+      9.8,
+      21.6
+    ]
+  },
+  "fitted": {
+    "L40": 5.6,
+    "L41": 6.8,
+    "C44": 1.2,
+    "L42": 10,
+    "L45": 3.6,
+    "C45": 8,
+    "L44": 10,
+    "C47": 10,
+    "L48": 15,
+    "C49": 6.2,
+    "L51": 10,
+    "L52": 2.2
+  }
+}

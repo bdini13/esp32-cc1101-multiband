@@ -1,17 +1,28 @@
 #pragma once
 #include <stdint.h>
 
-// A3 PE42442 wiring ONLY. Never use this reset policy on A2 BGS13SN8.
+// Power-up policy for the two PE42442 band switches.
 namespace RfBoot {
-constexpr uint8_t disable=4, inputV1=32, inputV2=33, outputV1=16, outputV2=17;
+constexpr uint8_t controlV3=4, inputV1=32, inputV2=33, outputV1=16, outputV2=17;
+// Normal mode (VSS_EXT grounded) permits at most 25 kHz switching events.
+// Guard every control write, not merely the end of a multi-pin update.
+constexpr uint32_t kControlGuardUs = 50;
 template<class Hal> void isolate(Hal& hal) {
-  hal.high(disable); // V3 first; 111 is isolated, 000 is NOT isolated.
-  hal.high(inputV1); hal.high(inputV2);
-  hal.high(outputV1); hal.high(outputV2);
+  // V3 alone is NOT a universal disable: x00 selects RF4. At startup all
+  // five external pullups must already hold 111. From an unknown state RF4
+  // can persist briefly; this helper must never be used to gate active TX.
+  const uint8_t pins[] = {controlV3, inputV1, inputV2, outputV1, outputV2};
+  for (uint8_t pin : pins) {
+    hal.high(pin);
+    hal.delayUs(kControlGuardUs);
+  }
 }
 template<class Hal> void begin(Hal& hal) {
-  isolate(hal); // preload all latches before enabling any output driver
-  hal.output(disable); hal.output(inputV1); hal.output(inputV2);
-  hal.output(outputV1); hal.output(outputV2);
+  const uint8_t pins[] = {controlV3, inputV1, inputV2, outputV1, outputV2};
+  for (uint8_t pin : pins) hal.high(pin);  // Preload all latches first.
+  for (uint8_t pin : pins) {
+    hal.output(pin);
+    hal.delayUs(kControlGuardUs);
+  }
 }
 }

@@ -1,0 +1,103 @@
+# How the board works
+
+One USB-C board with an ESP32 module, a CC1101 radio, and software-selected
+filters for 315, 433 and 868/915 MHz. The [schematic](schematic.pdf) has every
+part and pin.
+
+```mermaid
+flowchart LR
+  USB[USB-C 5 V] --> F[Fuse and surge damper] --> SW[Soft-start and reverse-current block] --> BUCK[3.3 V converter]
+  USB <--> UART[CP2102N USB to serial] <--> ESP
+  BUCK --> ESP[ESP32-WROOM-32E]
+  BUCK --> CC
+  ESP <-- SPI --> CC[CC1101] --> BAL[Balun] --> S1[Band switch]
+  S1 --> A[315 MHz filter] --> S2[Band switch]
+  S1 --> B[433 MHz filter] --> S2
+  S1 --> C[868/915 MHz filter] --> S2
+  S2 --> SMA[SMA antenna]
+```
+
+Radio signals travel both ways along the filter path.
+
+## Pins
+
+| GPIO | Use |
+|---:|---|
+| 18, 19, 23, 21 | CC1101 SCLK, MISO, MOSI, CSn |
+| 26, 27 | CC1101 GDO0, GDO2 |
+| 32, 33 | Radio-side band switch (U3), V1 and V2 |
+| 16, 17 | Antenna-side band switch (U4), V1 and V2 |
+| 4 | Both band switches, V3 |
+| 25 | Status LED, on when high |
+| 13, 22 | I²C SDA and SCL, with 4.7 kΩ pull-ups |
+| 14 | Free |
+| 34, 35 | Free, input only |
+| 0, 1, 3 | BOOT button, serial TX, serial RX |
+
+GPIO6 to 11 belong to the module's flash. GPIO2, 5, 12 and 15 are strapping pins
+and are left unconnected.
+
+## Expansion
+
+**Header J3**, 2.54 mm, pin 1 nearest the buttons:
+3V3, 5V, GND, 13, 14, RF, RF, 22, 34, 35.
+
+The two pins marked **RF** (GPIO16 and 17) control the antenna-side band switch.
+Use them for measuring only. The 5V pin comes straight from USB through the
+fuse, so do not feed power into it while USB is connected.
+
+**I²C port J5** is a four-pin JST SH connector wired for Qwiic and STEMMA QT
+modules: GND, 3.3 V, SDA (GPIO13), SCL (GPIO22). It takes displays and sensors
+without soldering. It shares both signals with the header.
+
+## Band selection
+
+| Path | GPIO4 | GPIO32, 33 | GPIO16, 17 |
+|---|---:|---|---|
+| All isolated (power-up) | 1 | 1, 1 | 1, 1 |
+| 315 MHz | 0 | 1, 0 | 1, 1 |
+| 433 MHz | 0 | 0, 1 | 0, 1 |
+| 868/915 MHz | 0 | 1, 1 | 1, 0 |
+
+Pull-up resistors hold the isolated state until firmware starts. All-zero is
+**not** "off": it selects the fourth switch port, which ends in a 49.9 Ω resistor.
+
+To change band, firmware should idle the CC1101, set all five lines high, wait
+at least 50 µs after each change, set the new path, then load the frequency
+settings and recalibrate. One radio means one band at a time, and the antenna
+has to suit the band in use.
+
+## Power
+
+- Any 5 V USB source works, from a wall adapter to a computer. There is no USB-PD
+  negotiation, so never use a trigger cable that supplies more than 5 V.
+- Use an adapter rated 1 A or more. The board does not ask a computer for
+  permission to draw more than 100 mA, as is common for hobby ESP32 boards.
+- R79 and C77 stop the 5 V line from ringing when a cable is plugged in.
+- U7 starts the main supply slowly. U10 stops current flowing back into USB.
+- U8 and U9 keep the USB chip and ESP32 from powering each other.
+- U11 holds the ESP32 in reset until its supply is valid.
+- **Leave solder jumper SJ1 open.** It belongs to an unused workaround for a USB
+  chip erratum, and closing it can stop USB from working.
+
+## Radio
+
+- The matching parts start from the
+  [M5Stack Cap CC1101](https://docs.m5stack.com/en/cap/Cap_CC1101) schematic. C42
+  is left empty and L40 is 5.6 nH because this board has longer traces; see the
+  [review](review.md#radio).
+- C62 blocks DC at the antenna, R62 drains static charge, and D5 clamps
+  electrostatic discharge.
+- The crystal is 26 MHz with 15 pF load capacitors. It is rated from −10 to +60 °C.
+
+## Board
+
+90 × 36 mm, four layers, 1.6 mm. The second layer is an unbroken ground plane.
+Radio and crystal traces stay on the top layer. The ESP32 antenna overhangs the
+top edge by 6.45 mm, so an enclosure needs at least 42.5 mm plus clearance.
+Four M2.5 holes.
+
+## Not included
+
+Battery charging, a display, an SD card, native USB, an RF amplifier, and
+FCC or CE certification.

@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "revision": "A5",
+  "scope": "Boards for the owner's personal use, bought fully assembled. Closed means the design task is done, not that a built board passed a test. order_checklist items are confirmed on the order form; hardware_validation items on the first board.",
+  "items": [
+    {
+      "id": "D01",
+      "stage": "prototype_release",
+      "status": "closed",
+      "summary": "USB and main supplies are isolated from each other: buffered UART, buffered DTR/RTS and reverse-current blocking.",
+      "evidence": [
+        "hardware/generate_schematic.py",
+        "hardware/audit_design.py",
+        "docs/design.md"
+      ],
+      "acceptance": "Audit checks the pin nets of U7 to U10. Leakage on a real board is part of H01."
+    },
+    {
+      "id": "D02",
+      "stage": "prototype_release",
+      "status": "closed",
+      "summary": "Reset is held by a voltage supervisor; RESET and BOOT buttons work through it.",
+      "evidence": [
+        "hardware/generate_schematic.py",
+        "hardware/audit_design.py",
+        "docs/design.md"
+      ],
+      "acceptance": "U11 releases 12 to 28 ms after the 3.3 V rail is valid."
+    },
+    {
+      "id": "D03",
+      "stage": "prototype_release",
+      "status": "closed",
+      "summary": "The board starts on a plain wall adapter: R78 keeps the main rail on, with no jumper, soldering or USB-chip programming.",
+      "evidence": [
+        "hardware/generate_schematic.py",
+        "hardware/audit_design.py",
+        "docs/design.md"
+      ],
+      "acceptance": "No jumper or USB enumeration in the power path. SJ1 stays open."
+    },
+    {
+      "id": "D04",
+      "stage": "prototype_release",
+      "status": "closed",
+      "summary": "Plug-in ringing is damped so the 5 V node stays below the 6 V limit of U7 and U10.",
+      "evidence": [
+        "simulation/power_input.py",
+        "reports/power-simulation.json",
+        "hardware/audit_design.py",
+        "docs/review.md"
+      ],
+      "acceptance": "Simulated peak 5.25 V with R79 and C77, against 6.7 to 7.8 V without them."
+    },
+    {
+      "id": "D05",
+      "stage": "prototype_release",
+      "status": "closed",
+      "summary": "Both RF switches are grounded through nine vias each, with a stitched top ground area over the RF section.",
+      "evidence": [
+        "hardware/esp32-cc1101-multiband.kicad_pcb",
+        "hardware/audit_design.py"
+      ],
+      "acceptance": "Audit counts the vias and checks the ground areas."
+    },
+    {
+      "id": "D06",
+      "stage": "prototype_release",
+      "status": "closed",
+      "summary": "RF matching starts from a published reference design and is adjusted for this layout by simulation.",
+      "evidence": [
+        "simulation/rf_chain.py",
+        "reports/rf-simulation.json",
+        "docs/review.md"
+      ],
+      "acceptance": "C42 empty and L40 5.6 nH. Simulated mismatch loss is 1.04 dB or less on all bands for 95 % of the modelled spread. Not a measurement; see H04."
+    },
+    {
+      "id": "D07",
+      "stage": "prototype_release",
+      "status": "closed",
+      "summary": "The antenna input has a DC block, a static bleed resistor and an ESD clamp.",
+      "evidence": [
+        "hardware/generate_schematic.py",
+        "hardware/audit_design.py",
+        "docs/review.md"
+      ],
+      "acceptance": "C62, R62 and D5 fitted. This is not lightning or high-power protection."
+    },
+    {
+      "id": "D08",
+      "stage": "prototype_release",
+      "status": "closed",
+      "summary": "No via drill touches a solder land, so no filled or capped vias are needed.",
+      "evidence": [
+        "hardware/esp32-cc1101-multiband.kicad_pcb",
+        "hardware/audit_design.py"
+      ],
+      "acceptance": "Audit checks every land. Thermal vias under U1 to U5 are normal practice."
+    },
+    {
+      "id": "D09",
+      "stage": "prototype_release",
+      "status": "closed",
+      "summary": "Expansion: a fitted 10-pin header and a Qwiic / STEMMA QT compatible I2C port.",
+      "evidence": [
+        "hardware/generate_schematic.py",
+        "hardware/audit_design.py",
+        "docs/design.md"
+      ],
+      "acceptance": "Audit checks the pin order. The two share GPIO13 and GPIO22."
+    },
+    {
+      "id": "D10",
+      "stage": "prototype_release",
+      "status": "closed",
+      "summary": "Every fitted part has an exact part number and an assembler catalogue number.",
+      "evidence": [
+        "hardware/bom.csv",
+        "hardware/sourcing-jlcpcb.csv"
+      ],
+      "acceptance": "117 of 117 fitted positions. Stock is checked again under M03."
+    },
+    {
+      "id": "F01",
+      "stage": "prototype_release",
+      "status": "closed",
+      "summary": "Bring-up firmware checks the CC1101 digital link and keeps every RF path isolated.",
+      "evidence": [
+        "firmware/bringup/src/main.cpp",
+        "firmware/bringup/README.md",
+        "tests/test_firmware.py"
+      ],
+      "acceptance": "Host tests pass and the firmware compiles. It cannot receive or transmit yet."
+    },
+    {
+      "id": "M01",
+      "stage": "order_checklist",
+      "status": "requires_supplier",
+      "summary": "Select stackup JLC04161H-7628, 1.6 mm, ENIG on the order form.",
+      "evidence": [
+        "docs/ordering.md"
+      ],
+      "acceptance": "Order form shows JLC04161H-7628."
+    },
+    {
+      "id": "M02",
+      "stage": "order_checklist",
+      "status": "requires_supplier",
+      "summary": "Choose two-sided assembly of all parts and check every pin-1 mark in the placement preview.",
+      "evidence": [
+        "docs/ordering.md"
+      ],
+      "acceptance": "Preview orientation matches the table in the ordering guide. Seven bottom parts; J2 and J3 are through-hole."
+    },
+    {
+      "id": "M03",
+      "stage": "order_checklist",
+      "status": "requires_supplier",
+      "summary": "Confirm live stock; B1 (balun) had none on 2026-12-28 and must be pre-ordered.",
+      "evidence": [
+        "hardware/sourcing-jlcpcb.csv",
+        "docs/ordering.md"
+      ],
+      "acceptance": "Every line of the uploaded BOM is matched and in stock, or pre-ordered."
+    },
+    {
+      "id": "H01",
+      "stage": "hardware_validation",
+      "status": "requires_measurement",
+      "summary": "First board: check rails, reset, upload, wall-adapter start and temperature.",
+      "evidence": [
+        "docs/ordering.md"
+      ],
+      "acceptance": "3V3 reads 3.2 to 3.4 V, firmware uploads, the board starts from a wall adapter with no computer, and nothing is too hot to touch with Wi-Fi running."
+    },
+    {
+      "id": "H02",
+      "stage": "hardware_validation",
+      "status": "requires_measurement",
+      "summary": "First board: check USB works in both cable orientations.",
+      "evidence": [
+        "docs/ordering.md"
+      ],
+      "acceptance": "Serial port appears and upload works both ways round."
+    },
+    {
+      "id": "H03",
+      "stage": "hardware_validation",
+      "status": "requires_measurement",
+      "summary": "First board: check the 26 MHz crystal starts and reception is on frequency.",
+      "evidence": [
+        "docs/ordering.md"
+      ],
+      "acceptance": "CC1101 leaves reset every time and receives a known transmitter."
+    },
+    {
+      "id": "H04",
+      "stage": "hardware_validation",
+      "status": "requires_measurement",
+      "summary": "Check reception on each band; tune matching parts only if a band is weak.",
+      "evidence": [
+        "docs/ordering.md",
+        "docs/review.md"
+      ],
+      "acceptance": "A known signal is received on 315, 433, 868 and 915 MHz. Exact tuning needs a VNA."
+    }
+  ]
+}

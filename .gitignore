@@ -23,6 +23,7 @@ reports/checkpoints/
 !.env.example
 # Do not accidentally publish prototype order packages or credentials.
 fabrication/
+output/
 gerbers/
 *.pem
 *.key
