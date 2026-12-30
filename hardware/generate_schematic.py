@@ -67,7 +67,7 @@ def main():
     sch.set_paper_size("A2")
     sch.set_title_block(
         title="ESP32-WROOM-32E + CC1101 Multiband",
-        date="2026-12-28",
+        date="2026-12-29",
         rev="A5 PROTOTYPE",
         company="Personal prototype",
         comments={
@@ -162,21 +162,19 @@ def main():
     passive_to_nets(sch, "Device:C", "C75", "1uF", 510, 75,
                     "VBUS_PROTECTED", "GND", "Capacitor_SMD:C_0603_1608Metric")
     # Cable inductance rings against the ceramic input capacitors at plug-in.
-    # Without this damper the simulated peak passes U7/U10's 6 V limit; see
-    # simulation/power_input.py.
+    # Without this damper the simulated peak passes the limits of U5 (5.8 V),
+    # U7 and U10 (6 V); see simulation/power_input.py.
     passive_to_nets(sch, "Device:R", "R79", "0.47R 1%", 490, 75,
                     "VBUS_PROTECTED", "VBUS_DAMP", "Resistor_SMD:R_0805_2012Metric")
     passive_to_nets(sch, "Device:C", "C77", "22uF 25V", 490, 90,
                     "VBUS_DAMP", "GND", "Capacitor_SMD:C_1206_3216Metric")
     passive_to_nets(sch, "Device:C", "C70", "10nF", 460, 40,
                     "POWER_SLEW", "GND", "Capacitor_SMD:C_0402_1005Metric")
-    passive_to_nets(sch, "Device:R", "R70", "10k", 460, 55,
-                    "USB_ACTIVE", "GND", "Resistor_SMD:R_0603_1608Metric")
     passive_to_nets(sch, "Device:R", "R71", "100k", 460, 70,
                     "MAIN_POWER_EN", "GND", "Resistor_SMD:R_0603_1608Metric")
     # Fitted link, not a jumper: assembled boards must start on any 5 V source.
-    # CP2102N SUSPENDb (USB_ACTIVE) never releases on a charger, so it cannot
-    # be the enable. It keeps only its R70 pulldown.
+    # CP2102N SUSPENDb never releases on a charger, so it cannot be the enable
+    # and is left unconnected.
     passive_to_nets(sch, "Device:R", "R78", "0R", 430, 83,
                     "+3V3_USB", "MAIN_POWER_EN", "Resistor_SMD:R_0402_1005Metric")
     sch.add_text("R78 = ALWAYS ON: the main rail starts from a wall adapter or a PC.\nNo jumper, USB enumeration or CP2102N programming is needed.", (405, 105), size=1)
@@ -211,11 +209,11 @@ def main():
             "2": "GND", "25": "GND", "3": "USB_DP", "4": "USB_DM",
             "5": "+3V3_USB", "6": "+3V3_USB", "7": "VBUS_PROTECTED",
             "8": "USB_VBUS_SENSE", "9": "CP2102_RST_N",
-            "15": "USB_ACTIVE", "19": "AUTO_RTS_N", "20": "UART_RX_USB", "21": "UART_TX_USB",
-            "23": "AUTO_DTR_N", "14": "USB_STARTUP_CLAMP_GATE",
+            "19": "AUTO_RTS_N", "20": "UART_RX_USB", "21": "UART_TX_USB",
+            "23": "AUTO_DTR_N",
         },
     )
-    for pin in ("1", "10", "11", "12", "13", "16", "17", "18", "22", "24"):
+    for pin in ("1", "10", "11", "12", "13", "14", "15", "16", "17", "18", "22", "24"):
         nc(sch, "U5", pin)
     passive_to_nets(
         sch, "Device:C", "C3", "4.7uF", 265, 35,
@@ -268,18 +266,6 @@ def main():
     passive_to_nets(sch, "Device:R", "R73", "10k", 515, 235,
                     "AUTO_RTS_MAIN_N", "+3V3", "Resistor_SMD:R_0603_1608Metric")
 
-    # Silicon Labs E110 workaround. The GPIO reset latch MUST first be
-    # configured LOW with SJ1 OPEN; the factory HIGH latch otherwise clamps
-    # USB D+ indefinitely and prevents initial configuration/enumeration.
-    add(sch, "ESP32_CC1101:SSM3K15AMFV", "Q3", "SSM3K15AMFV,L3F", 430, 265,
-        "Package_TO_SOT_SMD:SOT-723")
-    labels(sch, "Q3", {"1":"USB_STARTUP_CLAMP_GATE", "2":"GND", "3":"USB_DP_CLAMP"})
-    passive_to_nets(sch, "Jumper:SolderJumper_2_Open", "SJ1", "E110 ARM - DEFAULT OPEN", 465, 265,
-                    "USB_DP_CLAMP", "USB_DP", "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm")
-    passive_to_nets(sch, "Device:R", "R75", "100k", 465, 285,
-                    "USB_STARTUP_CLAMP_GATE", "+3V3_USB", "Resistor_SMD:R_0603_1608Metric")
-    sch.add_text("SJ1 stays OPEN. This E110 clamp is an unused option on A5; no CP2102N programming is needed.\nClosing SJ1 before setting GPIO.0 latch LOW stops USB from enumerating.",
-                 (460, 310), size=1)
     passive_to_nets(sch, "Device:R", "R5", "22.1k 1%", 365, 70,
                     "VBUS_PROTECTED", "USB_VBUS_SENSE", "Resistor_SMD:R_0603_1608Metric")
     passive_to_nets(sch, "Device:R", "R6", "47.5k 1%", 380, 70,
@@ -343,14 +329,15 @@ def main():
     nc(sch, "U11", "4")  # CT open: specified reset delay 12..28ms.
     passive_to_nets(sch, "Device:C", "C10", "100nF", 540, 145,
                     "+3V3", "GND", "Capacitor_SMD:C_0402_1005Metric")
-    passive_to_nets(sch, "Device:R", "R74", "10k", 540, 165,
+    # R74 and R11 are 1k because the buttons are specified from 1 mA upwards.
+    passive_to_nets(sch, "Device:R", "R74", "1k", 540, 165,
                     "ESP_RESET_REQUEST_N", "+3V3", "Resistor_SMD:R_0603_1608Metric")
     passive_to_nets(
         sch, "Switch:SW_Push", "SW1", "RESET", 165, 120,
         "ESP_RESET_REQUEST_N", "GND", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2"
     )
     passive_to_nets(
-        sch, "Device:R", "R11", "10k", 125, 135,
+        sch, "Device:R", "R11", "1k", 125, 135,
         "ESP_IO0", "+3V3", "Resistor_SMD:R_0603_1608Metric"
     )
     passive_to_nets(
@@ -445,7 +432,7 @@ def main():
         "CC1101_RBIAS", "GND", "Resistor_SMD:R_0402_1005Metric"
     )
     add(
-        sch, "ESP32_CC1101:ABM8", "Y1", "ABM8-26.000MHZ-10-1-U-T", 315, 200,
+        sch, "ESP32_CC1101:ABM8", "Y1", "ABM8-26.000MHZ-10-D-1-G-T", 315, 200,
         "ESP32_CC1101_RF:Abracon_ABM8_4Pin_3.2x2.5mm"
     )
     labels(sch, "Y1", {"1": "CC1101_XOSC_Q1", "3": "CC1101_XOSC_Q2",

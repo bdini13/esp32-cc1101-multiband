@@ -46,9 +46,9 @@ and are left unconnected.
 ## Expansion
 
 **Header J3**, 2.54 mm, pin 1 nearest the buttons:
-3V3, 5V, GND, 13, 14, RF, RF, 22, 34, 35.
+3V3, 5V, GND, 13, 14, 16, 17, 22, 34, 35.
 
-The two pins marked **RF** (GPIO16 and 17) control the antenna-side band switch.
+GPIO16 and 17, marked **RF** on the board, control the antenna-side band switch.
 Use them for measuring only. The 5V pin comes straight from USB through the
 fuse, so do not feed power into it while USB is connected.
 
@@ -83,8 +83,6 @@ has to suit the band in use.
 - U7 starts the main supply slowly. U10 stops current flowing back into USB.
 - U8 and U9 keep the USB chip and ESP32 from powering each other.
 - U11 holds the ESP32 in reset until its supply is valid.
-- **Leave solder jumper SJ1 open.** It belongs to an unused workaround for a USB
-  chip erratum, and closing it can stop USB from working.
 
 ## Radio
 
@@ -94,7 +92,7 @@ has to suit the band in use.
   [review](review.md#radio).
 - C62 blocks DC at the antenna, R62 drains static charge, and D5 clamps
   electrostatic discharge.
-- The crystal is 26 MHz with 15 pF load capacitors. It is rated from −10 to +60 °C.
+- The crystal is 26 MHz with 15 pF load capacitors. It is rated from −40 to +85 °C.
 
 ## Board
 

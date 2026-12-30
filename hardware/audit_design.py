@@ -9,11 +9,132 @@ import argparse
 import json
 import math
 from pathlib import Path
+import re
+import sys
 import xml.etree.ElementTree as ET
 
 import pcbnew
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / 'tools'))
+from export_manufacturing import jlc_rotation  # The function that writes the order file.
+
+TWO_EQUAL_ENDS = {'R', 'C', 'L', 'F', 'FB'}
+HEADER_LABELS = {'F.Silkscreen': ('3V3', '5V', 'GND', '13', '14', '16', '17', '22', '34', '35'),
+                 'B.Silkscreen': ('3V3', '5V', 'GND', '13', '14', 'RF16', 'RF17', '22', '34', '35')}
+# ESP32-WROOM-32E data sheet, pin definitions: module pad -> GPIO.
+SWITCH_GPIOS = {'26': 4, '8': 32, '9': 33, '27': 16, '28': 17}
+# PE42442 data sheet, tables 5 and 7, V3 low: (V1, V2) -> pad of the port that is on.
+SWITCH_PORTS = {(1, 0): '14', (0, 1): '11', (1, 1): '8', (0, 0): '5'}
+
+
+def csv_rows(path):
+    with path.open(newline='') as source:
+        return list(csv.DictReader(source))
+
+
+def mm(position):
+    return pcbnew.ToMM(position.x), pcbnew.ToMM(position.y)
+
+
+def placements(board):
+    """Side, angle and pad positions of every part; a repeated pad number is averaged."""
+    parts = {}
+    for footprint in board.GetFootprints():
+        pads = {}
+        for item in footprint.Pads():
+            pads.setdefault(item.GetNumber(), []).append(mm(item.GetPosition()))
+        parts[footprint.GetReference()] = {
+            'side': 'bottom' if footprint.IsFlipped() else 'top',
+            'angle': footprint.GetOrientationDegrees(),
+            'pads': {number: [sum(axis) / len(axis) for axis in zip(*points)]
+                     for number, points in pads.items()}}
+    return parts
+
+
+def turn_error(record, part, angle):
+    """Distance in mm by which a placement angle puts pad B in the wrong place.
+
+    jlcpcb-catalog.csv holds two pads of the assembler's own drawing of each part
+    number at angle 0, X right and Y down. JLCPCB turns that drawing counter-
+    clockwise, seen from the side the part is on. Pad B must then lie in the same
+    direction from pad A as it does on this board.
+    """
+    turn = math.radians(angle)
+    x, y = (float(record['B ' + axis]) - float(record['A ' + axis]) for axis in 'xy')
+    drawing = x * math.cos(turn) + y * math.sin(turn), y * math.cos(turn) - x * math.sin(turn)
+    a, b = (part['pads'][record[name]] for name in ('Pad A', 'Pad B'))
+    ours = (a[0] - b[0] if part['side'] == 'bottom' else b[0] - a[0]), b[1] - a[1]
+    return math.dist(drawing, ours)
+
+
+def order_errors(sourcing, catalogue, parts):
+    """Wrong part numbers and wrong angles in the JLCPCB order list."""
+    errors = []
+    records = {row['LCSC Part #']: row for row in catalogue}
+    if len(records) != len(catalogue):
+        errors.append('The catalogue lists a part number twice')
+    if set(records) != {row['LCSC Part #'] for row in sourcing}:
+        errors.append('Order list and catalogue do not hold the same part numbers')
+    for row in sourcing:
+        number, record = row['LCSC Part #'], records.get(row['LCSC Part #'], {})
+        if record.get('Catalogue name') != row['Order MPN']:
+            errors.append(f"{number} is {record.get('Catalogue name', 'not in the catalogue')}, not {row['Order MPN']}")
+        if row['Order MPN'] != row['BOM MPN'] and not row['Notes'].strip():
+            errors.append(f"{number} is not the part in the design and has no note saying why")
+        basis = record.get('Basis')
+        for ref in (name.strip() for name in row['Designator'].split(',')):
+            part, offset = parts[ref], row['JLC rotation offset']
+            if basis == 'square' or (basis == 'plain' and re.match('[A-Z]+', ref)[0] in TWO_EQUAL_ENDS):
+                if offset != '0':
+                    errors.append(f'{ref} needs no turn, but the order list gives {offset}')
+            elif basis in ('exact', 'family', 'either way'):
+                angle = float(jlc_rotation(str(part['angle']), part['side'], offset))
+                turns = (angle, angle + 180) if basis == 'either way' else (angle,)
+                if min(turn_error(record, part, turn) for turn in turns) > 0.15:
+                    errors.append(f'{ref} is turned the wrong way in the order list')
+            else:
+                errors.append(f'{ref} has no assembler drawing to check its angle against')
+    return errors
+
+
+def band_errors(guide, nets):
+    """The band table in docs/design.md, traced through ESP32, wiring and switches."""
+    table = [[cell.strip() for cell in line.strip().strip('|').split('|')]
+             for line in guide.splitlines() if re.match(r'\| (Path|All isolated|[0-9/]+ MHz)', line)]
+    if [row[0].split()[0] for row in table] != ['Path', 'All', '315', '433', '868/915']:
+        return ['Band table in docs/design.md is missing or has other rows']
+    columns = [[int(pin) for pin in re.findall(r'[0-9]+', cell)] for cell in table[0][1:]]
+    gpio = {nets.get(('U1', pad)): number for pad, number in SWITCH_GPIOS.items()}
+    errors = []
+    for path, *cells in table[1:]:
+        level = {pin: int(value) for pins, cell in zip(columns, cells)
+                 for pin, value in zip(pins, re.findall('[01]', cell))}
+        for switch in ('U3', 'U4'):
+            v1, v2, v3 = (level.get(gpio.get(nets.get((switch, pin)))) for pin in ('17', '18', '19'))
+            port = None if v3 == 1 and (v1 or v2) else SWITCH_PORTS.get((v1, v2))
+            wanted = None if path.startswith('All') else path.split('/')[0].split()[0]
+            if v3 is None or (wanted is None) != (port is None) or (
+                    wanted and wanted not in nets.get((switch, port), '')):
+                errors.append(f'Band table row "{path}" does not select that path in {switch}')
+    return errors
+
+
+def header_label_errors(board):
+    """The name printed nearest to each J3 pin, on each side, must be that pin's."""
+    pins = placements(board)['J3']['pads']
+    texts = [(board.GetLayerName(item.GetLayer()), item.GetText(), mm(item.GetPosition()))
+             for item in board.GetDrawings() if item.Type() == pcbnew.PCB_TEXT_T]
+    errors = []
+    for side, names in HEADER_LABELS.items():
+        for number, name in enumerate(names, 1):
+            x, y = pins[str(number)]
+            near = [(abs(at[0] - x), text) for layer, text, at in texts
+                    if layer == side and text in names and abs(at[1] - y) < 4]
+            distance, nearest = min(near, default=(9, ''))
+            if distance > 0.6 or nearest != name:
+                errors.append(f'J3 pin {number} is not labelled {name} on {side}')
+    return errors
 
 
 def main():
@@ -77,11 +198,9 @@ def main():
     for pin in (5, 6):
         net_is("U5", pin, "+3V3_USB")
     net_is("U5", 7, "VBUS_PROTECTED")
-    net_is("U5", 15, "USB_ACTIVE")
     net_is("U5", 20, "UART_RX_USB")
     net_is("U5", 21, "UART_TX_USB")
     net_is("U5", 8, "USB_VBUS_SENSE")
-    net_is("U5", 14, "USB_STARTUP_CLAMP_GATE")
     net_is("U5", 19, "AUTO_RTS_N")
     net_is("U5", 23, "AUTO_DTR_N")
     for ref, p1, p2, value in (
@@ -113,14 +232,12 @@ def main():
         'U11': {1:'ESP_EN',2:'GND',3:'ESP_RESET_REQUEST_N',5:'+3V3',6:'+3V3'},
         'Q1': {1:'AUTO_Q1_BASE',2:'AUTO_RTS_MAIN_N',3:'ESP_RESET_REQUEST_N'},
         'Q2': {1:'AUTO_Q2_BASE',2:'AUTO_DTR_MAIN_N',3:'ESP_IO0'},
-        'Q3': {1:'USB_STARTUP_CLAMP_GATE',2:'GND',3:'USB_DP_CLAMP'},
-        'SJ1': {1:'USB_DP_CLAMP',2:'USB_DP'},
+        'R10': {1:'ESP_EN',2:'+3V3'}, 'R11': {1:'ESP_IO0',2:'+3V3'},
         'R20': {1:'AUTO_DTR_MAIN_N',2:'AUTO_Q1_BASE'},
         'R21': {1:'AUTO_RTS_MAIN_N',2:'AUTO_Q2_BASE'},
         'R72': {1:'AUTO_DTR_MAIN_N',2:'+3V3'},
         'R73': {1:'AUTO_RTS_MAIN_N',2:'+3V3'},
         'R74': {1:'ESP_RESET_REQUEST_N',2:'+3V3'},
-        'R75': {1:'USB_STARTUP_CLAMP_GATE',2:'+3V3_USB'},
         'R76': {1:'UART_RX_USB',2:'+3V3_USB'},
         'R77': {1:'UART_RX_ESP',2:'+3V3'},
         'SW1': {1:'ESP_RESET_REQUEST_N',2:'GND'},
@@ -132,7 +249,7 @@ def main():
                6:'RF_OUT0',7:'RF_OUT1',8:'EXP_GPIO22',9:'EXP_GPIO34',10:'EXP_GPIO35'},
         'J5': {1:'GND',2:'+3V3',3:'EXP_GPIO13',4:'EXP_GPIO22','MP':'GND'},
         'L1': {1:'BUCK_SW',2:'+3V3'}, 'C14': {1:'BUCK_BST',2:'BUCK_SW'},
-        'C70': {1:'POWER_SLEW',2:'GND'}, 'R70': {1:'USB_ACTIVE',2:'GND'},
+        'C70': {1:'POWER_SLEW',2:'GND'},
         'R71': {1:'MAIN_POWER_EN',2:'GND'}, 'R78': {1:'+3V3_USB',2:'MAIN_POWER_EN'},
         'C76': {1:'VBUS_SWITCHED',2:'GND'},
         'C1': {1:'VBUS_SWITCHED',2:'GND'},
@@ -157,11 +274,11 @@ def main():
     for ref, expected in {
         'U8':'TXU0202DCUR', 'U9':'SN74LVC2G125DCTR',
         'U10':'LM66100DCKR', 'U11':'TPS3808G33DBVR',
-        'Q1':'MMBT3904-7-F', 'Q2':'MMBT3904-7-F', 'Q3':'SSM3K15AMFV,L3F',
+        'Q1':'MMBT3904-7-F', 'Q2':'MMBT3904-7-F',
         'C10':'100nF', 'C72':'100nF', 'C73':'100nF', 'C74':'100nF', 'C75':'1uF',
-        'R72':'10k', 'R73':'10k', 'R74':'10k', 'R75':'100k', 'R76':'100k', 'R77':'100k',
+        'R72':'10k', 'R73':'10k', 'R11':'1k', 'R74':'1k', 'R76':'100k', 'R77':'100k',
         'C62':'100pF C0G', 'C42':'DNP', 'L40':'5.6nH 2%', 'R62':'100k',
-        'R79':'0.47R 1%', 'R80':'4.7k', 'R81':'4.7k', 'D5':'PESD5V0F1BL', 'SJ1':'E110 ARM - DEFAULT OPEN',
+        'R79':'0.47R 1%', 'R80':'4.7k', 'R81':'4.7k', 'D5':'PESD5V0F1BL',
     }.items():
         value_is(ref, expected)
     for ref in ('C1','C2','C13','C77'):
@@ -294,18 +411,17 @@ def main():
     measurements['D5.1_to_J2.1_mm'] = round(esd, 3)
     check(esd <= 8, 'Antenna ESD clamp is within 8 mm of the SMA centre pin')
     legends = {d.GetText() for d in board.GetDrawings() if d.Type() == pcbnew.PCB_TEXT_T}
-    check({'POWER: 5V WALL OR PC USB', 'LEAVE SJ1 OPEN'} <= legends,
-          'Board legend states the power source and the unused solder jumper')
-    # Boards arrive assembled: the main rail must not depend on a jumper or on
-    # USB enumeration (CP2102N SUSPENDb never releases on a charger).
-    check('J4' not in comps and 'J4' not in footprints and
-          {node for node, name in nets.items() if name == '/USB_ACTIVE'} == {('U5','15'),('R70','1')},
-          'No power jumper; USB enumeration state does not gate the main rail')
+    check({'POWER: 5V WALL OR PC USB', 'I2C', 'RST', 'BOOT', 'USB-C', 'SMA'} <= legends,
+          'Board legend states the power source, buttons and connectors')
+    faults = header_label_errors(board)
+    check(not faults, '; '.join(faults) or 'Every J3 pin carries its own name on both sides')
+    # Boards arrive assembled: nothing may depend on a jumper or on USB
+    # enumeration (CP2102N SUSPENDb never releases on a charger).
+    check('J4' not in comps and not any('Jumper' in comp.findtext('footprint') for comp in comps.values()) and
+          all(nets.get(('U5', pin), '').startswith('unconnected-') for pin in ('14', '15')),
+          'No jumper to fit or solder; USB enumeration state does not gate the main rail')
     c76 = [math.hypot(xy(pad('C76', c))[0]-xy(pad('U6', u))[0], xy(pad('C76', c))[1]-xy(pad('U6', u))[1])
            for c, u in ((1, 3), (2, 4))]
-    header = {d.GetText() for d in board.GetDrawings() if d.Type() == pcbnew.PCB_TEXT_T}
-    check({'3V3','5V','GND','13','14','RF','22','34','35','I2C'} <= header,
-          'Header and I2C port are labelled on the board')
     check(max(c76) <= 1.6 and not footprints['C76'].IsFlipped(),
           'C76 sits within 1.6 mm of both the buck VIN and GND pins')
     measurements['buck_bypass_pad_distances_mm'] = c76
@@ -316,10 +432,8 @@ def main():
         'U10':'Package_TO_SOT_SMD:SOT-363_SC-70-6',
         'U11':'Package_TO_SOT_SMD:SOT-23-6',
         'Q1':'Package_TO_SOT_SMD:SOT-23', 'Q2':'Package_TO_SOT_SMD:SOT-23',
-        'Q3':'Package_TO_SOT_SMD:SOT-723',
         'SW1':'Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2',
         'SW2':'Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2',
-        'SJ1':'Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm',
         'C10':'Capacitor_SMD:C_0402_1005Metric', 'D5':'Diode_SMD:D_SOD-882',
         'L1':'Inductor_SMD:L_Changjiang_FXL0420',
         'J5':'Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal',
@@ -378,8 +492,8 @@ def main():
     expected_parts = {
         'U5':'CP2102N-A02-GQFN24', 'U8':'TXU0202DCUR', 'U9':'SN74LVC2G125DCTR',
         'U10':'LM66100DCKR', 'U11':'TPS3808G33DBVR',
-        'Q1':'MMBT3904-7-F', 'Q2':'MMBT3904-7-F', 'Q3':'SSM3K15AMFV,L3F',
-        'SW1':'KMR221NGULCLFS', 'SW2':'KMR221NGULCLFS',
+        'Q1':'MMBT3904-7-F', 'Q2':'MMBT3904-7-F', 'Y1':'ABM8-26.000MHZ-10-D-1-G-T',
+        'SW1':'KMR221NGLFS', 'SW2':'KMR221NGLFS',
         'C40':'GRM1555C1H101JA01D', 'C41':'GRM1555C1H101JA01D', 'C62':'GRM1555C1H101JA01D',
         'C10':'GRM155R71C104KA88D', 'C72':'GRM155R71C104KA88D',
         'C73':'GRM155R71C104KA88D', 'C74':'GRM155R71C104KA88D', 'C75':'CC0603KRX7R7BB105',
@@ -389,7 +503,7 @@ def main():
         'R80':'RC0402FR-074K7L', 'R81':'RC0402FR-074K7L',
         'J3':'PZ254V-11-10P', 'J5':'SM04B-SRSS-TB(LF)(SN)', 'F1':'MF-NSMF075-2',
         'R36':'RC0603FR-0710KL', 'R72':'RC0603FR-0710KL', 'R73':'RC0603FR-0710KL',
-        'R74':'RC0603FR-0710KL', 'R75':'RC0603FR-07100KL',
+        'R11':'RC0603FR-071KL', 'R74':'RC0603FR-071KL',
         'R76':'RC0603FR-07100KL', 'R77':'RC0603FR-07100KL',
     }
     for ref, expected in expected_parts.items():
@@ -398,9 +512,12 @@ def main():
               ref+' populated BOM part is '+expected)
     check(all(row['Proposed part'].strip() for row in rows if int(row['Qty per board']) > 0),
           'Every populated BOM position has an exact purchasing number')
-    sj = bom_by_ref.get('SJ1', {})
-    check(sj.get('Qty per board') == '0' and sj.get('Status') == 'PCB_FEATURE_NO_PURCHASE' and
-          'OPEN' in sj.get('Value',''), 'SJ1 is an assembly-open PCB feature, not an omitted purchased part')
+    faults = order_errors(csv_rows(HERE / 'sourcing-jlcpcb.csv'), csv_rows(HERE / 'jlcpcb-catalog.csv'),
+                          placements(board))
+    check(not faults, '; '.join(faults) or
+          'Order list: every number is the intended part and every angle fits the assembler drawing')
+    faults = band_errors((HERE.parent / 'docs/design.md').read_text(), nets)
+    check(not faults, '; '.join(faults) or 'Band table in docs/design.md selects the right path in both switches')
     def shown(path):  # Reports are publishable: no home-directory paths.
         path = path.resolve()
         return str(path.relative_to(HERE.parent)) if HERE.parent in path.parents else path.name

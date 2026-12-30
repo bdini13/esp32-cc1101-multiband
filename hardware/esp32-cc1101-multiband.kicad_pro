@@ -150,8 +150,8 @@
         "min_microvia_drill": 0.1,
         "min_resolved_spokes": 2,
         "min_silk_clearance": 0.0,
-        "min_text_height": 0.8,
-        "min_text_thickness": 0.08,
+        "min_text_height": 1.0,
+        "min_text_thickness": 0.15,
         "min_through_hole_diameter": 0.2,
         "min_track_width": 0.15,
         "min_via_annular_width": 0.1,
@@ -557,7 +557,7 @@
   "erc": {
     "erc_exclusions": [
       [
-        "pin_to_pin|5232400|444500|f68da1f6-df97-426e-b8b4-5a6143c840dd|195dff94-a5b1-440b-9004-b52c0a6f7619|/ce38d606-715e-4393-8ff6-27d5421b4460|/ce38d606-715e-4393-8ff6-27d5421b4460|/ce38d606-715e-4393-8ff6-27d5421b4460",
+        "pin_to_pin|5232400|444500|eeba6ce7-f800-4d58-9e45-735292c9760d|7156ab4c-5af6-45a6-8012-60db7e6fb802|/54deee2b-85a9-415f-8f5a-7036b22fa3b3|/54deee2b-85a9-415f-8f5a-7036b22fa3b3|/54deee2b-85a9-415f-8f5a-7036b22fa3b3",
         "A4-LM66100-ST-GND: U10.5 unused open-drain ST intentionally tied to GND per TI LM66100 SLVSEZ8A section 5. Only U10.5/PWR1.1 is excluded. https://www.ti.com/lit/ds/symlink/lm66100.pdf"
       ]
     ]

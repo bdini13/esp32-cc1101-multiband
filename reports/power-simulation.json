@@ -1,23 +1,105 @@
 {
   "kind": "SIMULATION_NOT_MEASUREMENT",
-  "limit_v": 6.0,
-  "supply_v": 5.25,
-  "plug_in_peak_v_at_u7": {
-    "short stiff cable": {
-      "without_damper": 7.18,
-      "with_r79_c77": 5.24
+  "absolute_maximum_v": {
+    "u5": 5.8,
+    "u7": 6.0
+  },
+  "plug_in_peak_v": {
+    "5.25 V supply": {
+      "short stiff cable": {
+        "without_damper": {
+          "u5": 7.22,
+          "u7": 7.18
+        },
+        "with_r79_c77": {
+          "u5": 5.24,
+          "u7": 5.24
+        }
+      },
+      "typical 1 m": {
+        "without_damper": {
+          "u5": 6.99,
+          "u7": 6.98
+        },
+        "with_r79_c77": {
+          "u5": 5.22,
+          "u7": 5.22
+        }
+      },
+      "thin 2 m": {
+        "without_damper": {
+          "u5": 6.69,
+          "u7": 6.69
+        },
+        "with_r79_c77": {
+          "u5": 5.14,
+          "u7": 5.15
+        }
+      },
+      "low-loss worst case": {
+        "without_damper": {
+          "u5": 7.86,
+          "u7": 7.84
+        },
+        "with_r79_c77": {
+          "u5": 5.24,
+          "u7": 5.25
+        }
+      },
+      "extreme corner": {
+        "with_r79_c77": {
+          "u5": 5.7,
+          "u7": 5.84
+        }
+      }
     },
-    "typical 1 m": {
-      "without_damper": 6.98,
-      "with_r79_c77": 5.22
-    },
-    "thin 2 m": {
-      "without_damper": 6.69,
-      "with_r79_c77": 5.15
-    },
-    "low-loss worst case": {
-      "without_damper": 7.84,
-      "with_r79_c77": 5.25
+    "5.5 V supply": {
+      "short stiff cable": {
+        "without_damper": {
+          "u5": 7.5,
+          "u7": 7.46
+        },
+        "with_r79_c77": {
+          "u5": 5.49,
+          "u7": 5.49
+        }
+      },
+      "typical 1 m": {
+        "without_damper": {
+          "u5": 7.23,
+          "u7": 7.21
+        },
+        "with_r79_c77": {
+          "u5": 5.47,
+          "u7": 5.48
+        }
+      },
+      "thin 2 m": {
+        "without_damper": {
+          "u5": 6.98,
+          "u7": 6.97
+        },
+        "with_r79_c77": {
+          "u5": 5.39,
+          "u7": 5.41
+        }
+      },
+      "low-loss worst case": {
+        "without_damper": {
+          "u5": 8.06,
+          "u7": 8.04
+        },
+        "with_r79_c77": {
+          "u5": 5.49,
+          "u7": 5.5
+        }
+      },
+      "extreme corner": {
+        "with_r79_c77": {
+          "u5": 5.99,
+          "u7": 6.13
+        }
+      }
     }
   },
   "start_up": {

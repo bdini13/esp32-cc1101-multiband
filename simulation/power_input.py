@@ -6,7 +6,8 @@
 Three questions, answered with simple circuit integration and datasheet values:
 
 1. Plug-in: does cable inductance ring the ceramic input capacitors past the
-   6 V absolute maximum of the TPS22918 (U7) and LM66100 (U10)?
+   absolute maximum of the CP2102N (U5, 5.8 V: data sheet revision 1.5, table
+   3.10), or of the TPS22918 (U7) and LM66100 (U10), 6 V?
 2. Start-up: how much current does the slew-limited main rail draw?
 3. Running: buck temperature and lowest usable adapter voltage at full load.
 
@@ -17,8 +18,8 @@ import argparse
 import json
 from pathlib import Path
 
-LIMIT_V = 6.0
-SUPPLY_V = 5.25                                # USB upper limit
+LIMITS_V = {'u5': 5.8, 'u7': 6.0}
+SUPPLIES_V = 5.25, 5.5                         # upper limits of USB 2.0 and of USB-C
 AT_SWITCH = [(1e-6, .15)]                      # C75: value, loss at 5 V. D2, U7 and the fuse are here
 AT_USB_CHIP = [(4.7e-6, .45), (.1e-6, .10)]    # C9, C7. The damper is here
 TRACE = (.075, 15e-9)                          # 32 mm of 0.4 mm track between the two, ohms and henries
@@ -27,25 +28,26 @@ CLAMP = (6.8, .35)                             # D2 breakdown and dynamic resist
 CABLES = {                                     # henries, cable ohms, fuse ohms
     'short stiff cable': (.35e-6, .08, .10), 'typical 1 m': (.70e-6, .15, .15),
     'thin 2 m': (1.40e-6, .35, .15), 'low-loss worst case': (1.00e-6, .10, .09)}
+EXTREME = (3.00e-6, .11, .09), .8              # long and unusually thick; every capacitor 20 % low
 
 
 def biased(c, loss, v):
     return c*max(.25, 1 - loss*(max(v, 0)/5)**1.3)
 
 
-def plug_in(cable, damper=DAMPER, supply=SUPPLY_V, trace=TRACE, dt=2e-9, end=60e-6):
-    """Peak voltage at the load switch (U7) and at the USB chip after a hot plug."""
-    ind, r_cable, r_fuse = CABLES[cable]
+def plug_in(cable, damper=DAMPER, supply=SUPPLIES_V[0], trace=TRACE, scale=1., dt=2e-9, end=60e-6):
+    """Peak voltage at the load switch (U7) and at the USB chip (U5) after a hot plug."""
+    ind, r_cable, r_fuse = cable
     sw = usb = vd = i = it = peak_sw = peak_usb = 0.
     for _ in range(int(end/dt)):
         i_damp = (usb - vd)/damper[2] if damper else 0.
         if damper:
-            vd += i_damp/biased(damper[0], damper[1], vd)*dt
+            vd += i_damp/scale/biased(damper[0], damper[1], vd)*dt
         i += (supply - i*(r_cable + r_fuse) - sw)/ind*dt
         it += (sw - usb - it*trace[0])/trace[1]*dt
         clamp = max(0., (sw - CLAMP[0])/CLAMP[1])
-        sw += (i - clamp - it)/sum(biased(c, k, sw) for c, k in AT_SWITCH)*dt
-        usb += (it - i_damp)/sum(biased(c, k, usb) for c, k in AT_USB_CHIP)*dt
+        sw += (i - clamp - it)/scale/sum(biased(c, k, sw) for c, k in AT_SWITCH)*dt
+        usb += (it - i_damp)/scale/sum(biased(c, k, usb) for c, k in AT_USB_CHIP)*dt
         peak_sw, peak_usb = max(peak_sw, sw), max(peak_usb, usb)
     return peak_sw, peak_usb
 
@@ -75,11 +77,19 @@ def minimum_adapter(load_a, v_min=3.8):
     return round(v, 2)
 
 
+def peaks(*args, **options):
+    u7, u5 = plug_in(*args, **options)
+    return {'u5': round(u5, 2), 'u7': round(u7, 2)}
+
+
 def report():
     return {
-        'kind': 'SIMULATION_NOT_MEASUREMENT', 'limit_v': LIMIT_V, 'supply_v': SUPPLY_V,
-        'plug_in_peak_v_at_u7': {c: {'without_damper': round(plug_in(c, None)[0], 2),
-                                     'with_r79_c77': round(plug_in(c)[0], 2)} for c in CABLES},
+        'kind': 'SIMULATION_NOT_MEASUREMENT', 'absolute_maximum_v': LIMITS_V,
+        'plug_in_peak_v': {f'{supply} V supply': {
+            **{name: {'without_damper': peaks(cable, None, supply), 'with_r79_c77': peaks(cable, supply=supply)}
+               for name, cable in CABLES.items()},
+            'extreme corner': {'with_r79_c77': peaks(EXTREME[0], supply=supply, scale=EXTREME[1])}}
+            for supply in SUPPLIES_V},
         'start_up': start_up(),
         'running_at_40c_ambient': [running(a) for a in (.15, .35, .56)],
         'lowest_adapter_v_at_0.56a': minimum_adapter(.56)}

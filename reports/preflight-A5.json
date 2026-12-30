@@ -1,49 +1,51 @@
 {
   "report_type": "prototype_preflight",
   "schema_version": 2,
-  "generated_utc": "2026-12-29T05:15:49.468369+00:00",
+  "generated_utc": "2026-12-29T13:50:39.836440+00:00",
   "revision": "A5",
   "board": "hardware/esp32-cc1101-multiband.kicad_pcb",
   "schematic": "hardware/esp32-cc1101-multiband.kicad_sch",
   "kicad_version": "10.0.6",
-  "status": "REQUIRES_OWNER_ORDER_APPROVAL",
+  "status": "BLOCKED",
   "scope": "Design-file checks for a personal prototype. An order is not a validated product; nothing here is a bench or RF result. Order-form checks and first-board tests stay listed as open.",
   "schematic_parity": "Fresh CLI XML compared to candidate references, values, footprints and numbered pad nets.",
-  "design_fingerprint": "ed81df1728841fcfe3400852506b041736b1f732c72f8375f8d2514b103c2848",
+  "design_fingerprint": "48d22e26bdb13fe6e58a385a798e50f36f8f5703fa1fe43a3653442a21716202",
   "fingerprint_schema": 1,
   "review_requirements_sha256": "fce85a3ff969fa504f44bcdb10e006b68d1f972fd353666e9c772cf8732d8558",
   "review_records_sha256": "43ea63d2dd1183ef735d6c930890eef9422b1318a593c5c0a97e901c4468e709",
   "input_sha256": {
-    "README.md": "8798d853d903ae92e248f9a67b3926cbccf240226835fa5ac148ae623ff12a06",
-    "docs/design.md": "c60e28f7a0fd3a3383fe14630d203e2b45ac7f0c1d966460cb0893cb172602b4",
-    "docs/development.md": "5f4fc20d3257ac079c1337138a98810bc3af865c7110caaa78fea1588a3c43a4",
-    "docs/images/bottom.jpg": "bd1a6b3a818ae1caf39b2b16413b0edbe9f6c2ed484388e8d86b2e218abb5169",
-    "docs/images/hero.jpg": "f220d9910d349239edce6507f0e07aab525a46a2eb6643ae63daf558ec44dd71",
-    "docs/images/overview.png": "b34d8fc24ced0ba47533cb0b7df4d38acaea13bad4a188fd37dd68f86d87fd95",
-    "docs/ordering.md": "1ccd1fae55ba1f8dac0e81c3e0fd56cfe64bd653d4fc4be706254fd017dab586",
-    "docs/review.md": "be445e59e5d49da0355e04e34eebc58527a510f942d56747c343c637d22b4fd6",
-    "docs/schematic.pdf": "98c7487cf617d769ef5a393a717c590d4815f7fe1ee099d49db0a1d6c2a3b661",
-    "firmware/bringup/README.md": "bbba49205770cbc7e0bd61ae6e80c06b3620328c3f4b633996e74223805ecb8f",
+    "README.md": "4dfda9ed0dfcccf778489de6eed0c8dfe63ad7c0236944e43a9485200a5dae29",
+    "docs/design.md": "14b1668e9e924b824531486c0f5829cd853b7f8f232c5595cbdd4c5d78971478",
+    "docs/development.md": "d4912a3f29c952eca8b96c4e253e6bd855e906658d6d90dbe87db69d3b5686a2",
+    "docs/images/bottom.jpg": "f2fcae8fafd484f0502322aa28679daffa7ebd24efbbdb958a10966ab9ad3d6f",
+    "docs/images/hero.jpg": "0f35860bc3cca7d5ec312b16bb464a54ccb63b7f8f09e3b8780b02e9d87a7b6d",
+    "docs/images/overview.png": "f97fbf73e07468e3ef55b4b600138450d4f618ad0eda92e16226c4ab718fceb4",
+    "docs/ordering.md": "25610588db9091729c7e1384e8faba833e6867ccf0bfee99539eb8ed8745fa42",
+    "docs/review.md": "a88e7c589ce7d2105a0ef7840c4ceddf065d7ee8a84bd0f6610f30e1fb270832",
+    "docs/schematic.pdf": "3f95579185ddde9632a44fbbc4b1f38f64c66cc9e666be5829910f8e9c3ef436",
+    "firmware/bringup/README.md": "6e2e4406bc4fc28762dc19e8f64b47a5be80fb541ac79331022f35cdd732f8d2",
     "firmware/bringup/include/radio_diagnostics.h": "b1a7831f06d4790510b479efc87a7a0d96c8881ae796d556b2d44c7793b17913",
-    "firmware/bringup/include/rf_boot.h": "610043fa52623523dd5801085955bc9d072a61b2e61b0a9d1a631bea98f1bfce",
+    "firmware/bringup/include/rf_boot.h": "a3388d3f0d01425d239f35ddcd8dedd2f361ee728e0ca67d895d6d7464fb3d0b",
     "firmware/bringup/platformio.ini": "e031abb26be42a5a1350cf69fbe7d9c8f975c193db3c8021427a923b0981d390",
-    "firmware/bringup/src/main.cpp": "3936861eb990f23226c5f839045db74b3c62cd513fe5861965349e153589fb59",
+    "firmware/bringup/src/main.cpp": "a1013885979237debbc12f3d71dc73f939341586419ef807dde31224f8e62c18",
+    "firmware/bringup/tests/boot_test.cpp": "f435b88ddefd4f3bcbe1e581684156052e54cb9d288bc6e4f924c952977d5630",
     "firmware/bringup/tests/diagnostics_test.cpp": "8fca43b1fe6499325183f279b426c879a657aef3a301edfc49a21b6956e2ec62",
     "firmware/bringup/tests/rf_boot_test.cpp": "0723e2f9e54b8c0d22595095be92decc8e994c72ca7340547a23164a919b4790",
     "hardware/audit_connectivity.py": "e284f07cf94b0321805def45848f83da3961011ca82be75599d100cb3f053a15",
-    "hardware/audit_design.py": "80b5c56dabd1a50d8c93ae71e52de2c3b851bb01f98d1a9479b5d873688db580",
-    "hardware/bom.csv": "80a1641a7cfa77a297b8f3fadb375cd144ffd1c148b3dc8c0838f4d221dbc85f",
+    "hardware/audit_design.py": "a6f88efec21935931222c18b6363345ecfc060a165691d6073885a9b14a2594b",
+    "hardware/bom.csv": "aad484cc0ead57a2d5d348c6077f81b316b0e2f4df5df2574b1fd04eabd9237f",
     "hardware/design-revision.json": "a1ffd19dc8f52941c088a6a4d995e3f1d0b0c30f7188c3ccd1b2a217f5beb1ca",
-    "hardware/engineering-items.json": "1067c9329701ecf2af2b58aaf72ffccae39f128b840cbbc481ecd90d8d2f573b",
-    "hardware/esp32-cc1101-multiband.kicad_pcb": "e40bd796e99f7ab8a038bbae85c740e3b42beb3449e5418233a64c7d8b3faf11",
-    "hardware/esp32-cc1101-multiband.kicad_pro": "2ff0568e122b7f47592159767fa509cffd6e06fb85437bf07776fdf47f6af351",
-    "hardware/esp32-cc1101-multiband.kicad_sch": "25df1b0964f4bc27cfbdf25768e7e823c818136f357612712f3fee077ea5fde0",
-    "hardware/esp32-cc1101-multiband.xml": "91ceaf7906b2354efc826aedfeb16c0a4ae63d209710df33eb393d2240eaa573",
+    "hardware/engineering-items.json": "be7bccb8dabbfa29fa7632fdd022df622457d082fb3312ccc3deb0f071bfabdc",
+    "hardware/esp32-cc1101-multiband.kicad_pcb": "0ec273ba7b992d82513fd5fd4388d20030a631cc504ea0d55ae2f2d59b4a368b",
+    "hardware/esp32-cc1101-multiband.kicad_pro": "02cb3cbee7fa184f4dd700d7ea9039546d1f7859a26b0d8982f3a2e60c798553",
+    "hardware/esp32-cc1101-multiband.kicad_sch": "f0e49ed89a9f4e243157c305621b14d0483a85966a40ad4993c95ed956b919ce",
+    "hardware/esp32-cc1101-multiband.xml": "390da98737f62cdf8f134d851448e4de826d9252eb42c7d49a3296812395931f",
     "hardware/fp-lib-table": "61a0a06cc1768a363cac99c2bb00e257ecfa999a6fdfd6fa514d69a325798a8a",
-    "hardware/generate_bom.py": "3cc115d3588a12a31b7e94ee241a42ea9a372844721ec9d58e8cf4f528a1e4d6",
-    "hardware/generate_schematic.py": "e324884637ca4619b569b9c94ce0a00b5418434a83edd9725bfa4de33a7e4803",
-    "hardware/generate_symbols.py": "3d9cd2fdb3785faf6abd31e8f7011c254e1be3f839f4dbc6d0e598b19d7ec207",
-    "hardware/lib/ESP32_CC1101.kicad_sym": "e59ecf30f96573f8dc35a60cd31ebe4b3a38125f95bbee06ee6972fc5c80b6f3",
+    "hardware/generate_bom.py": "8b820783da0625ec23f895359978d6e09790bc3f5e15035adc5d7e1a28a84557",
+    "hardware/generate_schematic.py": "f268279fc838ca86c4de22040287daa43cfef94a3341f54aaaa8bd1314d13644",
+    "hardware/generate_symbols.py": "9a1dd7b7aff55b06007729ca71ee961f3ed073d9cb3d5c36a390c8356b23db1e",
+    "hardware/jlcpcb-catalog.csv": "771066d9f0d8f73324d9678fbd12644d1945417d3ec16bb9d31c75a3904d6174",
+    "hardware/lib/ESP32_CC1101.kicad_sym": "fbf2f75b047da47e095e61b343ce745e6c795720630bdef482e9c09391ade5c6",
     "hardware/lib/README.md": "4d0d429b48359a4513c8541795bc45080d57ec52c3cfd708d8ab87284e592e2a",
     "hardware/lib/esp32_cc1101.pretty/Abracon_ABM8_4Pin_3.2x2.5mm.kicad_mod": "46e9aa35638184b490456c8f2071676846f0c2ac63c607efa8094ae04ee0d878",
     "hardware/lib/esp32_cc1101.pretty/Diodes_TSOT26.kicad_mod": "76df35c9566860d84982a3623d5a357039af42702e7e0f611c71682de70f3097",
@@ -51,23 +53,24 @@
     "hardware/lib/esp32_cc1101.pretty/pSemi_PE42442_QFN24.kicad_mod": "442c46c2e1428373552c79599769c67a6dad33e9d03341d1b778dc7cc3f0f4a5",
     "hardware/requirements-eda.txt": "ccd1c1fda302fa84412d13c4c2bcf4053d0b5df2bf9301f6f0acdc6d6d9e8044",
     "hardware/route_metrics.py": "cb735209022dbef812efc291704aa72355755cf0ca389eda120f7e5be24b2d25",
-    "hardware/sourcing-jlcpcb.csv": "dec6f8a0c19a19ed920a16ca9c5af6cc05735a73b1e70b9b464ea9593c41d279",
+    "hardware/sourcing-jlcpcb.csv": "6f70aeebec2bcc483d874b20a3a40c71f738412766fafcc1c1031677b48cbc92",
     "hardware/sym-lib-table": "980d185f33842b19d4197b58f0b63cd4ef4a84d47d39e7e7c60159ea6bc8d90f",
-    "reports/power-simulation.json": "77f4c32620821472c1f5d8852f6539c21df853fac8e2370f5073b1075fe6107f",
+    "reports/power-simulation.json": "8bbb8a53505d4f62e7e9b5a19a5570aa7753a95b1b63b1654fadeb0efac5037e",
     "reports/rf-simulation.json": "d64ba351814d949f6d275ae9132143e757b3cee3fe8945acbdf25abd0e61e19b",
-    "simulation/power_input.py": "1d0f0726ba65bcaca89c1edabce6e015c45c28d9208269c976eee029610f683f",
+    "simulation/power_input.py": "9635f88b2bb268e69dd0d6d2efabe288fd8deb09a57c92d6c5c41621ed3b31bc",
     "simulation/rf_chain.py": "c7ba767a44abfb4f7eb161a976ed506dd20213a232f1f3dfcc5bf42313910a32",
     "tests/test_connectivity.py": "d7bea6037f6d702998736b4768077e9acdae5763bfca603166b9f0c834e0d8eb",
+    "tests/test_design_checks.py": "ca69d931d28cdb6ed0671cf7c436ade12b50994d622318005276a20e4dc37508",
     "tests/test_erc_exclusions.py": "526ed4e1b8f5e80cbb036c1826514d6af43de9ed77540c3f2d6a6d63dc095387",
-    "tests/test_export_manufacturing.py": "0afe27c1ad2b27cdd05d634b99cabfbd95cfb59723b3fe23e9e5820dee13d75b",
-    "tests/test_firmware.py": "d047becf65824ef91955d023b4a5c06643954f90c27d171dfd210e5ede641318",
+    "tests/test_export_manufacturing.py": "98bed8c51dd11b52351d7a5b027d0ad13d05f83acae699c84a249ebf73111cf9",
+    "tests/test_firmware.py": "f399ef144efaf22280be8dec58448c1433c76bc2d9645854bfeec8ba287f8d72",
     "tests/test_preflight.py": "63c057ba76331711f9d053a69cd1edac9f2451a957e979594ca1168989fdd2bb",
     "tests/test_preflight_revision.py": "2877dc5f2f59817e71568842f58c81ad4f847c64406ec8372d88c7465602b679",
     "tests/test_publication.py": "ae4da919cad182db10e7b2d9a5b698a1259f631ef80fdc44bb97aa2861f2451b",
     "tests/test_route_metrics.py": "3d282e3ea469559e7cd3de97ce74e06e8a01b6533eefeb6202a97a994d243bc4",
     "tools/apply_erc_exclusions.py": "16d717e79f0e6a91bf56206dcbc9cb31b168a21336eed031267e09eea3879716",
     "tools/check_publication.py": "9336d28b57b23ab99dbffdca7d9e702ca9a45fe1273f34d76abce6a34d7bece3",
-    "tools/export_manufacturing.py": "b2e8069f328037335929effef0ed9cf079791fd68a71487d7e0ef71f0660ee55",
+    "tools/export_manufacturing.py": "455b28803a0562e8cd8c298f965538cb9c7b3b1a8182f124071504f071bc352f",
     "tools/preflight.py": "c19d18f83ed74b84e5fe0c76228022625a0dcf27603e9b870d4365535dad8a1e",
     "tools/sanitize_netlist_paths.py": "c2e811fec0e7c7e890e33981389b22b396cedeefc93a5906fcb6c9efc1ad042a"
   },
@@ -78,12 +81,14 @@
     "populated_positions_without_exact_part": 0,
     "artifact_failed_checks": 0,
     "route_screen_failed_checks": 0,
-    "engineering_open_items": 7,
+    "engineering_open_items": 8,
     "engineering_prototype_blockers": 0,
-    "engineering_deferred_items": 7,
+    "engineering_deferred_items": 8,
     "erc_intentional_exclusions": 1
   },
-  "blockers": [],
+  "blockers": [
+    "Owner sign-off stale or unbound: owner"
+  ],
   "engineering_items": {
     "schema_version": 1,
     "revision": "A5",
@@ -123,20 +128,20 @@
           "hardware/audit_design.py",
           "docs/design.md"
         ],
-        "acceptance": "No jumper or USB enumeration in the power path. SJ1 stays open."
+        "acceptance": "No jumper or USB enumeration in the power path."
       },
       {
         "id": "D04",
         "stage": "prototype_release",
         "status": "closed",
-        "summary": "Plug-in ringing is damped so the 5 V node stays below the 6 V limit of U7 and U10.",
+        "summary": "Plug-in ringing is damped so the 5 V line stays below 5.8 V, the limit of U5 and the lowest on that line.",
         "evidence": [
           "simulation/power_input.py",
           "reports/power-simulation.json",
           "hardware/audit_design.py",
           "docs/review.md"
         ],
-        "acceptance": "Simulated peak 5.25 V with R79 and C77, against 6.7 to 7.8 V without them."
+        "acceptance": "With ordinary cables the simulated peak does not exceed the supply, 5.5 V at most, against 6.7 to 8.1 V without R79 and C77."
       },
       {
         "id": "D05",
@@ -203,9 +208,11 @@
         "summary": "Every fitted part has an exact part number and an assembler catalogue number.",
         "evidence": [
           "hardware/bom.csv",
-          "hardware/sourcing-jlcpcb.csv"
+          "hardware/sourcing-jlcpcb.csv",
+          "hardware/jlcpcb-catalog.csv",
+          "hardware/audit_design.py"
         ],
-        "acceptance": "117 of 117 fitted positions. Stock is checked again under M03."
+        "acceptance": "114 of 114 fitted positions. Audit compares each number with the supplier's name for it and each angle with the assembler's drawing. Stock is checked again under M03."
       },
       {
         "id": "F01",
@@ -237,7 +244,17 @@
         "evidence": [
           "docs/ordering.md"
         ],
-        "acceptance": "Preview orientation matches the table in the ordering guide. Seven bottom parts; J2 and J3 are through-hole."
+        "acceptance": "Preview orientation matches the table in the ordering guide. U3, U4, U5 and B1 fit their pads even when turned, so look for the dot. Seven bottom parts; J2 and J3 are through-hole."
+      },
+      {
+        "id": "M04",
+        "stage": "order_checklist",
+        "status": "requires_supplier",
+        "summary": "Choose Standard assembly, no edge rail on the antenna edge, and rails removed before shipping.",
+        "evidence": [
+          "docs/ordering.md"
+        ],
+        "acceptance": "Order form shows Standard assembly, and the assembler has confirmed how the 36 mm side is held."
       },
       {
         "id": "M03",
@@ -313,7 +330,17 @@
       "evidence": [
         "docs/ordering.md"
       ],
-      "acceptance": "Preview orientation matches the table in the ordering guide. Seven bottom parts; J2 and J3 are through-hole."
+      "acceptance": "Preview orientation matches the table in the ordering guide. U3, U4, U5 and B1 fit their pads even when turned, so look for the dot. Seven bottom parts; J2 and J3 are through-hole."
+    },
+    {
+      "id": "M04",
+      "stage": "order_checklist",
+      "status": "requires_supplier",
+      "summary": "Choose Standard assembly, no edge rail on the antenna edge, and rails removed before shipping.",
+      "evidence": [
+        "docs/ordering.md"
+      ],
+      "acceptance": "Order form shows Standard assembly, and the assembler has confirmed how the 36 mm side is held."
     },
     {
       "id": "M03",
@@ -374,7 +401,7 @@
   "erc": {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-29T00:15:45",
+    "date": "2026-12-29T08:50:35",
     "ignored_checks": [
       {
         "description": "Global label only appears once in the schematic",
@@ -401,7 +428,7 @@
     "sheets": [
       {
         "path": "/",
-        "uuid_path": "/ce38d606-715e-4393-8ff6-27d5421b4460",
+        "uuid_path": "/54deee2b-85a9-415f-8f5a-7036b22fa3b3",
         "violations": []
       }
     ],
@@ -410,7 +437,7 @@
   "candidate_drc": {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-29T00:15:46",
+    "date": "2026-12-29T08:50:37",
     "ignored_checks": [
       {
         "description": "Footprint has no courtyard defined",
@@ -446,7 +473,7 @@
   "erc_native_exclusions": {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-29T00:15:48",
+    "date": "2026-12-29T08:50:38",
     "ignored_checks": [
       {
         "description": "Global label only appears once in the schematic",
@@ -472,7 +499,7 @@
     "sheets": [
       {
         "path": "/",
-        "uuid_path": "/ce38d606-715e-4393-8ff6-27d5421b4460",
+        "uuid_path": "/54deee2b-85a9-415f-8f5a-7036b22fa3b3",
         "violations": [
           {
             "comment": "A4-LM66100-ST-GND: U10.5 unused open-drain ST intentionally tied to GND per TI LM66100 SLVSEZ8A section 5. Only U10.5/PWR1.1 is excluded. https://www.ti.com/lit/ds/symlink/lm66100.pdf",
@@ -485,7 +512,7 @@
                   "x": 5.2324,
                   "y": 0.4445
                 },
-                "uuid": "f68da1f6-df97-426e-b8b4-5a6143c840dd"
+                "uuid": "eeba6ce7-f800-4d58-9e45-735292c9760d"
               },
               {
                 "description": "Symbol PWR1 Pin 1 [Power output, Line]",
@@ -493,7 +520,7 @@
                   "x": 1.3462,
                   "y": 0.8255
                 },
-                "uuid": "195dff94-a5b1-440b-9004-b52c0a6f7619"
+                "uuid": "7156ab4c-5af6-45a6-8012-60db7e6fb802"
               }
             ],
             "severity": "warning",
@@ -569,10 +596,6 @@
         "pass": true
       },
       {
-        "check": "U5.15 -> USB_ACTIVE",
-        "pass": true
-      },
-      {
         "check": "U5.20 -> UART_RX_USB",
         "pass": true
       },
@@ -582,10 +605,6 @@
       },
       {
         "check": "U5.8 -> USB_VBUS_SENSE",
-        "pass": true
-      },
-      {
-        "check": "U5.14 -> USB_STARTUP_CLAMP_GATE",
         "pass": true
       },
       {
@@ -837,23 +856,19 @@
         "pass": true
       },
       {
-        "check": "Q3.1 -> USB_STARTUP_CLAMP_GATE",
+        "check": "R10.1 -> ESP_EN",
         "pass": true
       },
       {
-        "check": "Q3.2 -> GND",
+        "check": "R10.2 -> +3V3",
         "pass": true
       },
       {
-        "check": "Q3.3 -> USB_DP_CLAMP",
+        "check": "R11.1 -> ESP_IO0",
         "pass": true
       },
       {
-        "check": "SJ1.1 -> USB_DP_CLAMP",
-        "pass": true
-      },
-      {
-        "check": "SJ1.2 -> USB_DP",
+        "check": "R11.2 -> +3V3",
         "pass": true
       },
       {
@@ -894,14 +909,6 @@
       },
       {
         "check": "R74.2 -> +3V3",
-        "pass": true
-      },
-      {
-        "check": "R75.1 -> USB_STARTUP_CLAMP_GATE",
-        "pass": true
-      },
-      {
-        "check": "R75.2 -> +3V3_USB",
         "pass": true
       },
       {
@@ -1069,14 +1076,6 @@
         "pass": true
       },
       {
-        "check": "R70.1 -> USB_ACTIVE",
-        "pass": true
-      },
-      {
-        "check": "R70.2 -> GND",
-        "pass": true
-      },
-      {
         "check": "R71.1 -> MAIN_POWER_EN",
         "pass": true
       },
@@ -1181,10 +1180,6 @@
         "pass": true
       },
       {
-        "check": "Q3 value is SSM3K15AMFV,L3F",
-        "pass": true
-      },
-      {
         "check": "C10 value is 100nF",
         "pass": true
       },
@@ -1213,11 +1208,11 @@
         "pass": true
       },
       {
-        "check": "R74 value is 10k",
+        "check": "R11 value is 1k",
         "pass": true
       },
       {
-        "check": "R75 value is 100k",
+        "check": "R74 value is 1k",
         "pass": true
       },
       {
@@ -1258,10 +1253,6 @@
       },
       {
         "check": "D5 value is PESD5V0F1BL",
-        "pass": true
-      },
-      {
-        "check": "SJ1 value is E110 ARM - DEFAULT OPEN",
         "pass": true
       },
       {
@@ -1797,15 +1788,15 @@
         "pass": true
       },
       {
-        "check": "Board legend states the power source and the unused solder jumper",
+        "check": "Board legend states the power source, buttons and connectors",
         "pass": true
       },
       {
-        "check": "No power jumper; USB enumeration state does not gate the main rail",
+        "check": "Every J3 pin carries its own name on both sides",
         "pass": true
       },
       {
-        "check": "Header and I2C port are labelled on the board",
+        "check": "No jumper to fit or solder; USB enumeration state does not gate the main rail",
         "pass": true
       },
       {
@@ -1837,19 +1828,11 @@
         "pass": true
       },
       {
-        "check": "Q3 uses the independently specified land pattern",
-        "pass": true
-      },
-      {
         "check": "SW1 uses the independently specified land pattern",
         "pass": true
       },
       {
         "check": "SW2 uses the independently specified land pattern",
-        "pass": true
-      },
-      {
-        "check": "SJ1 uses the independently specified land pattern",
         "pass": true
       },
       {
@@ -1921,15 +1904,15 @@
         "pass": true
       },
       {
-        "check": "Q3 populated BOM part is SSM3K15AMFV,L3F",
+        "check": "Y1 populated BOM part is ABM8-26.000MHZ-10-D-1-G-T",
         "pass": true
       },
       {
-        "check": "SW1 populated BOM part is KMR221NGULCLFS",
+        "check": "SW1 populated BOM part is KMR221NGLFS",
         "pass": true
       },
       {
-        "check": "SW2 populated BOM part is KMR221NGULCLFS",
+        "check": "SW2 populated BOM part is KMR221NGLFS",
         "pass": true
       },
       {
@@ -2029,11 +2012,11 @@
         "pass": true
       },
       {
-        "check": "R74 populated BOM part is RC0603FR-0710KL",
+        "check": "R11 populated BOM part is RC0603FR-071KL",
         "pass": true
       },
       {
-        "check": "R75 populated BOM part is RC0603FR-07100KL",
+        "check": "R74 populated BOM part is RC0603FR-071KL",
         "pass": true
       },
       {
@@ -2049,7 +2032,11 @@
         "pass": true
       },
       {
-        "check": "SJ1 is an assembly-open PCB feature, not an omitted purchased part",
+        "check": "Order list: every number is the intended part and every angle fits the assembler drawing",
+        "pass": true
+      },
+      {
+        "check": "Band table in docs/design.md selects the right path in both switches",
         "pass": true
       }
     ],
@@ -2071,7 +2058,7 @@
       "U5.6_to_C3.1_mm": 1.24,
       "U7.1_to_C75.1_mm": 1.715,
       "U8.7_to_C71.1_mm": 2.054,
-      "U8.3_to_C74.1_mm": 1.957,
+      "U8.3_to_C74.1_mm": 1.9,
       "U9.8_to_C72.1_mm": 1.824,
       "U10.1_to_C73.1_mm": 1.668,
       "U11.6_to_C10.1_mm": 1.921,
@@ -2087,7 +2074,7 @@
       ]
     },
     "parity_mismatches": [],
-    "footprints": 149
+    "footprints": 145
   },
   "route_screens": {
     "status": "PASS_SCREEN_ONLY",

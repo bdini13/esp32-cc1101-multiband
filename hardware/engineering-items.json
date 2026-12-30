@@ -37,20 +37,20 @@
         "hardware/audit_design.py",
         "docs/design.md"
       ],
-      "acceptance": "No jumper or USB enumeration in the power path. SJ1 stays open."
+      "acceptance": "No jumper or USB enumeration in the power path."
     },
     {
       "id": "D04",
       "stage": "prototype_release",
       "status": "closed",
-      "summary": "Plug-in ringing is damped so the 5 V node stays below the 6 V limit of U7 and U10.",
+      "summary": "Plug-in ringing is damped so the 5 V line stays below 5.8 V, the limit of U5 and the lowest on that line.",
       "evidence": [
         "simulation/power_input.py",
         "reports/power-simulation.json",
         "hardware/audit_design.py",
         "docs/review.md"
       ],
-      "acceptance": "Simulated peak 5.25 V with R79 and C77, against 6.7 to 7.8 V without them."
+      "acceptance": "With ordinary cables the simulated peak does not exceed the supply, 5.5 V at most, against 6.7 to 8.1 V without R79 and C77."
     },
     {
       "id": "D05",
@@ -117,9 +117,11 @@
       "summary": "Every fitted part has an exact part number and an assembler catalogue number.",
       "evidence": [
         "hardware/bom.csv",
-        "hardware/sourcing-jlcpcb.csv"
+        "hardware/sourcing-jlcpcb.csv",
+        "hardware/jlcpcb-catalog.csv",
+        "hardware/audit_design.py"
       ],
-      "acceptance": "117 of 117 fitted positions. Stock is checked again under M03."
+      "acceptance": "114 of 114 fitted positions. Audit compares each number with the supplier's name for it and each angle with the assembler's drawing. Stock is checked again under M03."
     },
     {
       "id": "F01",
@@ -151,7 +153,17 @@
       "evidence": [
         "docs/ordering.md"
       ],
-      "acceptance": "Preview orientation matches the table in the ordering guide. Seven bottom parts; J2 and J3 are through-hole."
+      "acceptance": "Preview orientation matches the table in the ordering guide. U3, U4, U5 and B1 fit their pads even when turned, so look for the dot. Seven bottom parts; J2 and J3 are through-hole."
+    },
+    {
+      "id": "M04",
+      "stage": "order_checklist",
+      "status": "requires_supplier",
+      "summary": "Choose Standard assembly, no edge rail on the antenna edge, and rails removed before shipping.",
+      "evidence": [
+        "docs/ordering.md"
+      ],
+      "acceptance": "Order form shows Standard assembly, and the assembler has confirmed how the 36 mm side is held."
     },
     {
       "id": "M03",

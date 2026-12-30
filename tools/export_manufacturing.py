@@ -153,6 +153,7 @@ def board_parts(board):
         parts[ref] = {'footprint': footprint[1], 'value': properties.get('Value', ''),
                       'side': 'top' if layer == 'F.Cu' else 'bottom', 'attr': attributes,
                       'x': Decimal(location[1]), 'y': Decimal(location[2]),
+                      'angle': Decimal(location[3] if len(location) > 3 else 0),
                       'centre': pad_centre(footprint)}
     return parts
 
@@ -196,13 +197,9 @@ def population(parts):
     for ref, part in parts.items():
         if ref not in by_ref and not {'exclude_from_bom', 'exclude_from_pos_files'} <= part['attr']:
             raise ValueError('Board part missing from BOM: ' + ref)
-    sj = by_ref.get('SJ1', {})
-    if (sj.get('Status') != 'PCB_FEATURE_NO_PURCHASE' or sj.get('Qty per board') != '0'
-            or 'Open' not in sj.get('Footprint', '') or 'LEAVE OPEN' not in sj.get('Notes', '')):
-        raise ValueError('SJ1 must be a zero-purchase open solder jumper')
     if not {'R79', 'C77'} <= set(populated):
-        raise ValueError('R79 and C77 must be fitted: they keep plug-in ringing below the 6 V chip limit')
-    if 'R78' not in populated or 'J4' in by_ref:
+        raise ValueError('R79 and C77 must be fitted: they keep plug-in ringing below the 5.8 V chip limit')
+    if 'R78' not in populated or 'J4' in by_ref or any('Jumper' in row['Footprint'] for row in rows):
         raise ValueError('R78 power link must be fitted: boards ship ready to run, without a jumper')
     if not populated:
         raise ValueError('Empty assembly population')
@@ -231,6 +228,9 @@ def positions(args, design, parts, populated, temporary):
         if (abs(Decimal(row['PosX']) - part['x']) > Decimal('0.000001')
                 or abs(Decimal(row['PosY']) + part['y']) > Decimal('0.000001')):
             raise ValueError('Native position origin mismatch: ' + ref)
+        # hardware/audit_design.py checks the angles stored in the board file.
+        if (Decimal(row['Rot']) - part['angle']) % 360:
+            raise ValueError('Native position angle mismatch: ' + ref)
     for ref, bom in sorted(populated.items()):
         if ref not in native_rows:
             raise ValueError('Missing populated placement: ' + ref)
@@ -285,11 +285,11 @@ def sourcing(populated):
 
 
 def jlc_rotation(native, side, offset):
-    """Native KiCad angle to JLCPCB's: bottom angles mirror about the Y axis."""
+    """Native KiCad angle to JLCPCB's, 0 to 360: bottom angles mirror about the Y axis."""
     angle = Decimal(native)
     if side == 'bottom':
         angle = Decimal(180) - angle
-    return (angle + Decimal(offset)) % 360
+    return (angle + Decimal(offset) + 360) % 360
 
 
 def write_jlcpcb(directory, populated, placed, parts):
@@ -348,7 +348,7 @@ def label_svg(path, title):
                   {'x': str(left), 'y': str(top), 'width': str(expanded_width),
                    'height': str(banner), 'fill': '#fff4e5', 'stroke': '#a00000',
                    'stroke-width': str(expanded_width * 0.001)})
-    for offset, text in ((0.38, title), (0.78, 'Leave SJ1 OPEN. Fit every listed part; nothing ships loose.')):
+    for offset, text in ((0.38, title), (0.78, 'Fit every listed part on both sides; nothing ships loose.')):
         ET.SubElement(group, '{' + namespace + '}text',
                       {'x': str(left + expanded_width * 0.015), 'y': str(top + banner * offset),
                        'fill': '#8b0000', 'font-family': 'sans-serif',
@@ -518,7 +518,7 @@ def export(args):
                 'negated and native rotations are NOT vendor-converted; jlcpcb-cpl.csv is converted.\n'
                 'Assembly back SVG is mirrored for an underside view, not for fabrication.\n'
                 'Assemble every listed part on both sides, including the through-hole SMA (J2).\n'
-                'Leave solder jumper SJ1 open. No USB-chip programming and no loose parts.\n'
+                'No jumpers, no USB-chip programming and no loose parts.\n'
                 'Quantities exclude spares, DNP parts and bare PCB features.\n'
                 + ('' if args.review else 'See commissioning.md for order settings and first power-up.\n') +
                 '\nCHECK ON THE ORDER FORM:\n' +

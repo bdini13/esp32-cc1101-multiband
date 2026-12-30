@@ -9,7 +9,7 @@ pio run -d firmware/bringup -t upload
 pio device monitor -b 115200
 ```
 
-Leave solder jumper SJ1 open. First-power steps are in the
+First-power steps are in the
 [ordering guide](../../docs/ordering.md#5-first-power-one-board-only).
 
 ## What it does
@@ -44,5 +44,6 @@ python3 tests/test_firmware.py
 ```
 
 Run it from the repository root. It needs a C++11 compiler and covers 34
-scenarios, including stuck lines, wrong identity, timeouts and ignored writes.
+scenarios, including stuck lines, wrong identity, timeouts and ignored writes. It
+also checks that no pin starts at a wrong level, on this and newer Arduino versions.
 PlatformIO is pinned to `espressif32@7.1.3`.

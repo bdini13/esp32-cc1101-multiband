@@ -1,5 +1,6 @@
 #include <Arduino.h>
 #include <SPI.h>
+#include <driver/gpio.h>
 #include "radio_diagnostics.h"
 #include "rf_boot.h"
 
@@ -9,8 +10,18 @@ constexpr uint8_t kGdo0 = 26, kGdo2 = 27;
 constexpr uint8_t kStatusLed = 25;
 }
 
+// Arduino core 3 and later ignore digitalWrite() until a pin is an output, so
+// set the level directly first: the pin then never starts at the wrong level.
+void setLevel(uint8_t pin, uint8_t level) {
+  gpio_set_level(static_cast<gpio_num_t>(pin), level);
+}
+void startOutput(uint8_t pin, uint8_t level) {
+  setLevel(pin, level);
+  pinMode(pin, OUTPUT);
+}
+
 struct RfPins {
-  void high(uint8_t pin) { digitalWrite(pin,HIGH); }
+  void high(uint8_t pin) { setLevel(pin, HIGH); }
   void output(uint8_t pin) { pinMode(pin,OUTPUT); }
   void delayUs(uint32_t value) { delayMicroseconds(value); }
 };
@@ -19,10 +30,8 @@ SPIClass radioSpi(VSPI);
 struct RadioHal {
   void beginResetPins() {
     radioSpi.end();
-    digitalWrite(Pins::kSclk, HIGH);
-    digitalWrite(Pins::kMosi, LOW);
-    pinMode(Pins::kSclk, OUTPUT);
-    pinMode(Pins::kMosi, OUTPUT);
+    startOutput(Pins::kSclk, HIGH);
+    startOutput(Pins::kMosi, LOW);
     pinMode(Pins::kMiso, INPUT);
   }
   void endResetPins() {
@@ -48,18 +57,14 @@ struct RadioHal {
 void setup() {
   // PE42442 V3/V2/V1=111 is all-off. External pullups protect
   // RF selection during reset/boot, before firmware has executed.
-  digitalWrite(Pins::kChipSelect, HIGH);
-  pinMode(Pins::kChipSelect, OUTPUT);
+  startOutput(Pins::kChipSelect, HIGH);
   RfPins rfPins;
   RfBoot::begin(rfPins);
-  digitalWrite(Pins::kStatusLed, LOW);
-  pinMode(Pins::kStatusLed, OUTPUT);
+  startOutput(Pins::kStatusLed, LOW);
   pinMode(Pins::kGdo0, INPUT);
   pinMode(Pins::kGdo2, INPUT);
-  digitalWrite(Pins::kSclk, LOW);
-  digitalWrite(Pins::kMosi, LOW);
-  pinMode(Pins::kSclk, OUTPUT);
-  pinMode(Pins::kMosi, OUTPUT);
+  startOutput(Pins::kSclk, LOW);
+  startOutput(Pins::kMosi, LOW);
 
   Serial.begin(115200);
   delay(300);

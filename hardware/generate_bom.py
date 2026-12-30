@@ -15,11 +15,10 @@ EXACT = {
     "D3": "APT1608LZGCK", "D4": "APT1608LZGCK",
     "B1": "B0310J50100AHF", "D1": "USBLC6-2SC6",
     "D2": "PESD5V0S1UL,315", "Q1": "MMBT3904-7-F", "Q2": "MMBT3904-7-F",
-    "Q3": "SSM3K15AMFV,L3F",
     "J1": "TYPE-C-31-M-12", "J2": "132134",
-    "Y1": "ABM8-26.000MHZ-10-1-U-T",
+    "Y1": "ABM8-26.000MHZ-10-D-1-G-T",
     "F1": "MF-NSMF075-2", "FB1": "BLM18AG601SN1D",
-    "SW1": "KMR221NGULCLFS", "SW2": "KMR221NGULCLFS",
+    "SW1": "KMR221NGLFS", "SW2": "KMR221NGLFS",
     "L40": "LQW15AN5N6B80D", "L41": "0402HP-6N8XJRW",
     "L42": "0402HP-10NXJRW", "L44": "0402HP-10NXJRW",
     "L45": "0402HP-3N6XJRW", "L48": "0402HP-15NXJRW",
@@ -27,7 +26,7 @@ EXACT = {
     "R1": "RC0603FR-075K1L", "R2": "RC0603FR-075K1L",
     "R3": "RC0603FR-071KL", "R4": "RC0603FR-071ML",
     "R5": "RC0603FR-0722K1L", "R6": "RC0603FR-0747K5L", "R10": "RC0603FR-0710KL",
-    "R11": "RC0603FR-0710KL", "R12": "RC0603FR-07330RL",
+    "R11": "RC0603FR-071KL", "R12": "RC0603FR-07330RL",
     "R13": "RC0603FR-07330RL", "R20": "RC0603FR-0710KL",
     "R21": "RC0603FR-0710KL", "R30": "RC0402FR-0756KL",
     "R31": "RC0603FR-0710KL", "R32": "RC0603FR-0710KL",
@@ -35,7 +34,7 @@ EXACT = {
     "C44": "CC0402BRNPO9BN1R2",
     "C45": "CC0402CRNPO9BN8R0", "C47": "CC0402JRNPO9BN100",
     "C49": "CC0402CRNPO9BN6R2", "C70": "CC0402KRX7R9BB103",
-    "R70": "RC0603FR-0710KL", "R62": "RC0402FR-07100KL",
+    "R62": "RC0402FR-07100KL", "R74": "RC0603FR-071KL",
     "R79": "RL0805FR-070R47L", "R80": "RC0402FR-074K7L", "R81": "RC0402FR-074K7L",
     "D5": "PESD5V0F1BL,315", "J3": "PZ254V-11-10P", "J5": "SM04B-SRSS-TB(LF)(SN)",
 }
@@ -47,9 +46,9 @@ for ref in ("C31", "C32"):
     EXACT[ref] = "CC0402JRNPO9BN150"
 for ref in ("C40", "C41", "C62"):
     EXACT[ref] = "GRM1555C1H101JA01D"
-for ref in ("R33", "R34", "R35", "R36", "R72", "R73", "R74"):
+for ref in ("R33", "R34", "R35", "R36", "R72", "R73"):
     EXACT[ref] = "RC0603FR-0710KL"
-for ref in ("R71", "R75", "R76", "R77"):
+for ref in ("R71", "R76", "R77"):
     EXACT[ref] = "RC0603FR-07100KL"
 for ref in ("R60", "R61"):
     EXACT[ref] = "RC0402FR-0749R9L"
@@ -71,7 +70,7 @@ def main():
         if not footprint:
             continue
         dnp = "DNP" in value.upper()
-        bare_pad = ref.startswith(("TP", "SJ"))
+        bare_pad = ref.startswith("TP")
         populated = not dnp and not bare_pad
         status = "VERIFY_STOCK_AND_ASSEMBLY" if ref in EXACT else "SELECT_EXACT_PART"
         notes = ""
@@ -86,7 +85,7 @@ def main():
         if ref == "D2":
             notes = "Nexperia SOD-882, 5 V unidirectional clamp on the USB supply."
         if ref == "Y1":
-            notes = "26 MHz, four pads, CL 10 pF, ESR 50 ohm; -10 to +60 C part rating. Startup and load trim pending."
+            notes = "26 MHz, four pads, CL 10 pF, ESR 50 ohm, +/-10 ppm; +/-15 ppm over -40 to +85 C. Startup and load trim pending."
         if ref in ("C31", "C32"):
             notes = "15 pF C0G starting value uses TI typical 2.5 pF total stray: 15/2+2.5=10 pF. Measure/trim."
         if ref == "F1":
@@ -104,11 +103,7 @@ def main():
         if ref == "U11":
             notes = "3.07 V supervisor; CT open gives a 12 to 28 ms reset delay. Q1 and SW1 drive MR, RESET drives ESP_EN."
         if ref in ("SW1", "SW2"):
-            notes = "C&K/Littelfuse KMR221NG ULC LFS (Y78B22124FP): ultra-low-current, no ground-terminal variant; no ordinary KMR221G substitution."
-        if ref == "Q3":
-            notes = "Optional CP2102N E110 D+ clamp, inactive while SJ1 is open."
-        if ref == "SJ1":
-            notes = "PCB solder jumper; LEAVE OPEN. Only close after CP2102N GPIO.0 is configured LOW, otherwise USB cannot enumerate."
+            notes = "C&K KMR221NG LFS, silver contact rated from 1 mA; the 1k pullups R11 and R74 give 3.3 mA. NG = no ground terminal; do not fit KMR221G."
         if ref == "C9":
             notes = "Bulk capacitor at U5 pin 7, next to C7."
         if ref == "C75":
@@ -126,7 +121,7 @@ def main():
         if ref == "C76":
             notes = "Buck input high-frequency bypass, directly at U6 pins 3 and 4."
         if ref in ("R79", "C77"):
-            notes = "Plug-in damper: keeps cable ringing below U7/U10's 6 V limit in simulation. Do not omit."
+            notes = "Plug-in damper: keeps cable ringing below U5's 5.8 V limit in simulation. Do not omit."
         if ref in ("R62", "D5"):
             notes = "Antenna static bleed and low-capacitance bidirectional ESD clamp at the SMA."
         if ref in ("U3", "U4"):

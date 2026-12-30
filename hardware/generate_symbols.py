@@ -66,10 +66,6 @@ def main():
                              (3, '~{MR}', 'input'), (4, 'CT', 'passive'),
                              (5, 'SENSE', 'input'), (6, 'VDD', 'power_in')],
                'Package_TO_SOT_SMD:SOT-23-6', 'https://www.ti.com/lit/ds/symlink/tps3808.pdf'),
-        symbol('SSM3K15AMFV', [(1, 'G', 'input'), (2, 'S', 'passive'),
-                              (3, 'D', 'passive')],
-               'Package_TO_SOT_SMD:SOT-723',
-               'https://toshiba.semicon-storage.com/info/SSM3K15AMFV_datasheet_en_20140301.pdf?did=2565&prodName=SSM3K15AMFV'),
         symbol('PE42442', [(n, {5:'RF4',8:'RF3',11:'RF2',14:'RF1',16:'VDD',
                                17:'V1',18:'V2',19:'V3',20:'VSS_EXT',22:'RFC',25:'EP_GND'}.get(n,'GND'),
                            'input' if n in (17,18,19) else 'passive' if n in (5,8,11,14,22) else 'power_in')

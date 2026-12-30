@@ -19,7 +19,8 @@ template<class Hal> void isolate(Hal& hal) {
 }
 template<class Hal> void begin(Hal& hal) {
   const uint8_t pins[] = {controlV3, inputV1, inputV2, outputV1, outputV2};
-  for (uint8_t pin : pins) hal.high(pin);  // Preload all latches first.
+  // Preload all latches first: high() must work on a pin that is not yet an output.
+  for (uint8_t pin : pins) hal.high(pin);
   for (uint8_t pin : pins) {
     hal.output(pin);
     hal.delayUs(kControlGuardUs);

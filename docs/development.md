@@ -29,11 +29,25 @@ python3 tools/apply_erc_exclusions.py --kicad-cli "$KICAD_CLI"
 The last step records one reviewed exception: the unused status pin of U10 is
 tied to ground, as its data sheet asks. Any other exception blocks an export.
 
+## Change an ordered part
+
+Two lists in `hardware/` have to agree, and the audit compares them:
+
+- `sourcing-jlcpcb.csv` is what gets ordered, and how far JLCPCB's drawing of each
+  part is turned from KiCad's.
+- `jlcpcb-catalog.csv` is what the supplier says about each part number: its name,
+  and where two pads sit in that drawing (millimetres, X right, Y down).
+
+The `Basis` column says how good that record is: `exact` is the drawing for that
+part number, `family` is the drawing of a near-identical part, `either way` fits
+after half a turn, `square` after a quarter turn, and `plain` has two equal ends.
+
 ## Check the design
 
 ```sh
 "$KICAD_PYTHON" hardware/audit_design.py
 "$KICAD_PYTHON" -m unittest discover -s tests
+python3 tests/test_firmware.py
 python3 simulation/rf_chain.py --json reports/rf-simulation.json
 python3 simulation/power_input.py --json reports/power-simulation.json
 pio run -d firmware/bringup
@@ -69,4 +83,5 @@ order form, and what to measure on the first board.
 
 The pictures are KiCad renders (`kicad-cli pcb render`), placed on a plain
 background; labels were added to the overview. J1, J2, U3, U4, U6 and B1 have no
-exact 3D model, so they are shown with close stand-ins. Regenerate the pictures and `docs/schematic.pdf` after a visible change.
+exact 3D model, so they are shown with close stand-ins. Regenerate the pictures
+and `docs/schematic.pdf` after a visible change.

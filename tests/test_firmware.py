@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile/run the actual diagnostic core against a fake bus, without a board."""
+"""Compile and run the real firmware logic against fake pins and a fake bus, without a board."""
 import os
 from pathlib import Path
 import subprocess
@@ -22,6 +22,16 @@ def main():
             '-pedantic','-UNDEBUG','-I',str(FW/'include'),
             str(FW/'tests/rf_boot_test.cpp'),'-o',executable],check=True)
         subprocess.run([executable],check=True,timeout=10)
+        # boot_test.cpp defines what these headers would declare, then includes main.cpp.
+        headers = Path(directory) / 'headers'
+        (headers / 'driver').mkdir(parents=True)
+        for name in ('Arduino.h', 'SPI.h', 'driver/gpio.h'):
+            (headers / name).write_text('')
+        subprocess.run([
+            os.environ.get('CXX', 'c++'), '-std=c++11', '-Wall', '-Wextra', '-Werror',
+            '-pedantic', '-UNDEBUG', '-I', str(headers), '-I', str(FW / 'include'),
+            str(FW / 'tests/boot_test.cpp'), '-o', executable], check=True)
+        subprocess.run([executable], check=True, timeout=10)
 
 if __name__ == '__main__':
     main()

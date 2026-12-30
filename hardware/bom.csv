@@ -48,7 +48,7 @@ C73,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK
 C74,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 C75,1uF,Capacitor_SMD:C_0603_1608Metric,CC0603KRX7R7BB105,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Local 1 uF input bypass for U7.
 C76,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Buck input high-frequency bypass, directly at U6 pins 3 and 4."
-C77,22uF 25V,Capacitor_SMD:C_1206_3216Metric,CC1206MKX5R8BB226,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Plug-in damper: keeps cable ringing below U7/U10's 6 V limit in simulation. Do not omit.
+C77,22uF 25V,Capacitor_SMD:C_1206_3216Metric,CC1206MKX5R8BB226,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Plug-in damper: keeps cable ringing below U5's 5.8 V limit in simulation. Do not omit.
 D1,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,USBLC6-2SC6,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
 D2,PESD5V0S1UL,Diode_SMD:D_SOD-882,"PESD5V0S1UL,315",no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Nexperia SOD-882, 5 V unidirectional clamp on the USB supply."
 D3,STATUS GREEN,LED_SMD:LED_0603_1608Metric,APT1608LZGCK,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
@@ -76,7 +76,6 @@ L51,10nH 5%,Inductor_SMD:L_0402_1005Metric,0402HP-10NXJRW,no,1,5,VERIFY_STOCK_AN
 L52,2.2nH 5%,Inductor_SMD:L_0402_1005Metric,0402HP-2N2XJRW,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
 Q1,MMBT3904-7-F,Package_TO_SOT_SMD:SOT-23,MMBT3904-7-F,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
 Q2,MMBT3904-7-F,Package_TO_SOT_SMD:SOT-23,MMBT3904-7-F,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
-Q3,"SSM3K15AMFV,L3F",Package_TO_SOT_SMD:SOT-723,"SSM3K15AMFV,L3F",no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Optional CP2102N E110 D+ clamp, inactive while SJ1 is open."
 R1,5.1k 1%,Resistor_SMD:R_0603_1608Metric,RC0603FR-075K1L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R2,5.1k 1%,Resistor_SMD:R_0603_1608Metric,RC0603FR-075K1L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R3,1k,Resistor_SMD:R_0603_1608Metric,RC0603FR-071KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
@@ -84,7 +83,7 @@ R4,1M,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,no,1,5,VERIFY_STOCK_AND_ASSE
 R5,22.1k 1%,Resistor_SMD:R_0603_1608Metric,RC0603FR-0722K1L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R6,47.5k 1%,Resistor_SMD:R_0603_1608Metric,RC0603FR-0747K5L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R10,10k,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
-R11,10k,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R11,1k,Resistor_SMD:R_0603_1608Metric,RC0603FR-071KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R12,330R 1%,Resistor_SMD:R_0603_1608Metric,RC0603FR-07330RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R13,330R 1%,Resistor_SMD:R_0603_1608Metric,RC0603FR-07330RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R20,10k,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
@@ -99,21 +98,18 @@ R36,10k pullup,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOC
 R60,49.9R 1%,Resistor_SMD:R_0402_1005Metric,RC0402FR-0749R9L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R61,49.9R 1%,Resistor_SMD:R_0402_1005Metric,RC0402FR-0749R9L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R62,100k,Resistor_SMD:R_0402_1005Metric,RC0402FR-07100KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Antenna static bleed and low-capacitance bidirectional ESD clamp at the SMA.
-R70,10k,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R71,100k,Resistor_SMD:R_0603_1608Metric,RC0603FR-07100KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R72,10k,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R73,10k,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
-R74,10k,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
-R75,100k,Resistor_SMD:R_0603_1608Metric,RC0603FR-07100KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R74,1k,Resistor_SMD:R_0603_1608Metric,RC0603FR-071KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R76,100k,Resistor_SMD:R_0603_1608Metric,RC0603FR-07100KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R77,100k,Resistor_SMD:R_0603_1608Metric,RC0603FR-07100KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R78,0R,Resistor_SMD:R_0402_1005Metric,RC0402JR-070RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Fitted 0 ohm link: the main rail starts on a wall adapter or a computer.
-R79,0.47R 1%,Resistor_SMD:R_0805_2012Metric,RL0805FR-070R47L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Plug-in damper: keeps cable ringing below U7/U10's 6 V limit in simulation. Do not omit.
+R79,0.47R 1%,Resistor_SMD:R_0805_2012Metric,RL0805FR-070R47L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Plug-in damper: keeps cable ringing below U5's 5.8 V limit in simulation. Do not omit.
 R80,4.7k,Resistor_SMD:R_0402_1005Metric,RC0402FR-074K7L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R81,4.7k,Resistor_SMD:R_0402_1005Metric,RC0402FR-074K7L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
-SJ1,E110 ARM - DEFAULT OPEN,Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,"PCB solder jumper; LEAVE OPEN. Only close after CP2102N GPIO.0 is configured LOW, otherwise USB cannot enumerate."
-SW1,RESET,Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2,KMR221NGULCLFS,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"C&K/Littelfuse KMR221NG ULC LFS (Y78B22124FP): ultra-low-current, no ground-terminal variant; no ordinary KMR221G substitution."
-SW2,BOOT,Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2,KMR221NGULCLFS,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"C&K/Littelfuse KMR221NG ULC LFS (Y78B22124FP): ultra-low-current, no ground-terminal variant; no ordinary KMR221G substitution."
+SW1,RESET,Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2,KMR221NGLFS,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"C&K KMR221NG LFS, silver contact rated from 1 mA; the 1k pullups R11 and R74 give 3.3 mA. NG = no ground terminal; do not fit KMR221G."
+SW2,BOOT,Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2,KMR221NGLFS,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"C&K KMR221NG LFS, silver contact rated from 1 mA; the 1k pullups R11 and R74 give 3.3 mA. NG = no ground terminal; do not fit KMR221G."
 TP1,GND,TestPoint:TestPoint_Pad_D1.0mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,
 TP2,VBUS_PROTECTED,TestPoint:TestPoint_Pad_D1.0mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,
 TP3,+3V3,TestPoint:TestPoint_Pad_D1.0mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,
@@ -137,4 +133,4 @@ U8,TXU0202DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,TXU0202DCUR,no,1,5,VERIFY_STOCK
 U9,SN74LVC2G125DCTR,Package_SO:SSOP-8_2.95x2.8mm_P0.65mm,SN74LVC2G125DCTR,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Main-domain DTR/RTS buffer with Ioff; both Q1/Q2 bases and emitters must use buffered signals.
 U10,LM66100DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,LM66100DCKR,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Ideal diode after U7; CE tied to own VOUT for reverse blocking. ST/NC grounded; QOD only discharges pre-diode node.
 U11,TPS3808G33DBVR,Package_TO_SOT_SMD:SOT-23-6,TPS3808G33DBVR,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"3.07 V supervisor; CT open gives a 12 to 28 ms reset delay. Q1 and SW1 drive MR, RESET drives ESP_EN."
-Y1,ABM8-26.000MHZ-10-1-U-T,ESP32_CC1101_RF:Abracon_ABM8_4Pin_3.2x2.5mm,ABM8-26.000MHZ-10-1-U-T,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"26 MHz, four pads, CL 10 pF, ESR 50 ohm; -10 to +60 C part rating. Startup and load trim pending."
+Y1,ABM8-26.000MHZ-10-D-1-G-T,ESP32_CC1101_RF:Abracon_ABM8_4Pin_3.2x2.5mm,ABM8-26.000MHZ-10-D-1-G-T,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"26 MHz, four pads, CL 10 pF, ESR 50 ohm, +/-10 ppm; +/-15 ppm over -40 to +85 C. Startup and load trim pending."

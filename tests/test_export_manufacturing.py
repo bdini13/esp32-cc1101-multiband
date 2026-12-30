@@ -37,7 +37,6 @@ class ExportTests(unittest.TestCase):
             'R79': ('R_0805', '0.47R', 'F.Cu', 'smd'),
             'C77': ('C_1206', '22uF', 'F.Cu', 'smd'),
             'C8': ('C_0603', 'DNP', 'F.Cu', 'smd dnp'),
-            'SJ1': ('SolderJumper_Open', 'E110 ARM - DEFAULT OPEN', 'F.Cu', 'exclude_from_bom exclude_from_pos_files'),
             'TP1': ('TestPoint', 'GND', 'F.Cu', 'exclude_from_bom exclude_from_pos_files'),
             'MH1': ('MountingHole_2.7mm_M2.5', 'Hole', 'F.Cu', 'exclude_from_bom exclude_from_pos_files'),
         }
@@ -57,7 +56,7 @@ class ExportTests(unittest.TestCase):
             {'id': name, 'status': 'approved', 'requirement': 'TEST ONLY',
              'reviewer': 'TEST FIXTURE ONLY', 'evidence': 'TEST FIXTURE ONLY'}
             for name in sorted(e.p.REQUIRED_REVIEWS)]}))
-        (self.root / e.COMMISSIONING).write_text('TEST FIXTURE. SJ1 OPEN.\n')
+        (self.root / e.COMMISSIONING).write_text('TEST FIXTURE.\n')
         self.bom = []
         for ref, (footprint, value, _, _) in self.parts.items():
             if ref == 'MH1':
@@ -68,7 +67,7 @@ class ExportTests(unittest.TestCase):
                              'DNP': 'yes' if ref == 'C8' else 'no', 'Qty per board': str(qty),
                              'Qty for five': str(qty * 5),
                              'Status': 'PART' if qty or ref == 'C8' else 'PCB_FEATURE_NO_PURCHASE',
-                             'Notes': 'LEAVE OPEN' if ref == 'SJ1' else ''})
+                             'Notes': ''})
         self.write_bom()
         self.sourcing = [
             {'Designator': refs, 'Footprint': footprint, 'LCSC Part #': code, 'Order MPN': mpn,
@@ -249,7 +248,7 @@ class ExportTests(unittest.TestCase):
         self.assertEqual((label.get('x'), label.get('y')), ('10', '20'))
         self.assertEqual(svg[0].attrib, {'id': 'native', 'd': 'M 0,0 L 90,36'})
         self.assertEqual(self.board.read_bytes(), source)
-        self.assertFalse(any(node.get('data-reference') in {'C8', 'SJ1', 'R2'} for node in svg.iter()))
+        self.assertFalse(any(node.get('data-reference') in {'C8', 'TP1', 'R2'} for node in svg.iter()))
 
     def test_reference_overlay_rejects_unreviewed_origin_scale_or_bottom_mapping(self):
         path = self.root / 'references.svg'
@@ -479,13 +478,16 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(set(e.COMMISSIONING_BY_REVISION), {'A5'})
 
     def test_boards_must_ship_ready_to_run(self):
-        row = next(row for row in self.bom if row['Reference'] == 'SJ1')
-        row['Notes'] = ''
+        original = [dict(row) for row in self.bom]
+        self.parts['TP1'] = ('SolderJumper_Open', 'GND', 'F.Cu', 'exclude_from_bom exclude_from_pos_files')
+        self.write_board()
+        next(row for row in self.bom if row['Reference'] == 'TP1')['Footprint'] = 'TestLib:SolderJumper_Open'
         self.write_bom()
-        with self.assertRaisesRegex(ValueError, 'SJ1'):
+        with self.assertRaisesRegex(ValueError, 'without a jumper'):
             e.population(e.board_parts(self.board))
-        row['Notes'] = 'LEAVE OPEN'
-        self.bom = [row for row in self.bom if row['Reference'] != 'R78']
+        self.parts['TP1'] = ('TestPoint', 'GND', 'F.Cu', 'exclude_from_bom exclude_from_pos_files')
+        self.write_board()
+        self.bom = [row for row in original if row['Reference'] != 'R78']
         self.write_bom()
         with self.assertRaisesRegex(ValueError, 'missing from BOM: R78'):
             e.population(e.board_parts(self.board))
@@ -518,6 +520,13 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(len(names), len(e.GERBER_LAYERS) + 2)
         self.assertTrue(all(name.endswith(('.gbr', '.drl')) for name in names))
 
+    def test_jlcpcb_angles_stay_between_0_and_360(self):
+        for native, side, offset, expected in (('-90', 'top', '0', 270), ('-37.5', 'top', '0', 322.5),
+                                               ('-90', 'bottom', '90', 0), ('180', 'bottom', '270', 270),
+                                               ('90', 'top', '270', 0)):
+            with self.subTest(native=native, side=side, offset=offset):
+                self.assertEqual(e.jlc_rotation(native, side, offset), expected)
+
     def test_sourcing_must_match_fitted_parts_exactly(self):
         original = [dict(row) for row in self.sourcing]
         for index, field, value in ((0, 'Designator', 'R1'), (1, 'LCSC Part #', ''), (2, 'BOM MPN', 'other'),
@@ -541,7 +550,7 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(e.pad_centre(e.sexpr('(footprint "X" (at 10 20))')), (10, 20))
 
     def test_missing_or_wrong_native_placement_rejects(self):
-        for changes in ({'Side': 'top'}, {'PosX': 'NaN'}, {'PosY': '20'}, {'Package': 'Wrong'}):
+        for changes in ({'Side': 'top'}, {'PosX': 'NaN'}, {'PosY': '20'}, {'Package': 'Wrong'}, {'Rot': '0'}):
             with self.subTest(changes=changes):
                 self.native_changes = {'C3': changes}
                 with self.assertRaises(ValueError):
