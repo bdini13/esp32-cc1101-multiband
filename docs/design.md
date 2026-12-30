@@ -105,9 +105,10 @@ upper left and the radio runs down the right side.
 - **Layers.** The second layer is an unbroken ground plane. Radio and crystal
   traces stay on the top layer, apart from a 4 mm hop on the bottom that brings the
   antenna line out from under the connector's metal base.
-- **Wi-Fi antenna.** It ends at the top edge with no copper under it. Keep metal
-  and cables away from that corner. Sitting beside the antenna connector costs
-  some Wi-Fi range; see the [review](review.md#wi-fi).
+- **Wi-Fi antenna.** It ends at the top edge with no copper under it. The ESP32 is
+  on the left so that the antenna's open end, the sensitive one, faces off the
+  board. Keep metal and cables away from that corner. Sitting beside the antenna
+  connector costs some Wi-Fi range; see the [review](review.md#wi-fi).
 - **Enclosure.** The SMA barrel passes the top edge by 7.3 mm, and USB-C opens at
   the bottom edge. Three M2.5 holes, measured from the top left corner: 25.0 and
   20.0 mm, 3.0 and 87.0 mm, 25.0 and 87.0 mm.

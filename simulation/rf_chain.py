@@ -4,17 +4,19 @@
     python3 simulation/rf_chain.py [--json FILE]
 
 A linear ladder model: real trace lengths and widths read from the routed
-board, 0402 pad capacitance, finite inductor Q and capacitor ESR/ESL, and the
-PE42442 switches as a loss resistance with stray capacitance. It answers two
-questions before any money is spent: do the fitted matching values land close
-to what the CC1101 wants in each band, and does that survive the things that
-are not known yet (switch and pad strays, part tolerance, balun phase)?
+board, their loss on this stackup, 0402 pad capacitance, finite inductor Q and
+capacitor ESR/ESL, and the PE42442 switches as a loss resistance with stray
+capacitance. It answers two questions before any money is spent: do the fitted
+matching values land close to what the CC1101 wants in each band, and does that
+survive the things that are not known yet (switch and pad strays, part tolerance,
+balun phase)?
 
 It is a simulation, not a measurement. The balun is treated as an ideal
 50:100 ohm transformer with a datasheet loss and an unknown electrical length.
 Layout coupling is not modelled. Trust comparisons more than absolute decibels.
 """
 import argparse
+import cmath
 import json
 import math
 import random
@@ -26,6 +28,7 @@ BANDS = {315.0: ('315', 122 + 31j), 433.92: ('433', 116 + 41j),
 BALUN_LOSS_DB = 1.0   # datasheet maximum
 EPS_EFF = 3.3         # 0.35 mm microstrip on 0.21 mm of FR-4
 LINE = {'wide': 51.0, 'thin': 63.0}   # 0.35 mm and 0.20 mm traces, ohms
+TRACE_LOSS = .76, .00575              # copper and FR-4, dB per metre: fixed part, and per MHz
 
 # Starting values borrowed from the M5Stack Cap CC1101 (nH, pF; 0 = 0 ohm link
 # or not fitted). This board has longer traces, so FITTED changes two of them.
@@ -54,8 +57,11 @@ class Ladder:
         self.z = 1/(y + yp)
 
     def line(self, mm, kind='wide'):
-        z0, t = LINE[kind], math.tan(self.w*math.sqrt(EPS_EFF)/3e8*mm*1e-3)
-        self.z = z0*(self.z + 1j*z0*t)/(z0 + 1j*self.z*t)
+        z0, m = LINE[kind], mm*1e-3
+        a = (TRACE_LOSS[0] + TRACE_LOSS[1]*self.w/(2e6*math.pi))*m/8.686      # nepers
+        g, t = abs((self.z - z0)/(self.z + z0))**2, cmath.tanh(complex(a, self.w*math.sqrt(EPS_EFF)/3e8*m))
+        self.gain *= math.exp(-2*a)*(1 - g)/(1 - g*math.exp(-4*a))
+        self.z = z0*(self.z + z0*t)/(z0 + self.z*t)
 
     def stray(self, pf):
         if pf > 0:

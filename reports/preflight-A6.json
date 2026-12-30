@@ -1,7 +1,7 @@
 {
   "report_type": "prototype_preflight",
   "schema_version": 2,
-  "generated_utc": "2026-12-30T04:12:13.646453+00:00",
+  "generated_utc": "2026-12-30T13:32:34.165535+00:00",
   "revision": "A6",
   "board": "hardware/esp32-cc1101-multiband.kicad_pcb",
   "schematic": "hardware/esp32-cc1101-multiband.kicad_sch",
@@ -9,19 +9,19 @@
   "status": "BLOCKED",
   "scope": "Design-file checks for a personal prototype. An order is not a validated product; nothing here is a bench or RF result. Order-form checks and first-board tests stay listed as open.",
   "schematic_parity": "Fresh CLI XML compared to candidate references, values, footprints and numbered pad nets.",
-  "design_fingerprint": "db3a6c62ddb6f8259ba0b15364b4d97d266a81a05037da869fb87914240e8dea",
+  "design_fingerprint": "03abe7d3a89914be09d23070edbecbabbb62b602c68950fadc06673f15403eb3",
   "fingerprint_schema": 1,
   "review_requirements_sha256": "fce85a3ff969fa504f44bcdb10e006b68d1f972fd353666e9c772cf8732d8558",
   "review_records_sha256": "c5b9f959ca768241c4e3284c0d9432932c3edd7de66946ec32926c390d106b16",
   "input_sha256": {
     "README.md": "7d406276c28b565f27234bfdd5357c5e69801c92fe6d058b1e4c2d82b396691d",
-    "docs/design.md": "06e0c283ca9ea554feab623bb26b9d131f848017c79d16e065c672818fab1cd8",
+    "docs/design.md": "1df35f2fcc4a97b82091878cccfb50e2d9dbe7a470344de02e21b9a595252ac2",
     "docs/development.md": "dcdb28ee6a31d76ba2a8ddcd29ec58adfb31b95681f2a03495ae0c7e9997ef82",
     "docs/images/bottom.jpg": "c6b62bf6b039e59e145e7ed75c0723e3c926b697b765f53b1b888ab801096e8d",
     "docs/images/hero.jpg": "212fcd14f9f17e0d6b9a6c440806316b437fa7b4552add5fb075655cda64a0f6",
     "docs/images/overview.png": "e0fa36335b18d54e079789de2178e7818caf3e536ce7c486ceee1070ae358bc1",
     "docs/ordering.md": "b370e39c92a53449ec564a9fccb23f812d15d817d2b8cb1dde7d1490dff6783d",
-    "docs/review.md": "b5eaa67ef968192add0f189d7ab36feda41b2fcff0f4abdf2b7c15f0330cb502",
+    "docs/review.md": "45db552ce0f34fdfd6cbb7788d8b7c9a5898bb3c484b21e5b83c1ad5896920c8",
     "docs/schematic.pdf": "f771df85fa35d303b80d56f9c9f66b26b88167f4bb4857fa117181ce31277f0c",
     "firmware/bringup/README.md": "6e2e4406bc4fc28762dc19e8f64b47a5be80fb541ac79331022f35cdd732f8d2",
     "firmware/bringup/include/radio_diagnostics.h": "b1a7831f06d4790510b479efc87a7a0d96c8881ae796d556b2d44c7793b17913",
@@ -58,9 +58,9 @@
     "hardware/sourcing-jlcpcb.csv": "b2b0e3d1d3c6caec5897806d1581af6d7ba72667ce48f1b4e181b3c4e8b61eda",
     "hardware/sym-lib-table": "980d185f33842b19d4197b58f0b63cd4ef4a84d47d39e7e7c60159ea6bc8d90f",
     "reports/power-simulation.json": "12dc96ed228e5de6e0b81d558770025216d08c8b9bb7cd509aeb0bbecbe85f78",
-    "reports/rf-simulation.json": "243cd0cf44fe5a1c7eae8a20770227e436fb3fdafdb57da4f358c1360cfb53f9",
+    "reports/rf-simulation.json": "6fdccc7844298b814c1f3a311990458802e54183ddd30b02192f501cd8a682ca",
     "simulation/power_input.py": "1fb09d55f1860dcad27397245498d0ebf8b8a60929459732db23e502e2c5e1b2",
-    "simulation/rf_chain.py": "3ab49681ac8d8411f17812f590986538d97d9a634083c2f0f44604911814c7ed",
+    "simulation/rf_chain.py": "1c855c109eaf023e5a7e959a09ac8bd27714367ad546acb696523bf12ebff5b3",
     "tests/test_connectivity.py": "d7bea6037f6d702998736b4768077e9acdae5763bfca603166b9f0c834e0d8eb",
     "tests/test_design_checks.py": "ea047b50eb5e6825116529058bfcf131cb04e5eaaf42f5e05ca5c206971fccf3",
     "tests/test_erc_exclusions.py": "526ed4e1b8f5e80cbb036c1826514d6af43de9ed77540c3f2d6a6d63dc095387",
@@ -437,7 +437,7 @@
   "erc": {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-29T23:12:09",
+    "date": "2026-12-30T08:32:29",
     "ignored_checks": [
       {
         "description": "Global label only appears once in the schematic",
@@ -473,7 +473,7 @@
   "candidate_drc": {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-29T23:12:10",
+    "date": "2026-12-30T08:32:31",
     "ignored_checks": [
       {
         "description": "Footprint has no courtyard defined",
@@ -509,7 +509,7 @@
   "erc_native_exclusions": {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-29T23:12:11",
+    "date": "2026-12-30T08:32:32",
     "ignored_checks": [
       {
         "description": "Global label only appears once in the schematic",

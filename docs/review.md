@@ -100,14 +100,22 @@ capacitance.
 
 | Band | Original parts, 95 % | Fitted parts, 95 % | Fitted, antenna to radio |
 |---|---:|---:|---:|
-| 315 MHz | 0.31 dB | 0.21 dB | 3.2 dB |
-| 433 MHz | 0.36 dB | 0.21 dB | 3.4 dB |
-| 868 MHz | 1.86 dB | 0.88 dB | 3.1 dB |
-| 915 MHz | 1.62 dB | 0.81 dB | 2.9 dB |
+| 315 MHz | 0.31 dB | 0.21 dB | 3.3 dB |
+| 433 MHz | 0.36 dB | 0.21 dB | 3.5 dB |
+| 868 MHz | 1.83 dB | 0.88 dB | 3.4 dB |
+| 915 MHz | 1.59 dB | 0.82 dB | 3.1 dB |
 
 The 3 dB or so of total loss comes from the balun, two band switches and the
 filters. Expect usable reception on every band, but not the range of a tuned
 single-band module.
+
+The CC1101 sits 53 mm from the antenna connector, which matters little. The traces
+between them lose 0.1 dB at 315 and 433 MHz and 0.3 dB at 868 and 915 MHz, already
+counted above. A radio right behind the connector would gain less than 0.2 dB,
+because the same parts would still be in the way. TI's
+[layout guide](https://www.ti.com/lit/an/swra640h/swra640h.pdf) (section 4.10) asks
+that longer traces toward the antenna have an impedance of 50 Ω, and by calculation
+these do.
 
 The model also shows weak harmonic filtering: about 9 dB at the second harmonic
 of 868 MHz and 11 dB for 315 and 915 MHz. Measure harmonics before transmitting
@@ -115,26 +123,34 @@ at more than low power.
 
 ## Wi-Fi
 
-The ESP32's own antenna works best with 15 mm of empty space on every side. A board
-this narrow has the antenna connector there instead. A rough field simulation of
-the board, made once and not kept in this repository, compared it with the placement
-that [Espressif recommends](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html):
+Espressif's [placement drawing](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html)
+asks for at least 15 mm of empty space at the open end of the ESP32's antenna. At
+the other end, where the antenna is fed, the board should stop within 2 mm of the
+module. On A6 the open end faces the left edge of the board, into free air, and the
+SMA connector sits at the feed end, 2 mm from the module. With the two sides
+swapped, the loss would be 1 to 3 dB higher. The CC1101's data sheet gives no
+distance to another antenna.
 
-| Fitted to the SMA connector | Wi-Fi signal strength |
-|---|---:|
-| Nothing | −1.8 dB |
-| 45 mm antenna | −2.9 dB |
-| 100 mm antenna | −3.4 dB |
+A rough field simulation, made once and not kept in this repository, compared board
+widths. Zero is the placement that Espressif recommends:
 
-3 dB is half the power, or roughly 30 % less range in the open. The real loss may be
-smaller: for a placement that Espressif has measured, the same model was more than
-2 dB too pessimistic. That should still suit a home network, but check it on the
-first board.
+| Board width | Gap to the connector | Nothing on the SMA | 45 mm antenna | 100 mm antenna |
+|---|---:|---:|---:|---:|
+| **28 mm, A6** | 2 mm | −1.8 dB | −2.9 dB | −3.4 dB |
+| 30 mm | 4 mm | −2.3 dB | −2.7 dB | −3.0 dB |
+| 32 mm | 6 mm | −2.4 dB | −2.3 dB | −2.5 dB |
+| 36 mm | 10 mm | −2.0 dB | −1.6 dB | −1.6 dB |
+| 41 mm | 15 mm | −1.0 dB | −0.9 dB | −0.9 dB |
+
+3 dB is half the power, or roughly 30 % less range in the open. A few more
+millimetres would gain little. The real loss may be smaller: for a placement that
+Espressif has measured, the same model was more than 2 dB too pessimistic. That
+should still suit a home network, but check it on the first board.
 
 The two antennas are 14 mm apart, so about 5 % of the Wi-Fi power reaches the radio
-connector. The band filters remove most of it, 21 dB or more, but reception below
-1 GHz may drop out briefly while Wi-Fi transmits. Firmware that listens for weak
-signals should pause Wi-Fi.
+connector. The band filters remove most of it, about 21 dB or more, but reception
+below 1 GHz may drop out briefly while Wi-Fi transmits. Firmware that listens for
+weak signals should pause Wi-Fi.
 
 ## Power
 
