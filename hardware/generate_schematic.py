@@ -68,7 +68,7 @@ def main():
     sch.set_title_block(
         title="ESP32-WROOM-32E + CC1101 Multiband",
         date="2026-12-29",
-        rev="A5 PROTOTYPE",
+        rev="A6 PROTOTYPE",
         company="Personal prototype",
         comments={
             1: "Personal low-volume prototype - RF matching untuned, no board tested yet",
@@ -166,8 +166,9 @@ def main():
     # U7 and U10 (6 V); see simulation/power_input.py.
     passive_to_nets(sch, "Device:R", "R79", "0.47R 1%", 490, 75,
                     "VBUS_PROTECTED", "VBUS_DAMP", "Resistor_SMD:R_0805_2012Metric")
-    passive_to_nets(sch, "Device:C", "C77", "22uF 25V", 490, 90,
-                    "VBUS_DAMP", "GND", "Capacitor_SMD:C_1206_3216Metric")
+    for ref, x in (("C77", 490), ("C78", 510)):
+        passive_to_nets(sch, "Device:C", ref, "22uF 25V", x, 90,
+                        "VBUS_DAMP", "GND", "Capacitor_SMD:C_1206_3216Metric")
     passive_to_nets(sch, "Device:C", "C70", "10nF", 460, 40,
                     "POWER_SLEW", "GND", "Capacitor_SMD:C_0402_1005Metric")
     passive_to_nets(sch, "Device:R", "R71", "100k", 460, 70,
@@ -298,7 +299,7 @@ def main():
     sch.add_text("ESP32-WROOM-32E", (65, 105), size=2.0)
     add(
         sch, "RF_Module:ESP32-WROOM-32E", "U1", "ESP32-WROOM-32E-N8",
-        80, 160, "RF_Module:ESP32-WROOM-32E"
+        80, 160, "ESP32_CC1101_RF:ESP32-WROOM-32E_NarrowBoard"
     )
     labels(
         sch,
@@ -588,8 +589,8 @@ def main():
                     "RF_SMA", "GND", "Diode_SMD:D_SOD-882")
 
     add(
-        sch, "Connector:Conn_Coaxial", "J2", "SMA FEMALE VERTICAL 50 OHM",
-        365, 260, "Connector_Coaxial:SMA_Amphenol_132134_Vertical"
+        sch, "Connector:Conn_Coaxial", "J2", "SMA FEMALE RIGHT-ANGLE 50 OHM",
+        365, 260, "Connector_Coaxial:SMA_BAT_Wireless_BWSMA-KWE-Z001"
     )
     labels(sch, "J2", {"1": "RF_SMA", "2": "GND"})
     sch.add_text(
@@ -600,7 +601,7 @@ def main():
 
     # Board-level note.
     sch.add_text(
-        "REV A5 PERSONAL PROTOTYPE\n"
+        "REV A6 PERSONAL PROTOTYPE\n"
         "Transmit disabled by default. Use the correct removable antenna for each band.\n"
         "Regulatory limits depend on region, modulation, power, and application.",
         (285, 18), size=1.2,

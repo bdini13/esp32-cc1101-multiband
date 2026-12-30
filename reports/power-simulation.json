@@ -8,96 +8,96 @@
     "5.25 V supply": {
       "short stiff cable": {
         "without_damper": {
-          "u5": 7.22,
-          "u7": 7.18
+          "u5": 7.42,
+          "u7": 7.4
         },
-        "with_r79_c77": {
-          "u5": 5.24,
-          "u7": 5.24
+        "with_damper": {
+          "u5": 5.14,
+          "u7": 5.14
         }
       },
       "typical 1 m": {
         "without_damper": {
-          "u5": 6.99,
-          "u7": 6.98
+          "u5": 7.11,
+          "u7": 7.1
         },
-        "with_r79_c77": {
-          "u5": 5.22,
-          "u7": 5.22
+        "with_damper": {
+          "u5": 5.0,
+          "u7": 5.0
         }
       },
       "thin 2 m": {
         "without_damper": {
-          "u5": 6.69,
-          "u7": 6.69
+          "u5": 6.82,
+          "u7": 6.82
         },
-        "with_r79_c77": {
-          "u5": 5.14,
-          "u7": 5.15
+        "with_damper": {
+          "u5": 4.68,
+          "u7": 4.69
         }
       },
       "low-loss worst case": {
         "without_damper": {
-          "u5": 7.86,
-          "u7": 7.84
+          "u5": 7.98,
+          "u7": 7.97
         },
-        "with_r79_c77": {
-          "u5": 5.24,
-          "u7": 5.25
+        "with_damper": {
+          "u5": 5.15,
+          "u7": 5.15
         }
       },
       "extreme corner": {
-        "with_r79_c77": {
-          "u5": 5.7,
-          "u7": 5.84
+        "with_damper": {
+          "u5": 5.3,
+          "u7": 5.3
         }
       }
     },
     "5.5 V supply": {
       "short stiff cable": {
         "without_damper": {
-          "u5": 7.5,
-          "u7": 7.46
+          "u5": 7.7,
+          "u7": 7.67
         },
-        "with_r79_c77": {
-          "u5": 5.49,
-          "u7": 5.49
+        "with_damper": {
+          "u5": 5.39,
+          "u7": 5.39
         }
       },
       "typical 1 m": {
         "without_damper": {
-          "u5": 7.23,
-          "u7": 7.21
+          "u5": 7.34,
+          "u7": 7.33
         },
-        "with_r79_c77": {
-          "u5": 5.47,
-          "u7": 5.48
+        "with_damper": {
+          "u5": 5.24,
+          "u7": 5.24
         }
       },
       "thin 2 m": {
         "without_damper": {
-          "u5": 6.98,
-          "u7": 6.97
+          "u5": 7.04,
+          "u7": 7.04
         },
-        "with_r79_c77": {
-          "u5": 5.39,
-          "u7": 5.41
+        "with_damper": {
+          "u5": 4.92,
+          "u7": 4.92
         }
       },
       "low-loss worst case": {
         "without_damper": {
-          "u5": 8.06,
-          "u7": 8.04
+          "u5": 8.17,
+          "u7": 8.16
         },
-        "with_r79_c77": {
-          "u5": 5.49,
-          "u7": 5.5
+        "with_damper": {
+          "u5": 5.4,
+          "u7": 5.4
         }
       },
       "extreme corner": {
-        "with_r79_c77": {
-          "u5": 5.99,
-          "u7": 6.13
+        "with_damper": {
+          "u5": 5.56,
+          "u7": 5.56
         }
       }
     }

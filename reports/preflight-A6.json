@@ -1,28 +1,28 @@
 {
   "report_type": "prototype_preflight",
   "schema_version": 2,
-  "generated_utc": "2026-12-29T13:50:39.836440+00:00",
-  "revision": "A5",
+  "generated_utc": "2026-12-30T04:12:13.646453+00:00",
+  "revision": "A6",
   "board": "hardware/esp32-cc1101-multiband.kicad_pcb",
   "schematic": "hardware/esp32-cc1101-multiband.kicad_sch",
   "kicad_version": "10.0.6",
   "status": "BLOCKED",
   "scope": "Design-file checks for a personal prototype. An order is not a validated product; nothing here is a bench or RF result. Order-form checks and first-board tests stay listed as open.",
   "schematic_parity": "Fresh CLI XML compared to candidate references, values, footprints and numbered pad nets.",
-  "design_fingerprint": "48d22e26bdb13fe6e58a385a798e50f36f8f5703fa1fe43a3653442a21716202",
+  "design_fingerprint": "db3a6c62ddb6f8259ba0b15364b4d97d266a81a05037da869fb87914240e8dea",
   "fingerprint_schema": 1,
   "review_requirements_sha256": "fce85a3ff969fa504f44bcdb10e006b68d1f972fd353666e9c772cf8732d8558",
-  "review_records_sha256": "43ea63d2dd1183ef735d6c930890eef9422b1318a593c5c0a97e901c4468e709",
+  "review_records_sha256": "c5b9f959ca768241c4e3284c0d9432932c3edd7de66946ec32926c390d106b16",
   "input_sha256": {
-    "README.md": "4dfda9ed0dfcccf778489de6eed0c8dfe63ad7c0236944e43a9485200a5dae29",
-    "docs/design.md": "14b1668e9e924b824531486c0f5829cd853b7f8f232c5595cbdd4c5d78971478",
-    "docs/development.md": "d4912a3f29c952eca8b96c4e253e6bd855e906658d6d90dbe87db69d3b5686a2",
-    "docs/images/bottom.jpg": "f2fcae8fafd484f0502322aa28679daffa7ebd24efbbdb958a10966ab9ad3d6f",
-    "docs/images/hero.jpg": "0f35860bc3cca7d5ec312b16bb464a54ccb63b7f8f09e3b8780b02e9d87a7b6d",
-    "docs/images/overview.png": "f97fbf73e07468e3ef55b4b600138450d4f618ad0eda92e16226c4ab718fceb4",
-    "docs/ordering.md": "25610588db9091729c7e1384e8faba833e6867ccf0bfee99539eb8ed8745fa42",
-    "docs/review.md": "a88e7c589ce7d2105a0ef7840c4ceddf065d7ee8a84bd0f6610f30e1fb270832",
-    "docs/schematic.pdf": "3f95579185ddde9632a44fbbc4b1f38f64c66cc9e666be5829910f8e9c3ef436",
+    "README.md": "7d406276c28b565f27234bfdd5357c5e69801c92fe6d058b1e4c2d82b396691d",
+    "docs/design.md": "06e0c283ca9ea554feab623bb26b9d131f848017c79d16e065c672818fab1cd8",
+    "docs/development.md": "dcdb28ee6a31d76ba2a8ddcd29ec58adfb31b95681f2a03495ae0c7e9997ef82",
+    "docs/images/bottom.jpg": "c6b62bf6b039e59e145e7ed75c0723e3c926b697b765f53b1b888ab801096e8d",
+    "docs/images/hero.jpg": "212fcd14f9f17e0d6b9a6c440806316b437fa7b4552add5fb075655cda64a0f6",
+    "docs/images/overview.png": "e0fa36335b18d54e079789de2178e7818caf3e536ce7c486ceee1070ae358bc1",
+    "docs/ordering.md": "b370e39c92a53449ec564a9fccb23f812d15d817d2b8cb1dde7d1490dff6783d",
+    "docs/review.md": "b5eaa67ef968192add0f189d7ab36feda41b2fcff0f4abdf2b7c15f0330cb502",
+    "docs/schematic.pdf": "f771df85fa35d303b80d56f9c9f66b26b88167f4bb4857fa117181ce31277f0c",
     "firmware/bringup/README.md": "6e2e4406bc4fc28762dc19e8f64b47a5be80fb541ac79331022f35cdd732f8d2",
     "firmware/bringup/include/radio_diagnostics.h": "b1a7831f06d4790510b479efc87a7a0d96c8881ae796d556b2d44c7793b17913",
     "firmware/bringup/include/rf_boot.h": "a3388d3f0d01425d239f35ddcd8dedd2f361ee728e0ca67d895d6d7464fb3d0b",
@@ -32,37 +32,39 @@
     "firmware/bringup/tests/diagnostics_test.cpp": "8fca43b1fe6499325183f279b426c879a657aef3a301edfc49a21b6956e2ec62",
     "firmware/bringup/tests/rf_boot_test.cpp": "0723e2f9e54b8c0d22595095be92decc8e994c72ca7340547a23164a919b4790",
     "hardware/audit_connectivity.py": "e284f07cf94b0321805def45848f83da3961011ca82be75599d100cb3f053a15",
-    "hardware/audit_design.py": "a6f88efec21935931222c18b6363345ecfc060a165691d6073885a9b14a2594b",
-    "hardware/bom.csv": "aad484cc0ead57a2d5d348c6077f81b316b0e2f4df5df2574b1fd04eabd9237f",
-    "hardware/design-revision.json": "a1ffd19dc8f52941c088a6a4d995e3f1d0b0c30f7188c3ccd1b2a217f5beb1ca",
-    "hardware/engineering-items.json": "be7bccb8dabbfa29fa7632fdd022df622457d082fb3312ccc3deb0f071bfabdc",
-    "hardware/esp32-cc1101-multiband.kicad_pcb": "0ec273ba7b992d82513fd5fd4388d20030a631cc504ea0d55ae2f2d59b4a368b",
-    "hardware/esp32-cc1101-multiband.kicad_pro": "02cb3cbee7fa184f4dd700d7ea9039546d1f7859a26b0d8982f3a2e60c798553",
-    "hardware/esp32-cc1101-multiband.kicad_sch": "f0e49ed89a9f4e243157c305621b14d0483a85966a40ad4993c95ed956b919ce",
-    "hardware/esp32-cc1101-multiband.xml": "390da98737f62cdf8f134d851448e4de826d9252eb42c7d49a3296812395931f",
+    "hardware/audit_design.py": "73aa2be0eadf4802d7b38fb0f0d90ccc3b3499c77730cff1c1baa278384ebce5",
+    "hardware/bom.csv": "98ebfe12cd8ef47375579daf0049e6c98d22d8f03ccd98c82dd872bd8a6b222f",
+    "hardware/design-revision.json": "88c2ecda4e99aa5ab35b878df6935b7bbe12bba1fe378ab03ea8b93314fa4b0c",
+    "hardware/engineering-items.json": "65d6bffe1c9bfcfa07c077a07a750d80e7500743ac9d8b4b4163bcf8a6103b04",
+    "hardware/esp32-cc1101-multiband.kicad_pcb": "68b5937a27eb006695271d979305cd4b7a9c1e75098cc4dfadbed6461a5093c0",
+    "hardware/esp32-cc1101-multiband.kicad_pro": "dc612997552cdd75e94c7ee154fa10520809bf64b7b01e1b28e03774a0561450",
+    "hardware/esp32-cc1101-multiband.kicad_sch": "4067f8e22b9f42610f44e570610f0c5df49f3b4e25099acc238aa9aeb7d79fc0",
+    "hardware/esp32-cc1101-multiband.xml": "0d48717fc29d26cdd8cb0a90cc1b9e4639013dd6b57ab9c2462c3e95f71a8396",
     "hardware/fp-lib-table": "61a0a06cc1768a363cac99c2bb00e257ecfa999a6fdfd6fa514d69a325798a8a",
-    "hardware/generate_bom.py": "8b820783da0625ec23f895359978d6e09790bc3f5e15035adc5d7e1a28a84557",
-    "hardware/generate_schematic.py": "f268279fc838ca86c4de22040287daa43cfef94a3341f54aaaa8bd1314d13644",
+    "hardware/generate_bom.py": "3794592454dc9ed894fdc52d4f98889c54cd5f467f7c51f73b2d82cb05cd71a8",
+    "hardware/generate_schematic.py": "81ae825aff23a0f9a3e496ce9ee8fe725b7942488430b5538522143ef3e92238",
     "hardware/generate_symbols.py": "9a1dd7b7aff55b06007729ca71ee961f3ed073d9cb3d5c36a390c8356b23db1e",
-    "hardware/jlcpcb-catalog.csv": "771066d9f0d8f73324d9678fbd12644d1945417d3ec16bb9d31c75a3904d6174",
+    "hardware/jlcpcb-catalog.csv": "760c051d5d49e5f22efedf19d57900f7051e1d719ba5afbc83ab7fd7c5f1de25",
     "hardware/lib/ESP32_CC1101.kicad_sym": "fbf2f75b047da47e095e61b343ce745e6c795720630bdef482e9c09391ade5c6",
-    "hardware/lib/README.md": "4d0d429b48359a4513c8541795bc45080d57ec52c3cfd708d8ab87284e592e2a",
+    "hardware/lib/README.md": "d34e2fc3a80d9634754068b56bcf4da2f403d7c3619c1e1d2d4e9dc024ff5c6a",
+    "hardware/lib/esp32_cc1101.3dshapes/BWSMA-KWE-Z001.wrl": "82380792d16db907fe1c3c5351c3b8f9fec1847b5240256a89846d018bcdd9c3",
     "hardware/lib/esp32_cc1101.pretty/Abracon_ABM8_4Pin_3.2x2.5mm.kicad_mod": "46e9aa35638184b490456c8f2071676846f0c2ac63c607efa8094ae04ee0d878",
     "hardware/lib/esp32_cc1101.pretty/Diodes_TSOT26.kicad_mod": "76df35c9566860d84982a3623d5a357039af42702e7e0f611c71682de70f3097",
+    "hardware/lib/esp32_cc1101.pretty/ESP32-WROOM-32E_NarrowBoard.kicad_mod": "77328dd9eb6ace2d8e5b434fe750b564e162e48e9a84f30af1808b715259e833",
     "hardware/lib/esp32_cc1101.pretty/TTM_B0310J50100AHF.kicad_mod": "4de59aa713a3e3ffe21f10771175d70db3bbaa45282f1378d2e15964af73e156",
     "hardware/lib/esp32_cc1101.pretty/pSemi_PE42442_QFN24.kicad_mod": "442c46c2e1428373552c79599769c67a6dad33e9d03341d1b778dc7cc3f0f4a5",
     "hardware/requirements-eda.txt": "ccd1c1fda302fa84412d13c4c2bcf4053d0b5df2bf9301f6f0acdc6d6d9e8044",
     "hardware/route_metrics.py": "cb735209022dbef812efc291704aa72355755cf0ca389eda120f7e5be24b2d25",
-    "hardware/sourcing-jlcpcb.csv": "6f70aeebec2bcc483d874b20a3a40c71f738412766fafcc1c1031677b48cbc92",
+    "hardware/sourcing-jlcpcb.csv": "b2b0e3d1d3c6caec5897806d1581af6d7ba72667ce48f1b4e181b3c4e8b61eda",
     "hardware/sym-lib-table": "980d185f33842b19d4197b58f0b63cd4ef4a84d47d39e7e7c60159ea6bc8d90f",
-    "reports/power-simulation.json": "8bbb8a53505d4f62e7e9b5a19a5570aa7753a95b1b63b1654fadeb0efac5037e",
-    "reports/rf-simulation.json": "d64ba351814d949f6d275ae9132143e757b3cee3fe8945acbdf25abd0e61e19b",
-    "simulation/power_input.py": "9635f88b2bb268e69dd0d6d2efabe288fd8deb09a57c92d6c5c41621ed3b31bc",
-    "simulation/rf_chain.py": "c7ba767a44abfb4f7eb161a976ed506dd20213a232f1f3dfcc5bf42313910a32",
+    "reports/power-simulation.json": "12dc96ed228e5de6e0b81d558770025216d08c8b9bb7cd509aeb0bbecbe85f78",
+    "reports/rf-simulation.json": "243cd0cf44fe5a1c7eae8a20770227e436fb3fdafdb57da4f358c1360cfb53f9",
+    "simulation/power_input.py": "1fb09d55f1860dcad27397245498d0ebf8b8a60929459732db23e502e2c5e1b2",
+    "simulation/rf_chain.py": "3ab49681ac8d8411f17812f590986538d97d9a634083c2f0f44604911814c7ed",
     "tests/test_connectivity.py": "d7bea6037f6d702998736b4768077e9acdae5763bfca603166b9f0c834e0d8eb",
-    "tests/test_design_checks.py": "ca69d931d28cdb6ed0671cf7c436ade12b50994d622318005276a20e4dc37508",
+    "tests/test_design_checks.py": "ea047b50eb5e6825116529058bfcf131cb04e5eaaf42f5e05ca5c206971fccf3",
     "tests/test_erc_exclusions.py": "526ed4e1b8f5e80cbb036c1826514d6af43de9ed77540c3f2d6a6d63dc095387",
-    "tests/test_export_manufacturing.py": "98bed8c51dd11b52351d7a5b027d0ad13d05f83acae699c84a249ebf73111cf9",
+    "tests/test_export_manufacturing.py": "29e70f68c5266df3fb632b7cdd9d4d7cba8bb7058484e22d77e13533c2b51bfd",
     "tests/test_firmware.py": "f399ef144efaf22280be8dec58448c1433c76bc2d9645854bfeec8ba287f8d72",
     "tests/test_preflight.py": "63c057ba76331711f9d053a69cd1edac9f2451a957e979594ca1168989fdd2bb",
     "tests/test_preflight_revision.py": "2877dc5f2f59817e71568842f58c81ad4f847c64406ec8372d88c7465602b679",
@@ -70,7 +72,7 @@
     "tests/test_route_metrics.py": "3d282e3ea469559e7cd3de97ce74e06e8a01b6533eefeb6202a97a994d243bc4",
     "tools/apply_erc_exclusions.py": "16d717e79f0e6a91bf56206dcbc9cb31b168a21336eed031267e09eea3879716",
     "tools/check_publication.py": "9336d28b57b23ab99dbffdca7d9e702ca9a45fe1273f34d76abce6a34d7bece3",
-    "tools/export_manufacturing.py": "455b28803a0562e8cd8c298f965538cb9c7b3b1a8182f124071504f071bc352f",
+    "tools/export_manufacturing.py": "b2147a968cf69d8edc62a48f332317c496f761a94f384cbda0b4094529b8da89",
     "tools/preflight.py": "c19d18f83ed74b84e5fe0c76228022625a0dcf27603e9b870d4365535dad8a1e",
     "tools/sanitize_netlist_paths.py": "c2e811fec0e7c7e890e33981389b22b396cedeefc93a5906fcb6c9efc1ad042a"
   },
@@ -81,17 +83,17 @@
     "populated_positions_without_exact_part": 0,
     "artifact_failed_checks": 0,
     "route_screen_failed_checks": 0,
-    "engineering_open_items": 8,
+    "engineering_open_items": 9,
     "engineering_prototype_blockers": 0,
-    "engineering_deferred_items": 8,
+    "engineering_deferred_items": 9,
     "erc_intentional_exclusions": 1
   },
   "blockers": [
-    "Owner sign-off stale or unbound: owner"
+    "Owner sign-off pending: owner"
   ],
   "engineering_items": {
     "schema_version": 1,
-    "revision": "A5",
+    "revision": "A6",
     "scope": "Boards for the owner's personal use, bought fully assembled. Closed means the design task is done, not that a built board passed a test. order_checklist items are confirmed on the order form; hardware_validation items on the first board.",
     "items": [
       {
@@ -141,7 +143,7 @@
           "hardware/audit_design.py",
           "docs/review.md"
         ],
-        "acceptance": "With ordinary cables the simulated peak does not exceed the supply, 5.5 V at most, against 6.7 to 8.1 V without R79 and C77."
+        "acceptance": "In every simulated case, extreme cable included, the peak stays at or below 5.6 V. Without R79, C77 and C78 ordinary cables reach 6.8 to 8.2 V."
       },
       {
         "id": "D05",
@@ -164,7 +166,7 @@
           "reports/rf-simulation.json",
           "docs/review.md"
         ],
-        "acceptance": "C42 empty and L40 5.6 nH. Simulated mismatch loss is 1.04 dB or less on all bands for 95 % of the modelled spread. Not a measurement; see H04."
+        "acceptance": "C42 empty and L40 5.6 nH. Simulated mismatch loss is 0.88 dB or less on all bands for 95 % of the modelled spread. Not a measurement; see H04."
       },
       {
         "id": "D07",
@@ -212,7 +214,19 @@
           "hardware/jlcpcb-catalog.csv",
           "hardware/audit_design.py"
         ],
-        "acceptance": "114 of 114 fitted positions. Audit compares each number with the supplier's name for it and each angle with the assembler's drawing. Stock is checked again under M03."
+        "acceptance": "115 of 115 fitted positions. Audit compares each number with the supplier's name for it and each angle with the assembler's drawing. Stock is checked again under M03."
+      },
+      {
+        "id": "D11",
+        "stage": "prototype_release",
+        "status": "closed",
+        "summary": "Both antennas have clear space: no copper under the ESP32 antenna, and only ground under the metal base of the SMA connector.",
+        "evidence": [
+          "hardware/esp32-cc1101-multiband.kicad_pcb",
+          "hardware/audit_design.py",
+          "docs/review.md"
+        ],
+        "acceptance": "Audit checks both areas. Simulated Wi-Fi loss beside the connector is 2 to 3.5 dB. Not a measurement; see H05."
       },
       {
         "id": "F01",
@@ -244,23 +258,23 @@
         "evidence": [
           "docs/ordering.md"
         ],
-        "acceptance": "Preview orientation matches the table in the ordering guide. U3, U4, U5 and B1 fit their pads even when turned, so look for the dot. Seven bottom parts; J2 and J3 are through-hole."
+        "acceptance": "Preview orientation matches the table in the ordering guide. U3, U4, U5 and B1 fit their pads even when turned, so look for the dot. Eleven bottom parts; J2 and J3 are through-hole."
       },
       {
         "id": "M04",
         "stage": "order_checklist",
         "status": "requires_supplier",
-        "summary": "Choose Standard assembly, no edge rail on the antenna edge, and rails removed before shipping.",
+        "summary": "Choose Standard assembly, edge rails on the two long sides only, held by breakaway tabs, and rails removed before shipping.",
         "evidence": [
           "docs/ordering.md"
         ],
-        "acceptance": "Order form shows Standard assembly, and the assembler has confirmed how the 36 mm side is held."
+        "acceptance": "Order form shows Standard assembly, and the assembler has confirmed the rails and where the tabs go."
       },
       {
         "id": "M03",
         "stage": "order_checklist",
         "status": "requires_supplier",
-        "summary": "Confirm live stock; B1 (balun) had none on 2026-12-28 and must be pre-ordered.",
+        "summary": "Confirm live stock; B1 (balun) had none on 2026-12-29 and must be pre-ordered.",
         "evidence": [
           "hardware/sourcing-jlcpcb.csv",
           "docs/ordering.md"
@@ -307,6 +321,17 @@
           "docs/review.md"
         ],
         "acceptance": "A known signal is received on 315, 433, 868 and 915 MHz. Exact tuning needs a VNA."
+      },
+      {
+        "id": "H05",
+        "stage": "hardware_validation",
+        "status": "requires_measurement",
+        "summary": "Check Wi-Fi range with the antenna fitted, and radio reception while Wi-Fi is busy.",
+        "evidence": [
+          "docs/ordering.md",
+          "docs/review.md"
+        ],
+        "acceptance": "Wi-Fi stays connected where the board will be used, and a known signal is still received while Wi-Fi transmits, or firmware pauses Wi-Fi."
       }
     ]
   },
@@ -330,23 +355,23 @@
       "evidence": [
         "docs/ordering.md"
       ],
-      "acceptance": "Preview orientation matches the table in the ordering guide. U3, U4, U5 and B1 fit their pads even when turned, so look for the dot. Seven bottom parts; J2 and J3 are through-hole."
+      "acceptance": "Preview orientation matches the table in the ordering guide. U3, U4, U5 and B1 fit their pads even when turned, so look for the dot. Eleven bottom parts; J2 and J3 are through-hole."
     },
     {
       "id": "M04",
       "stage": "order_checklist",
       "status": "requires_supplier",
-      "summary": "Choose Standard assembly, no edge rail on the antenna edge, and rails removed before shipping.",
+      "summary": "Choose Standard assembly, edge rails on the two long sides only, held by breakaway tabs, and rails removed before shipping.",
       "evidence": [
         "docs/ordering.md"
       ],
-      "acceptance": "Order form shows Standard assembly, and the assembler has confirmed how the 36 mm side is held."
+      "acceptance": "Order form shows Standard assembly, and the assembler has confirmed the rails and where the tabs go."
     },
     {
       "id": "M03",
       "stage": "order_checklist",
       "status": "requires_supplier",
-      "summary": "Confirm live stock; B1 (balun) had none on 2026-12-28 and must be pre-ordered.",
+      "summary": "Confirm live stock; B1 (balun) had none on 2026-12-29 and must be pre-ordered.",
       "evidence": [
         "hardware/sourcing-jlcpcb.csv",
         "docs/ordering.md"
@@ -393,6 +418,17 @@
         "docs/review.md"
       ],
       "acceptance": "A known signal is received on 315, 433, 868 and 915 MHz. Exact tuning needs a VNA."
+    },
+    {
+      "id": "H05",
+      "stage": "hardware_validation",
+      "status": "requires_measurement",
+      "summary": "Check Wi-Fi range with the antenna fitted, and radio reception while Wi-Fi is busy.",
+      "evidence": [
+        "docs/ordering.md",
+        "docs/review.md"
+      ],
+      "acceptance": "Wi-Fi stays connected where the board will be used, and a known signal is still received while Wi-Fi transmits, or firmware pauses Wi-Fi."
     }
   ],
   "prototype_only": true,
@@ -401,7 +437,7 @@
   "erc": {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-29T08:50:35",
+    "date": "2026-12-29T23:12:09",
     "ignored_checks": [
       {
         "description": "Global label only appears once in the schematic",
@@ -428,7 +464,7 @@
     "sheets": [
       {
         "path": "/",
-        "uuid_path": "/54deee2b-85a9-415f-8f5a-7036b22fa3b3",
+        "uuid_path": "/f2d91574-ad4a-4b04-9b26-4db2df167882",
         "violations": []
       }
     ],
@@ -437,7 +473,7 @@
   "candidate_drc": {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-29T08:50:37",
+    "date": "2026-12-29T23:12:10",
     "ignored_checks": [
       {
         "description": "Footprint has no courtyard defined",
@@ -473,7 +509,7 @@
   "erc_native_exclusions": {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-29T08:50:38",
+    "date": "2026-12-29T23:12:11",
     "ignored_checks": [
       {
         "description": "Global label only appears once in the schematic",
@@ -499,7 +535,7 @@
     "sheets": [
       {
         "path": "/",
-        "uuid_path": "/54deee2b-85a9-415f-8f5a-7036b22fa3b3",
+        "uuid_path": "/f2d91574-ad4a-4b04-9b26-4db2df167882",
         "violations": [
           {
             "comment": "A4-LM66100-ST-GND: U10.5 unused open-drain ST intentionally tied to GND per TI LM66100 SLVSEZ8A section 5. Only U10.5/PWR1.1 is excluded. https://www.ti.com/lit/ds/symlink/lm66100.pdf",
@@ -512,7 +548,7 @@
                   "x": 5.2324,
                   "y": 0.4445
                 },
-                "uuid": "eeba6ce7-f800-4d58-9e45-735292c9760d"
+                "uuid": "d83329e6-d423-4bb1-8187-83b02b7a7b65"
               },
               {
                 "description": "Symbol PWR1 Pin 1 [Power output, Line]",
@@ -520,7 +556,7 @@
                   "x": 1.3462,
                   "y": 0.8255
                 },
-                "uuid": "7156ab4c-5af6-45a6-8012-60db7e6fb802"
+                "uuid": "9492efd0-2758-4339-a8e2-de92490fd3c8"
               }
             ],
             "severity": "warning",
@@ -533,7 +569,7 @@
   },
   "artifact_audit": {
     "status": "PASS",
-    "revision": "A5",
+    "revision": "A6",
     "board": "hardware/esp32-cc1101-multiband.kicad_pcb",
     "netlist": "fresh.xml",
     "bom": "hardware/bom.csv",
@@ -960,6 +996,14 @@
         "pass": true
       },
       {
+        "check": "C78.1 -> VBUS_DAMP",
+        "pass": true
+      },
+      {
+        "check": "C78.2 -> GND",
+        "pass": true
+      },
+      {
         "check": "R62.1 -> RF_SMA",
         "pass": true
       },
@@ -1269,6 +1313,10 @@
       },
       {
         "check": "C77 high-voltage 1206 capacitor selected for DC-bias margin",
+        "pass": true
+      },
+      {
+        "check": "C78 high-voltage 1206 capacitor selected for DC-bias margin",
         "pass": true
       },
       {
@@ -1684,7 +1732,7 @@
         "pass": true
       },
       {
-        "check": "Balun orientation matches top-view audit frame",
+        "check": "Balun is on the top, as in the data sheet's top view",
         "pass": true
       },
       {
@@ -1732,7 +1780,11 @@
         "pass": true
       },
       {
-        "check": "HRO connector mouth at x=0, opening faces left",
+        "check": "Board outline is 28 x 90 mm",
+        "pass": true
+      },
+      {
+        "check": "HRO connector mouth at the bottom edge, opening faces down",
         "pass": true
       },
       {
@@ -1740,7 +1792,7 @@
         "pass": true
       },
       {
-        "check": "ESP32 antenna feed lies beyond y=0 board edge",
+        "check": "Antennas: SMA points out of the top edge with only ground under its base; no copper under the ESP32 antenna",
         "pass": true
       },
       {
@@ -1748,11 +1800,11 @@
         "pass": true
       },
       {
-        "check": "RF_N bridge pad lies above RF_P: no differential crossover",
+        "check": "RF_N bridge pad lies left of RF_P: no differential crossover",
         "pass": true
       },
       {
-        "check": "Ground zones: In1.Cu, B.Cu, F.Cu buck area and F.Cu RF area",
+        "check": "Ground zones: In1.Cu, In2.Cu, B.Cu, F.Cu buck area and F.Cu RF area",
         "pass": true
       },
       {
@@ -1772,7 +1824,7 @@
         "pass": true
       },
       {
-        "check": "RF, crystal and USB routes stay on the top layer",
+        "check": "RF, crystal and USB routes stay on the top layer, apart from two short hops",
         "pass": true
       },
       {
@@ -1781,6 +1833,10 @@
       },
       {
         "check": "Plug-in damper is within 20 mm of the load switch input",
+        "pass": true
+      },
+      {
+        "check": "Both damper capacitors are within 5 mm of R79",
         "pass": true
       },
       {
@@ -1857,6 +1913,14 @@
       },
       {
         "check": "C62 uses the independently specified land pattern",
+        "pass": true
+      },
+      {
+        "check": "J2 uses the independently specified land pattern",
+        "pass": true
+      },
+      {
+        "check": "U1 uses the independently specified land pattern",
         "pass": true
       },
       {
@@ -1960,6 +2024,10 @@
         "pass": true
       },
       {
+        "check": "C78 populated BOM part is CC1206MKX5R8BB226",
+        "pass": true
+      },
+      {
         "check": "R79 populated BOM part is RL0805FR-070R47L",
         "pass": true
       },
@@ -1985,6 +2053,10 @@
       },
       {
         "check": "R81 populated BOM part is RC0402FR-074K7L",
+        "pass": true
+      },
+      {
+        "check": "J2 populated BOM part is BWSMA-KWE-Z001",
         "pass": true
       },
       {
@@ -2041,8 +2113,8 @@
       }
     ],
     "measurements": {
-      "U1.2_to_C11.1_mm": 1.951,
-      "U1.2_to_C12.1_mm": 1.866,
+      "U1.2_to_C11.1_mm": 2.205,
+      "U1.2_to_C12.1_mm": 2.499,
       "U2.4_to_C21.1_mm": 1.366,
       "U2.9_to_C22.1_mm": 1.336,
       "U2.11_to_C23.1_mm": 2.658,
@@ -2056,21 +2128,20 @@
       "U5.7_to_C7.1_mm": 1.356,
       "U5.7_to_C9.1_mm": 2.323,
       "U5.6_to_C3.1_mm": 1.24,
-      "U7.1_to_C75.1_mm": 1.715,
-      "U8.7_to_C71.1_mm": 2.054,
-      "U8.3_to_C74.1_mm": 1.9,
-      "U9.8_to_C72.1_mm": 1.824,
+      "U7.1_to_C75.1_mm": 2.487,
+      "U8.7_to_C71.1_mm": 1.914,
+      "U8.3_to_C74.1_mm": 2.158,
+      "U9.8_to_C72.1_mm": 2.31,
       "U10.1_to_C73.1_mm": 1.668,
-      "U11.6_to_C10.1_mm": 1.921,
+      "U11.6_to_C10.1_mm": 1.701,
       "U2.8_to_Y1.1_mm": 3.468,
       "U2.10_to_Y1.3_mm": 3.479,
-      "ESP32_antenna_tip_y_mm": -6.45,
       "via_drills_in_solder_lands": [],
-      "R79.1_to_U7.1_mm": 19.238,
-      "D5.1_to_J2.1_mm": 6.846,
+      "R79.1_to_U7.1_mm": 7.896,
+      "D5.1_to_J2.1_mm": 5.12,
       "buck_bypass_pad_distances_mm": [
-        1.5037619492459566,
-        1.5037619492459566
+        1.5037619492459522,
+        1.503761949245958
       ]
     },
     "parity_mismatches": [],
@@ -2085,9 +2156,9 @@
         "to": "F1.1",
         "net": "/VBUS_IN",
         "assumed_current_A": 0.5,
-        "modeled_R_ohm_at_80C": 0.02866,
-        "modeled_drop_mV": 14.331,
-        "copper_path_length_mm": 9.607,
+        "modeled_R_ohm_at_80C": 0.0249,
+        "modeled_drop_mV": 12.452,
+        "copper_path_length_mm": 11.426,
         "via_transitions": 2,
         "minimum_trace_width_mm": 0.3
       },
@@ -2096,9 +2167,9 @@
         "to": "F1.1",
         "net": "/VBUS_IN",
         "assumed_current_A": 0.5,
-        "modeled_R_ohm_at_80C": 0.04093,
-        "modeled_drop_mV": 20.464,
-        "copper_path_length_mm": 13.825,
+        "modeled_R_ohm_at_80C": 0.03162,
+        "modeled_drop_mV": 15.808,
+        "copper_path_length_mm": 15.104,
         "via_transitions": 2,
         "minimum_trace_width_mm": 0.3
       },
@@ -2107,21 +2178,21 @@
         "to": "U7.1",
         "net": "/VBUS_PROTECTED",
         "assumed_current_A": 0.5,
-        "modeled_R_ohm_at_80C": 0.00933,
-        "modeled_drop_mV": 4.667,
-        "copper_path_length_mm": 4.686,
-        "via_transitions": 2,
-        "minimum_trace_width_mm": 0.6
+        "modeled_R_ohm_at_80C": 0.00569,
+        "modeled_drop_mV": 2.846,
+        "copper_path_length_mm": 4.111,
+        "via_transitions": 0,
+        "minimum_trace_width_mm": 0.4
       },
       {
         "from": "F1.2",
         "to": "U5.7",
         "net": "/VBUS_PROTECTED",
         "assumed_current_A": 0.02,
-        "modeled_R_ohm_at_80C": 0.09946,
-        "modeled_drop_mV": 1.989,
-        "copper_path_length_mm": 30.253,
-        "via_transitions": 3,
+        "modeled_R_ohm_at_80C": 0.03362,
+        "modeled_drop_mV": 0.672,
+        "copper_path_length_mm": 17.249,
+        "via_transitions": 2,
         "minimum_trace_width_mm": 0.4
       },
       {
@@ -2151,9 +2222,9 @@
         "to": "U1.2",
         "net": "/+3V3",
         "assumed_current_A": 0.5,
-        "modeled_R_ohm_at_80C": 0.01379,
-        "modeled_drop_mV": 6.893,
-        "copper_path_length_mm": 10.928,
+        "modeled_R_ohm_at_80C": 0.03107,
+        "modeled_drop_mV": 15.533,
+        "copper_path_length_mm": 61.029,
         "via_transitions": 2,
         "minimum_trace_width_mm": 0.8
       },
@@ -2162,9 +2233,9 @@
         "to": "FB1.1",
         "net": "/+3V3",
         "assumed_current_A": 0.1,
-        "modeled_R_ohm_at_80C": 0.11034,
-        "modeled_drop_mV": 11.034,
-        "copper_path_length_mm": 27.929,
+        "modeled_R_ohm_at_80C": 0.05022,
+        "modeled_drop_mV": 5.022,
+        "copper_path_length_mm": 19.654,
         "via_transitions": 2,
         "minimum_trace_width_mm": 0.4
       },
@@ -2173,9 +2244,9 @@
         "to": "U2.4",
         "net": "/+3V3_RF",
         "assumed_current_A": 0.1,
-        "modeled_R_ohm_at_80C": 0.10313,
-        "modeled_drop_mV": 10.313,
-        "copper_path_length_mm": 33.643,
+        "modeled_R_ohm_at_80C": 0.10312,
+        "modeled_drop_mV": 10.312,
+        "copper_path_length_mm": 33.638,
         "via_transitions": 4,
         "minimum_trace_width_mm": 0.2
       },
@@ -2184,9 +2255,9 @@
         "to": "U2.9",
         "net": "/+3V3_RF",
         "assumed_current_A": 0.1,
-        "modeled_R_ohm_at_80C": 0.06921,
-        "modeled_drop_mV": 6.921,
-        "copper_path_length_mm": 22.714,
+        "modeled_R_ohm_at_80C": 0.0692,
+        "modeled_drop_mV": 6.92,
+        "copper_path_length_mm": 22.709,
         "via_transitions": 4,
         "minimum_trace_width_mm": 0.15
       },
@@ -2195,9 +2266,9 @@
         "to": "U3.16",
         "net": "/+3V3_RF",
         "assumed_current_A": 0.1,
-        "modeled_R_ohm_at_80C": 0.05195,
-        "modeled_drop_mV": 5.195,
-        "copper_path_length_mm": 21.746,
+        "modeled_R_ohm_at_80C": 0.05194,
+        "modeled_drop_mV": 5.194,
+        "copper_path_length_mm": 21.741,
         "via_transitions": 2,
         "minimum_trace_width_mm": 0.2
       },
@@ -2206,9 +2277,9 @@
         "to": "U4.16",
         "net": "/+3V3_RF",
         "assumed_current_A": 0.1,
-        "modeled_R_ohm_at_80C": 0.12259,
-        "modeled_drop_mV": 12.259,
-        "copper_path_length_mm": 58.643,
+        "modeled_R_ohm_at_80C": 0.16571,
+        "modeled_drop_mV": 16.571,
+        "copper_path_length_mm": 41.857,
         "via_transitions": 2,
         "minimum_trace_width_mm": 0.2
       },
@@ -2289,156 +2360,30 @@
     },
     "oscillator_Q1_pad_projected_digital_clearances_under_1mm": [
       {
-        "net": "/CC1101_GDO2",
-        "layer": "B.Cu",
-        "clearance_mm": 0.2079,
-        "start_mm": [
-          49.0,
-          24.7253
-        ],
-        "end_mm": [
-          46.5,
-          22.2253
-        ],
-        "via": false
-      },
-      {
         "net": "/CC1101_CSN",
-        "layer": "In2.Cu",
-        "clearance_mm": 0.2695,
+        "layer": "F.Cu",
+        "clearance_mm": 0.8421,
         "start_mm": [
-          48.45,
-          21.8183
+          24.0575,
+          59.6191
         ],
         "end_mm": [
-          47.1406,
-          23.7277
-        ],
-        "via": false
-      },
-      {
-        "net": "/RF_OUT0",
-        "layer": "In2.Cu",
-        "clearance_mm": 0.3137,
-        "start_mm": [
-          47.5411,
-          24.45
-        ],
-        "end_mm": [
-          52.5,
-          24.45
-        ],
-        "via": false
-      },
-      {
-        "net": "/CC1101_CSN",
-        "layer": "In2.Cu",
-        "clearance_mm": 0.5035,
-        "start_mm": [
-          48.35,
-          20.8
-        ],
-        "end_mm": [
-          48.45,
-          21.8183
-        ],
-        "via": false
-      },
-      {
-        "net": "/CC1101_GDO2",
-        "layer": "B.Cu",
-        "clearance_mm": 0.6157,
-        "start_mm": [
-          50.4772,
-          25.9425
-        ],
-        "end_mm": [
-          49.0,
-          24.7253
+          22.4384,
+          58.0
         ],
         "via": false
       },
       {
         "net": "/CC1101_CSN",
         "layer": "F.Cu",
-        "clearance_mm": 0.6166,
+        "clearance_mm": 0.8916,
         "start_mm": [
-          47.1406,
-          23.7277
+          24.0575,
+          61.3037
         ],
         "end_mm": [
-          47.1406,
-          23.7277
-        ],
-        "via": true
-      },
-      {
-        "net": "/CC1101_CSN",
-        "layer": "B.Cu",
-        "clearance_mm": 0.7923,
-        "start_mm": [
-          47.1406,
-          23.7277
-        ],
-        "end_mm": [
-          47.9052,
-          24.4923
-        ],
-        "via": false
-      },
-      {
-        "net": "/CC1101_CSN",
-        "layer": "B.Cu",
-        "clearance_mm": 0.8984,
-        "start_mm": [
-          47.9052,
-          24.4923
-        ],
-        "end_mm": [
-          47.9052,
-          32.0138
-        ],
-        "via": false
-      },
-      {
-        "net": "/CC1101_GDO0",
-        "layer": "B.Cu",
-        "clearance_mm": 0.9119,
-        "start_mm": [
-          48.8787,
-          21.4
-        ],
-        "end_mm": [
-          47.8,
-          21.4
-        ],
-        "via": false
-      },
-      {
-        "net": "/CC1101_GDO0",
-        "layer": "B.Cu",
-        "clearance_mm": 0.9339,
-        "start_mm": [
-          48.8787,
-          21.4287
-        ],
-        "end_mm": [
-          48.8787,
-          21.4
-        ],
-        "via": false
-      },
-      {
-        "net": "/CC1101_GDO0",
-        "layer": "B.Cu",
-        "clearance_mm": 0.9589,
-        "start_mm": [
-          49.2264,
-          21.4287
-        ],
-        "end_mm": [
-          48.8787,
-          21.4287
+          24.0575,
+          59.6191
         ],
         "via": false
       }

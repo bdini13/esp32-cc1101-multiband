@@ -20,8 +20,9 @@ sys.path.insert(0, str(HERE.parent / 'tools'))
 from export_manufacturing import jlc_rotation  # The function that writes the order file.
 
 TWO_EQUAL_ENDS = {'R', 'C', 'L', 'F', 'FB'}
-HEADER_LABELS = {'F.Silkscreen': ('3V3', '5V', 'GND', '13', '14', '16', '17', '22', '34', '35'),
-                 'B.Silkscreen': ('3V3', '5V', 'GND', '13', '14', 'RF16', 'RF17', '22', '34', '35')}
+HEADER_LABELS = ('3V3', '5V', 'GND', '13', '14', 'RF16', 'RF17', '22', '34', '35')
+SMA_BASE = 3.0  # Half the side of J2's metal base, which sits flat on the board.
+ADJUSTED = {'J1', 'J3'}  # Edited copies of KiCad's footprints; the rest must match a library.
 # ESP32-WROOM-32E data sheet, pin definitions: module pad -> GPIO.
 SWITCH_GPIOS = {'26': 4, '8': 32, '9': 33, '27': 16, '28': 17}
 # PE42442 data sheet, tables 5 and 7, V3 low: (V1, V2) -> pad of the port that is on.
@@ -38,12 +39,21 @@ def mm(position):
 
 
 def placements(board):
-    """Side, angle and pad positions of every part; a repeated pad number is averaged."""
+    """Side, angle and pad positions of every part; a repeated pad number is averaged.
+
+    "body" is the middle of the part's outline, for parts whose pads look the same
+    from every side.
+    """
     parts = {}
     for footprint in board.GetFootprints():
         pads = {}
         for item in footprint.Pads():
             pads.setdefault(item.GetNumber(), []).append(mm(item.GetPosition()))
+        outline = [item.GetBoundingBox() for item in footprint.GraphicalItems()
+                   if item.GetLayer() in (pcbnew.F_Fab, pcbnew.B_Fab) and item.Type() == pcbnew.PCB_SHAPE_T]
+        if outline:
+            pads['body'] = [((min(b.GetLeft() for b in outline) + max(b.GetRight() for b in outline)) / 2e6,
+                             (min(b.GetTop() for b in outline) + max(b.GetBottom() for b in outline)) / 2e6)]
         parts[footprint.GetReference()] = {
             'side': 'bottom' if footprint.IsFlipped() else 'top',
             'angle': footprint.GetOrientationDegrees(),
@@ -85,7 +95,7 @@ def order_errors(sourcing, catalogue, parts):
         basis = record.get('Basis')
         for ref in (name.strip() for name in row['Designator'].split(',')):
             part, offset = parts[ref], row['JLC rotation offset']
-            if basis == 'square' or (basis == 'plain' and re.match('[A-Z]+', ref)[0] in TWO_EQUAL_ENDS):
+            if basis == 'plain' and re.match('[A-Z]+', ref)[0] in TWO_EQUAL_ENDS:
                 if offset != '0':
                     errors.append(f'{ref} needs no turn, but the order list gives {offset}')
             elif basis in ('exact', 'family', 'either way'):
@@ -126,14 +136,49 @@ def header_label_errors(board):
     texts = [(board.GetLayerName(item.GetLayer()), item.GetText(), mm(item.GetPosition()))
              for item in board.GetDrawings() if item.Type() == pcbnew.PCB_TEXT_T]
     errors = []
-    for side, names in HEADER_LABELS.items():
-        for number, name in enumerate(names, 1):
+    for side in ('F.Silkscreen', 'B.Silkscreen'):
+        for number, name in enumerate(HEADER_LABELS, 1):
             x, y = pins[str(number)]
-            near = [(abs(at[0] - x), text) for layer, text, at in texts
-                    if layer == side and text in names and abs(at[1] - y) < 4]
+            near = [(abs(at[1] - y), text) for layer, text, at in texts
+                    if layer == side and text in HEADER_LABELS and abs(at[0] - x) < 4]
             distance, nearest = min(near, default=(9, ''))
             if distance > 0.6 or nearest != name:
                 errors.append(f'J3 pin {number} is not labelled {name} on {side}')
+    return errors
+
+
+def antenna_errors(board):
+    """Both antennas: the SMA connector's direction and base, and the Wi-Fi antenna's clear area."""
+    errors, parts = [], placements(board)
+    pin, body = parts['J2']['pads']['1'], parts['J2']['pads']['body']
+    if abs(body[0] - pin[0]) > 0.01 or not 4 < pin[1] - body[1] < 4.5 or not 3.5 < pin[1] < 4.5:
+        errors.append('The SMA connector does not point straight out of the top edge')
+    tracks = [item for item in board.GetTracks()]
+    for item in tracks:
+        half = pcbnew.ToMM(item.GetWidth(pcbnew.F_Cu) if item.Type() == pcbnew.PCB_VIA_T else item.GetWidth()) / 2
+        (ax, ay), (bx, by) = mm(item.GetStart()), mm(item.GetEnd())
+        reach = SMA_BASE + 0.2 + half
+        if (item.IsOnLayer(pcbnew.F_Cu) and item.GetNetname() != '/GND'
+                and max(ax, bx) > pin[0] - reach and min(ax, bx) < pin[0] + reach
+                and max(ay, by) > pin[1] - reach and min(ay, by) < pin[1] + reach):
+            errors.append(f'{item.GetNetname()} runs under the metal base of the SMA connector')
+    hop = [item for item in tracks if item.GetNetname() == '/RF_SMA' and item.GetLayer() == pcbnew.B_Cu]
+    if not 3 < sum(pcbnew.ToMM(item.GetLength()) for item in hop) < 5:
+        errors.append('The antenna line does not leave the SMA pin by a short track on the bottom')
+    # Module data sheet: the antenna takes the top 6.2 mm of the 18 mm wide module.
+    module = next(f for f in board.GetFootprints() if f.GetReference() == 'U1')
+    mx, my = mm(module.GetPosition())
+    top = my - 12.75
+    if module.GetOrientationDegrees() or not 0 <= top <= 0.5:
+        errors.append('The ESP32 antenna is not at the top edge')
+    clear = [pcbnew.VECTOR2I(pcbnew.FromMM(mx + step_x / 4), pcbnew.FromMM(top + step_y / 4))
+             for step_x in range(-36, 37) for step_y in range(26)]
+    area = pcbnew.BOX2I(clear[0], clear[-1] - clear[0])
+    copper = {f'{item.GetNetname()} track' for item in tracks
+              if item.GetBoundingBox().Intersects(area) and any(item.HitTest(point) for point in clear)}
+    copper |= {f'{zone.GetNetname()} area' for zone in board.Zones() if not zone.GetIsRuleArea()
+               for layer in zone.GetLayerSet().Seq() if any(zone.HitTestFilledArea(layer, point) for point in clear)}
+    errors += [f'Copper under the ESP32 antenna: {name}' for name in sorted(copper)]
     return errors
 
 
@@ -147,8 +192,8 @@ def main():
     parser.add_argument('--output',type=Path,help='Optional JSON report')
     args=parser.parse_args()
     metadata = json.loads(args.metadata.read_text())
-    if metadata.get('schema_version') != 1 or metadata.get('revision') != 'A5':
-        raise ValueError('These checks describe revision A5; update them with the design')
+    if metadata.get('schema_version') != 1 or metadata.get('revision') != 'A6':
+        raise ValueError('These checks describe revision A6; update them with the design')
     board_path = args.board or args.metadata.parent / metadata['board']
     if not board_path.is_file():
         raise ValueError('Board file is missing: ' + str(board_path))
@@ -243,6 +288,7 @@ def main():
         'SW1': {1:'ESP_RESET_REQUEST_N',2:'GND'},
         'SW2': {1:'ESP_IO0',2:'GND'},
         'R79': {1:'VBUS_PROTECTED',2:'VBUS_DAMP'}, 'C77': {1:'VBUS_DAMP',2:'GND'},
+        'C78': {1:'VBUS_DAMP',2:'GND'},
         'R62': {1:'RF_SMA',2:'GND'}, 'D5': {1:'RF_SMA',2:'GND'},
         'R80': {1:'EXP_GPIO13',2:'+3V3'}, 'R81': {1:'EXP_GPIO22',2:'+3V3'},
         'J3': {1:'+3V3',2:'VBUS_PROTECTED',3:'GND',4:'EXP_GPIO13',5:'EXP_GPIO14',
@@ -281,7 +327,7 @@ def main():
         'R79':'0.47R 1%', 'R80':'4.7k', 'R81':'4.7k', 'D5':'PESD5V0F1BL',
     }.items():
         value_is(ref, expected)
-    for ref in ('C1','C2','C13','C77'):
+    for ref in ('C1','C2','C13','C77','C78'):
         check(comps[ref].findtext('value') == '22uF 25V' and
               comps[ref].findtext('footprint') == 'Capacitor_SMD:C_1206_3216Metric',
               ref+' high-voltage 1206 capacitor selected for DC-bias margin')
@@ -340,35 +386,39 @@ def main():
         measurements[f"U2.{pin}_to_Y1.{crystal_pin}_mm"] = round(d, 3)
         check(d < 3.5, f"CC1101 crystal pin {pin} within 3.5 mm")
     bx, by = xy(footprints["B1"])
-    check(abs(footprints["B1"].GetOrientationDegrees()) < 0.001,
-          "Balun orientation matches top-view audit frame")
+    check(not footprints["B1"].IsFlipped(), "Balun is on the top, as in the data sheet's top view")
+    turn = math.radians(footprints["B1"].GetOrientationDegrees())
     for pin, x, y in ((1, .65, -.49), (2, 0, -.49), (3, -.65, -.49),
                       (4, -.65, .49), (5, 0, .49), (6, .65, .49)):
         px, py = xy(pad("B1", pin))
-        check(abs(px-bx-x) < .001 and abs(py-by-y) < .001,
+        check(abs(px - bx - x * math.cos(turn) - y * math.sin(turn)) < .001 and
+              abs(py - by + x * math.sin(turn) - y * math.cos(turn)) < .001,
               f"Balun pin {pin} manufacturer TOP-view location")
     for pin, net in ((1, "BALUN_50R"), (2, "GND"), (3, "BAL_N"), (4, "BAL_P")):
         net_is("B1", pin, net)
     usb = footprints["J1"]
-    ux, _ = xy(usb)
+    _, uy = xy(usb)
     check(comps["J1"].findtext("footprint") == "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
           "HRO TYPE-C-31-M-12 connector footprint")
-    check(abs(usb.GetOrientationDegrees() + 90) < .001 and abs(ux - 3.65) < .001,
-          "HRO connector mouth at x=0, opening faces left")
-    check(all(xy(p)[0] > 0 for p in usb.Pads() if p.GetNumber().startswith(("A", "B"))),
+    edges = [mm(end) for item in board.GetDrawings() if item.GetLayer() == pcbnew.Edge_Cuts
+             for end in (item.GetStart(), item.GetEnd())]
+    outline = {(round(x, 3), round(y, 3)) for x, y in edges}
+    check(outline == {(0, 0), (28, 0), (28, 90), (0, 90)}, 'Board outline is 28 x 90 mm')
+    check(abs(usb.GetOrientationDegrees()) < .001 and abs(uy - 86.35) < .001,
+          "HRO connector mouth at the bottom edge, opening faces down")
+    check(all(xy(p)[1] < uy for p in usb.Pads() if p.GetNumber().startswith(("A", "B"))),
           "USB signal pad row is inside PCB")
-    _, ey = xy(footprints["U1"])
-    check(abs(footprints["U1"].GetOrientationDegrees()) < .001 and ey <= 6.56,
-          "ESP32 antenna feed lies beyond y=0 board edge")
-    measurements["ESP32_antenna_tip_y_mm"] = round(ey - 12.75, 3)
+    faults = antenna_errors(board)
+    check(not faults, '; '.join(faults) or
+          'Antennas: SMA points out of the top edge with only ground under its base; no copper under the ESP32 antenna')
     check(board.GetCopperLayerCount() == 4, "Four copper layers")
-    check(xy(pad('C42',1))[1] < xy(pad('C42',2))[1],
-          'RF_N bridge pad lies above RF_P: no differential crossover')
+    check(xy(pad('C42',1))[0] < xy(pad('C42',2))[0],
+          'RF_N bridge pad lies left of RF_P: no differential crossover')
     copper_zones = [z for z in board.Zones() if not z.GetIsRuleArea()]
     zone_layers = sorted(board.GetLayerName(z.GetFirstLayer()) for z in copper_zones)
-    check(zone_layers == ['B.Cu', 'F.Cu', 'F.Cu', 'In1.Cu'] and
+    check(zone_layers == ['B.Cu', 'F.Cu', 'F.Cu', 'In1.Cu', 'In2.Cu'] and
           all(z.GetNetname() == "/GND" for z in copper_zones),
-          "Ground zones: In1.Cu, B.Cu, F.Cu buck area and F.Cu RF area")
+          "Ground zones: In1.Cu, In2.Cu, B.Cu, F.Cu buck area and F.Cu RF area")
 
     # DRC and net parity both pass with a badly grounded RF switch or an
     # open via in a solder land, so check the geometry explicitly.
@@ -395,18 +445,22 @@ def main():
     tracks = [t for t in board.GetTracks() if t.Type() != pcbnew.PCB_VIA_T]
     check(not any(t.GetLayer() == pcbnew.In1_Cu for t in tracks), 'No signal tracks on the In1 ground plane')
     top_only = {'RF_LOCAL', 'ANALOG_LOCAL', 'USB'}
-    # One short bottom hop joins the two D- contacts of the USB-C connector.
+    # Two short bottom hops: one joins the two D- contacts of the USB-C connector,
+    # one brings the antenna line out from under the SMA (see antenna_errors).
+    hops = {'/USB_DM_CONN', '/RF_SMA'}
     strays = [t.GetNetname() for t in tracks if classes.get(t.GetNetname()) in top_only
-              and t.GetLayer() != pcbnew.F_Cu and t.GetNetname() != '/USB_DM_CONN']
+              and t.GetLayer() != pcbnew.F_Cu and (t.GetNetname() not in hops or t.GetLayer() != pcbnew.B_Cu)]
     strays += [v.GetNetname() for v in vias if classes.get(v.GetNetname()) in top_only
-               and v.GetNetname() != '/USB_DM_CONN']
-    check(not strays, 'RF, crystal and USB routes stay on the top layer')
+               and v.GetNetname() not in hops]
+    check(not strays, 'RF, crystal and USB routes stay on the top layer, apart from two short hops')
     check(classes.get('/RF_SMA') == 'RF_LOCAL' and classes.get('/CC1101_XOSC_Q1') == 'ANALOG_LOCAL',
           'Net classes used by the layer check are present')
-    # Limit from simulation/power_input.py, which holds with twice this trace.
+    # The simulated peaks in simulation/power_input.py also hold with 32 mm of track.
     damper = distance(pad('R79', 1), pad('U7', 1))
     measurements['R79.1_to_U7.1_mm'] = round(damper, 3)
     check(damper <= 20, 'Plug-in damper is within 20 mm of the load switch input')
+    check(all(distance(pad('R79', 2), pad(ref, 1)) <= 5 for ref in ('C77', 'C78')),
+          'Both damper capacitors are within 5 mm of R79')
     esd = distance(pad('D5', 1), pad('J2', 1))
     measurements['D5.1_to_J2.1_mm'] = round(esd, 3)
     check(esd <= 8, 'Antenna ESD clamp is within 8 mm of the SMA centre pin')
@@ -439,6 +493,8 @@ def main():
         'J5':'Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal',
         'J3':'Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical',
         'C62':'Capacitor_SMD:C_0402_1005Metric',
+        'J2':'Connector_Coaxial:SMA_BAT_Wireless_BWSMA-KWE-Z001',
+        'U1':'ESP32_CC1101_RF:ESP32-WROOM-32E_NarrowBoard',
     }
     for ref, expected in expected_footprints.items():
         check(comps[ref].findtext('footprint') == expected,
@@ -455,9 +511,9 @@ def main():
         expected_id = comp.findtext('footprint')
         lib, leaf = expected_id.split(':', 1)
         actual_id = fp.GetFPID()
-        # pcbnew FootprintLoad stores local leaf IDs for generated footprints.
-        # A nonempty library nickname must also agree; leaf is never omitted.
-        if str(actual_id.GetLibItemName()) != leaf or str(actual_id.GetLibNickname()) not in ('', lib):
+        # With a library name, DRC compares the land pattern with that library.
+        if (str(actual_id.GetLibItemName()) != leaf or
+                str(actual_id.GetLibNickname()) != ('' if ref in ADJUSTED else lib)):
             mismatches.append(f'{ref}: actual PCB footprint ID mismatch')
         pad_numbers = set()
         for p in fp.Pads():
@@ -469,7 +525,7 @@ def main():
         for node in nets:
             if node[0] == ref and node[1] not in pad_numbers:
                 mismatches.append(f'{ref}.{node[1]}: missing numbered PCB pad')
-    allowed_mechanical = {**{f'MH{i}': 'MountingHole_2.7mm_M2.5' for i in range(1, 5)},
+    allowed_mechanical = {**{f'MH{i}': 'MountingHole_2.7mm_M2.5' for i in range(1, 4)},
                           **{f'FID{i}': 'Fiducial_1mm_Mask2mm' for i in range(1, 7)}}
     check(sum(ref.startswith('FID') and not fp.IsFlipped() for ref, fp in footprints.items()) == 3 and
           sum(ref.startswith('FID') and fp.IsFlipped() for ref, fp in footprints.items()) == 3,
@@ -498,10 +554,10 @@ def main():
         'C10':'GRM155R71C104KA88D', 'C72':'GRM155R71C104KA88D',
         'C73':'GRM155R71C104KA88D', 'C74':'GRM155R71C104KA88D', 'C75':'CC0603KRX7R7BB105',
         'C76':'GRM155R71C104KA88D', 'R78':'RC0402JR-070RL',
-        'C77':'CC1206MKX5R8BB226', 'R79':'RL0805FR-070R47L', 'L1':'FXL0420-4R7-M',
+        'C77':'CC1206MKX5R8BB226', 'C78':'CC1206MKX5R8BB226', 'R79':'RL0805FR-070R47L', 'L1':'FXL0420-4R7-M',
         'L40':'LQW15AN5N6B80D', 'R62':'RC0402FR-07100KL', 'D5':'PESD5V0F1BL,315',
         'R80':'RC0402FR-074K7L', 'R81':'RC0402FR-074K7L',
-        'J3':'PZ254V-11-10P', 'J5':'SM04B-SRSS-TB(LF)(SN)', 'F1':'MF-NSMF075-2',
+        'J2':'BWSMA-KWE-Z001', 'J3':'PZ254V-11-10P', 'J5':'SM04B-SRSS-TB(LF)(SN)', 'F1':'MF-NSMF075-2',
         'R36':'RC0603FR-0710KL', 'R72':'RC0603FR-0710KL', 'R73':'RC0603FR-0710KL',
         'R11':'RC0603FR-071KL', 'R74':'RC0603FR-071KL',
         'R76':'RC0603FR-07100KL', 'R77':'RC0603FR-07100KL',

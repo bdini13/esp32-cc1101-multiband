@@ -8,10 +8,10 @@
 An ESP32 and a CC1101 sub-GHz radio on one board that plugs into a USB-C wall
 adapter. It replaces a breadboard, two modules and a bundle of jumper wires.
 
-![Angled view of the board: USB-C on the left, ESP32 module in the middle, antenna connector on the right](docs/images/hero.jpg)
+![Angled view of the board standing upright: ESP32 module and antenna connector at the top, USB-C at the bottom](docs/images/hero.jpg)
 
 This is a personal, low-volume, AI-assisted project, not a product. The design
-(revision A5) passes its automated checks. **No board has been ordered or tested
+(revision A6) passes its automated checks. **No board has been ordered or tested
 yet**, and the pictures are KiCad renders.
 
 ## What is on it
@@ -23,11 +23,11 @@ yet**, and the pictures are KiCad renders.
 | **Controller** | ESP32-WROOM-32E: Wi-Fi, Bluetooth, 8 MB flash |
 | **Radio** | TI CC1101 with a 26 MHz crystal |
 | **Bands** | 315, 433, 868 and 915 MHz, one at a time, switched by software |
-| **Antenna** | One SMA connector; use an antenna made for the band |
+| **Antenna** | One SMA connector, pointing straight out of the top; use an antenna made for the band |
 | **Power** | 5 V USB-C, from a wall adapter or a computer |
 | **Flashing** | USB serial with automatic reset, like any ESP32 board |
 | **Expansion** | 10-pin header, plus an I²C port for Qwiic / STEMMA QT modules |
-| **Size** | 90 × 36 mm, four layers, four M2.5 holes |
+| **Size** | 28 × 90 mm plus the antenna connector, four layers, three M2.5 holes |
 
 Boards are bought fully assembled, so there is nothing to solder.
 
@@ -56,7 +56,7 @@ talk to the CC1101. It does not receive or transmit.
 <details>
 <summary>Bottom of the board</summary>
 
-![Bottom view: seven small parts and the header labels](docs/images/bottom.jpg)
+![Bottom view: eleven small parts, labelled test points and the header labels](docs/images/bottom.jpg)
 
 </details>
 

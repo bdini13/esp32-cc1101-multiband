@@ -19,7 +19,7 @@ signed off the exact design. The steps are in
 | Setting | Value |
 |---|---|
 | Quantity | 5 boards, fully assembled |
-| Size, layers, thickness | 90 × 36 mm, 4 layers, 1.6 mm |
+| Size, layers, thickness | 28 × 90 mm, 4 layers, 1.6 mm |
 | Stackup | `JLC04161H-7628` (0.2104 mm prepreg); the layout depends on it |
 | Copper | 1 oz outer, 0.5 oz inner |
 | Finish | ENIG |
@@ -29,22 +29,33 @@ signed off the exact design. The steps are in
 | Assembly service | **Standard.** Economic does not place the ESP32 module |
 | Assembly | Both sides, every listed part |
 | Through-hole parts | J2 (SMA) and J3 (pin header) |
-| Bottom parts | C3, C9, C22, C75, C77, R79, U10 |
+| Bottom parts | C3, C9, C11, C12, C22, C75, C77, C78, R4, R79, U10 |
 | Placement check | Turn on "confirm parts placement" |
 
 **Holding the board.** Standard assembly asks for boards of at least 70 × 70 mm
 with a plain strip, called an edge rail, on two sides
 ([requirements](https://jlcpcb.com/capabilities/pcb-assembly-capabilities)). This
-board is only 36 mm high, so expect the order form to add rails or enlarge it.
-Tell the assembler:
+board is only 28 mm wide, so the assembler has to add rails.
 
-- The ESP32 antenna overhangs the top edge by about 6.5 mm, so that edge cannot
-  carry a rail.
-- Remove the rails before shipping. Otherwise they arrive attached.
+Their [terms](https://jlcpcb.com/help/article/terms-and-conditions-of-jlcpcb-assembly-service)
+also ask for 2.5 mm between parts and the edge. Fifteen parts sit closer to a long
+side than that, the nearest at 0.7 mm, because the board is so narrow. Rails are
+meant for this, since they move the edge away from the parts, but expect a question
+about it. Tell them:
+
+- Put the rails on the two long sides. The antenna connector passes the top edge
+  by about 7 mm, and USB-C opens at the bottom edge.
+- Hold them with breakaway tabs (mouse bites), not a V-cut: some parts sit less
+  than 1 mm from the long sides. Good places for tabs, measured from the top edge,
+  are 30 to 50 and 75 to 83 mm on the left, and 28 to 34 and 41 to 51 mm on the
+  right.
+- Remove the rails before shipping. Otherwise they
+  [arrive attached](https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order).
 
 The alignment marks (fiducials) that the machines need are already on both sides.
+Some are nearer to the edge than the assembler asks for; the rails solve that too.
 
-**Cost.** For five boards, expect about $34 per board in parts plus about $200 in
+**Cost.** For five boards, expect about $30 per board in parts plus about $200 in
 assembly fees: set-up for two sides, loading 58 part types, a stencil, fixtures
 and X-ray. Bare boards, shipping, duty and rail removal are extra. The fees are an
 estimate from the [price list](https://jlcpcb.com/help/article/pcb-assembly-price)
@@ -58,20 +69,21 @@ automated check compares each correction with the assembler's drawing of that
 part. So nothing should look turned, but the preview has the last word. If a part
 differs from the table below, rotate it there.
 
-With USB-C on the left and the ESP32 antenna at the top, pin 1 belongs here:
+With USB-C at the bottom and the antenna connector at the top, pin 1 belongs here:
 
 | Part | Pin 1 or marking |
 |---|---|
-| U2, U5, U6, U7, U8, U9, U11, D1, Q1, Q2 | Upper left |
-| U3 | Lower left |
-| U4, B1 | Upper right |
-| U10 (bottom, seen from below with the antenna at the top) | Upper left |
+| U4, U9, U11, B1 | Upper left |
+| U2, U5, U6, U7, U8, D1, Q1, Q2 | Lower left |
+| U3 | Lower right |
+| U10 (bottom, seen from below with the antenna connector at the top) | Upper right |
 | D3, D4 | Cathode on the left |
-| D2 | Cathode at the bottom |
-| U1 | Antenna past the top edge |
-| J1 | Opening at the left edge |
-| J3 | Pin 1 on the left, pins pointing up |
-| J5 | Opening at the bottom edge, pin 1 on the left |
+| D2 | Cathode on the right |
+| U1 | Antenna at the top edge |
+| J1 | Opening at the bottom edge |
+| J2 | Barrel past the top edge |
+| J3 | Pin 1 nearest USB-C, pins pointing up off the board |
+| J5 | Opening at the left edge, pin 1 nearest the top |
 
 Look hardest at these:
 
@@ -92,7 +104,7 @@ part were checked again on the supplier's own pages on 2026-12-29.
 - **B1, the balun, had zero stock.** Ask the assembler to pre-order it; DigiKey
   listed about 32,000 on 2026-12-29. Do not substitute it: the footprint and
   pinout are specific.
-- U3/U4, U6, J2 and Y1 had fewer than 1,000 in stock. Check them again on the day.
+- U3/U4, U6 and Y1 had fewer than 1,000 in stock. Check them again on the day.
 - Substitutes are marked in the Notes column.
 
 ## 5. First power, one board only

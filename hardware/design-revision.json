@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "A5",
+  "revision": "A6",
   "board": "esp32-cc1101-multiband.kicad_pcb",
   "schematic": "esp32-cc1101-multiband.kicad_sch",
   "engineering_items_file": "engineering-items.json",

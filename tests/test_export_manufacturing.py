@@ -27,7 +27,7 @@ class ExportTests(unittest.TestCase):
         patch.object(e, 'ROOT', self.root).start()
         for name in ('hardware', 'docs', 'tools'):
             (self.root / name).mkdir()
-        self.board = self.root / 'hardware/A5-routing-candidate.kicad_pcb'
+        self.board = self.root / 'hardware/A6-routing-candidate.kicad_pcb'
         self.parts = {
             'R1': ('R_0402', '10k', 'F.Cu', 'smd'),
             'R2': ('R_0402', '10k', 'B.Cu', 'smd'),
@@ -36,23 +36,24 @@ class ExportTests(unittest.TestCase):
             'R78': ('R_0402', '0R', 'F.Cu', 'smd'),
             'R79': ('R_0805', '0.47R', 'F.Cu', 'smd'),
             'C77': ('C_1206', '22uF', 'F.Cu', 'smd'),
+            'C78': ('C_1206', '22uF', 'F.Cu', 'smd'),
             'C8': ('C_0603', 'DNP', 'F.Cu', 'smd dnp'),
             'TP1': ('TestPoint', 'GND', 'F.Cu', 'exclude_from_bom exclude_from_pos_files'),
             'MH1': ('MountingHole_2.7mm_M2.5', 'Hole', 'F.Cu', 'exclude_from_bom exclude_from_pos_files'),
         }
         self.write_board()
-        (self.root / 'hardware/A5-routing-candidate.kicad_pro').write_text('{}')
+        (self.root / 'hardware/A6-routing-candidate.kicad_pro').write_text('{}')
         (self.root / 'hardware/design.kicad_sch').write_text('TEST FIXTURE')
         self.metadata = self.root / 'hardware/design-revision.json'
         self.metadata.write_text(json.dumps({
-            'schema_version': 1, 'revision': 'A5', 'board': self.board.name,
+            'schema_version': 1, 'revision': 'A6', 'board': self.board.name,
             'schematic': 'design.kicad_sch', 'engineering_items_file': 'engineering-items.json'}))
         self.ledger = self.root / 'hardware/engineering-items.json'
-        self.ledger.write_text(json.dumps({'schema_version': 1, 'revision': 'A5', 'items': [
+        self.ledger.write_text(json.dumps({'schema_version': 1, 'revision': 'A6', 'items': [
             {'id': 'rf', 'status': 'closed', 'summary': 'TEST FIXTURE ONLY',
              'evidence': [e.COMMISSIONING]}]}))
         self.reviews = self.root / 'hardware/preorder-reviews.json'
-        self.reviews.write_text(json.dumps({'revision': 'A5', 'reviews': [
+        self.reviews.write_text(json.dumps({'revision': 'A6', 'reviews': [
             {'id': name, 'status': 'approved', 'requirement': 'TEST ONLY',
              'reviewer': 'TEST FIXTURE ONLY', 'evidence': 'TEST FIXTURE ONLY'}
             for name in sorted(e.p.REQUIRED_REVIEWS)]}))
@@ -61,9 +62,10 @@ class ExportTests(unittest.TestCase):
         for ref, (footprint, value, _, _) in self.parts.items():
             if ref == 'MH1':
                 continue
-            qty = int(ref in {'R1', 'R2', 'C3', 'J2', 'R78', 'R79', 'C77'})
+            qty = int(ref in {'R1', 'R2', 'C3', 'J2', 'R78', 'R79', 'C77', 'C78'})
             self.bom.append({'Reference': ref, 'Value': value, 'Footprint': 'TestLib:' + footprint,
-                             'Proposed part': 'MPN,fixture' if ref in {'R1', 'R2'} else 'TEST-' + ref,
+                             'Proposed part': {'R1': 'MPN,fixture', 'R2': 'MPN,fixture',
+                                               'C78': 'TEST-C77'}.get(ref, 'TEST-' + ref),
                              'DNP': 'yes' if ref == 'C8' else 'no', 'Qty per board': str(qty),
                              'Qty for five': str(qty * 5),
                              'Status': 'PART' if qty or ref == 'C8' else 'PCB_FEATURE_NO_PURCHASE',
@@ -75,7 +77,8 @@ class ExportTests(unittest.TestCase):
             for refs, footprint, code, mpn, offset in (
                 ('R1,R2', 'R_0402', 'C1', 'MPN,fixture', '0'), ('R78', 'R_0402', 'C2', 'TEST-R78', '0'),
                 ('R79', 'R_0805', 'C5', 'TEST-R79', '0'),
-                ('C77', 'C_1206', 'C6', 'TEST-C77', '0'), ('C3', 'C_0603', 'C3', 'TEST-C3', '270'), ('J2', 'SMA', 'C4', 'TEST-J2', '0'))]
+                ('C77,C78', 'C_1206', 'C6', 'TEST-C77', '0'), ('C3', 'C_0603', 'C3', 'TEST-C3', '270'),
+                ('J2', 'SMA', 'C4', 'TEST-J2', '0'))]
         self.write_sourcing()
         self.bind_test_approvals()
         self.args = argparse.Namespace(metadata=self.metadata, kicad_cli='fake-kicad',
@@ -105,10 +108,10 @@ class ExportTests(unittest.TestCase):
                               f'(attr {attr}))')
         self.board.write_text('(kicad_pcb (layers (0 "F.Cu" signal) (4 "In1.Cu" signal) '
                               '(6 "In2.Cu" signal) (2 "B.Cu" signal)) ' + ' '.join(footprints) +
-                              '(gr_line (start 0 0) (end 90 0) (layer "Edge.Cuts"))'
-                              '(gr_line (start 90 0) (end 90 36) (layer "Edge.Cuts"))'
-                              '(gr_line (start 90 36) (end 0 36) (layer "Edge.Cuts"))'
-                              '(gr_line (start 0 36) (end 0 0) (layer "Edge.Cuts")))')
+                              '(gr_line (start 0 0) (end 28 0) (layer "Edge.Cuts"))'
+                              '(gr_line (start 28 0) (end 28 90) (layer "Edge.Cuts"))'
+                              '(gr_line (start 28 90) (end 0 90) (layer "Edge.Cuts"))'
+                              '(gr_line (start 0 90) (end 0 0) (layer "Edge.Cuts")))')
 
     def write_bom(self):
         e.write_csv(self.root / 'hardware/bom.csv', tuple(self.bom[0]), self.bom)
@@ -149,8 +152,8 @@ class ExportTests(unittest.TestCase):
             e.write_csv(output, ('Ref', 'Val', 'Package', 'PosX', 'PosY', 'Rot', 'Side'), rows)
         elif kind == 'svg':
             output.write_text('<svg xmlns="http://www.w3.org/2000/svg" '
-                              'width="90mm" height="36mm" viewBox="0 0 90 36">'
-                              '<path d="M 0,0 L 90,36" />' +
+                              'width="28mm" height="90mm" viewBox="0 0 28 90">'
+                              '<path d="M 0,0 L 28,90" />' +
                               ('<text>C3</text><g><desc>R2</desc></g>' if '--mirror' in command else '') + '</svg>')
             if self.mutate_export:
                 (self.root / 'docs/constraint.md').write_text('Changed RF constraint')
@@ -191,18 +194,18 @@ class ExportTests(unittest.TestCase):
 
     def test_svg_offboard_geometry_retained_and_banner_outside_safety_margin(self):
         path = self.root / 'offboard.svg'
-        path.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="90mm" height="36mm" '
-                        'viewBox="0 0 90 36"><g id="native" transform="translate(0 0) scale(1 1)">'
-                        '<path id="antenna" d="M 20,-8 L 36,-8 L 36,0" />'
-                        '<path id="offboard-labels" d="M -8,4 L 98,4 L 98,44" /></g></svg>')
+        path.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="28mm" height="90mm" '
+                        'viewBox="0 0 28 90"><g id="native" transform="translate(0 0) scale(1 1)">'
+                        '<path id="antenna-connector" d="M 20,-8 L 26,-8 L 26,0" />'
+                        '<path id="offboard-labels" d="M -8,4 L 36,4 L 36,98" /></g></svg>')
         native = ET.parse(path).getroot()[0]
         e.label_svg(path, 'NOT_FOR_ORDER - A4')
         svg = ET.parse(path).getroot()
         self.assertEqual(ET.tostring(svg[0]), ET.tostring(native))
         x, y, width, height = map(float, svg.attrib['viewBox'].split())
         self.assertEqual(x, -9)
-        self.assertEqual(x + width, 99)
-        self.assertAlmostEqual(y + height, 45)
+        self.assertEqual(x + width, 37)
+        self.assertAlmostEqual(y + height, 99)
         self.assertLess(y, -9)
         rectangle = svg[-1][0]
         banner_bottom = float(rectangle.attrib['y']) + float(rectangle.attrib['height'])
@@ -227,7 +230,7 @@ class ExportTests(unittest.TestCase):
 
     def test_svg_unknown_physical_dimensions_fail_without_publishing(self):
         path = self.root / 'unknown-scale.svg'
-        original = '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="36mm" viewBox="0 0 90 36" />'
+        original = '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="90mm" viewBox="0 0 28 90" />'
         path.write_text(original)
         with self.assertRaisesRegex(ValueError, 'physical width'):
             e.label_svg(path, 'NOT_FOR_ORDER')
@@ -235,18 +238,18 @@ class ExportTests(unittest.TestCase):
 
     def test_missing_top_references_added_at_actual_board_positions_only(self):
         path = self.root / 'references.svg'
-        path.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="90mm" height="36mm" '
-                        'viewBox="0 0 90 36"><path id="native" d="M 0,0 L 90,36" />'
+        path.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="28mm" height="90mm" '
+                        'viewBox="0 0 28 90"><path id="native" d="M 0,0 L 28,90" />'
                         '<text>R1</text></svg>')
         source = self.board.read_bytes()
         parts = e.board_parts(self.board)
         result = e.assembly_references(path, self.board, 'front', parts, e.population(parts))
-        self.assertEqual(result['added_reference_labels'], ['C77', 'J2', 'R78', 'R79'])
+        self.assertEqual(result['added_reference_labels'], ['C77', 'C78', 'J2', 'R78', 'R79'])
         self.assertEqual(result['unrepresented_references'], [])
         svg = ET.parse(path).getroot()
         label = next(node for node in svg.iter() if node.get('data-reference') == 'J2')
         self.assertEqual((label.get('x'), label.get('y')), ('10', '20'))
-        self.assertEqual(svg[0].attrib, {'id': 'native', 'd': 'M 0,0 L 90,36'})
+        self.assertEqual(svg[0].attrib, {'id': 'native', 'd': 'M 0,0 L 28,90'})
         self.assertEqual(self.board.read_bytes(), source)
         self.assertFalse(any(node.get('data-reference') in {'C8', 'TP1', 'R2'} for node in svg.iter()))
 
@@ -254,16 +257,16 @@ class ExportTests(unittest.TestCase):
         path = self.root / 'references.svg'
         parts = e.board_parts(self.board)
         populated = e.population(parts)
-        for viewbox, width, side in (('1 0 90 36', '90mm', 'front'), ('0 0 90 36', '180mm', 'front'),
-                                     ('0 0 90 36', '90mm', 'back')):
+        for viewbox, width, side in (('1 0 28 90', '28mm', 'front'), ('0 0 28 90', '56mm', 'front'),
+                                     ('0 0 36 90', '36mm', 'front'), ('0 0 28 90', '28mm', 'back')):
             with self.subTest(viewbox=viewbox, width=width, side=side):
                 path.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" '
-                                f'height="36mm" viewBox="{viewbox}" />')
+                                f'height="90mm" viewBox="{viewbox}" />')
                 with self.assertRaises(ValueError):
                     e.assembly_references(path, self.board, side, parts, populated)
         self.board.write_text(self.board.read_text().replace('(start 0 0)', '(start 1 0)'))
-        path.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="90mm" height="36mm" '
-                        'viewBox="0 0 90 36" />')
+        path.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="28mm" height="90mm" '
+                        'viewBox="0 0 28 90" />')
         with self.assertRaisesRegex(ValueError, 'origin'):
             e.assembly_references(path, self.board, 'front', parts, populated)
 
@@ -275,17 +278,18 @@ class ExportTests(unittest.TestCase):
         resistor = next(row for row in bom if row['MPN'] == 'MPN,fixture')
         self.assertEqual((resistor['References'], resistor['Qty per board'], resistor['Qty for five']),
                          ('R1 R2', '2', '10'))
-        self.assertEqual(sum(int(row['Qty for five']) for row in bom), 35)
+        self.assertEqual(sum(int(row['Qty for five']) for row in bom), 40)
         self.assertFalse(list(output.glob('*loose*')))
         positions = e.csv_rows(output / 'cpl-native-kicad.csv')
-        self.assertEqual({row['Reference'] for row in positions}, {'R1', 'R2', 'C3', 'J2', 'R78', 'R79', 'C77'})
+        self.assertEqual({row['Reference'] for row in positions},
+                         {'R1', 'R2', 'C3', 'J2', 'R78', 'R79', 'C77', 'C78'})
         self.assertEqual(next(row for row in positions if row['Reference'] == 'C3')['Side'], 'bottom')
         self.assertEqual(next(row for row in positions if row['Reference'] == 'J2')['Mount'], 'THT')
         self.assertTrue((output / 'commissioning.md').is_file())
         manifest = json.loads((output / 'manifest.json').read_text())
         self.assertEqual(manifest['quantity'], 5)
         self.assertEqual(sum(len(side['fitted_references'])
-                             for side in manifest['assembly_reference_coverage'].values()), 7)
+                             for side in manifest['assembly_reference_coverage'].values()), 8)
         self.assertTrue(all(side['unrepresented_references'] == []
                             for side in manifest['assembly_reference_coverage'].values()))
         self.assertEqual(manifest['status'], 'REQUIRES_OWNER_ORDER_APPROVAL')
@@ -473,9 +477,9 @@ class ExportTests(unittest.TestCase):
         for revision, document in e.COMMISSIONING_BY_REVISION.items():
             with self.subTest(revision=revision):
                 self.assertTrue((root / document).is_file())
-        guide = (root / e.COMMISSIONING_BY_REVISION['A5']).read_text()
+        guide = (root / e.COMMISSIONING_BY_REVISION['A6']).read_text()
         self.assertIn('no jumper', guide)
-        self.assertEqual(set(e.COMMISSIONING_BY_REVISION), {'A5'})
+        self.assertEqual(set(e.COMMISSIONING_BY_REVISION), {'A6'})
 
     def test_boards_must_ship_ready_to_run(self):
         original = [dict(row) for row in self.bom]
@@ -497,12 +501,15 @@ class ExportTests(unittest.TestCase):
             e.population(e.board_parts(self.board))
 
     def test_plug_in_damper_must_be_fitted(self):
-        self.bom = [row for row in self.bom if row['Reference'] != 'C77']
-        del self.parts['C77']
-        self.write_board()
-        self.write_bom()
-        with self.assertRaisesRegex(ValueError, 'R79 and C77'):
-            e.population(e.board_parts(self.board))
+        bom, parts = self.bom, self.parts
+        for ref in ('R79', 'C77', 'C78'):
+            with self.subTest(ref=ref):
+                self.bom = [row for row in bom if row['Reference'] != ref]
+                self.parts = {name: part for name, part in parts.items() if name != ref}
+                self.write_board()
+                self.write_bom()
+                with self.assertRaisesRegex(ValueError, 'R79, C77 and C78'):
+                    e.population(e.board_parts(self.board))
 
     def test_jlcpcb_upload_set(self):
         output = e.export(self.args)
@@ -510,7 +517,7 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(bom['C1']['Designator'], 'R1,R2')
         self.assertEqual(set(bom), {'C1', 'C2', 'C3', 'C4', 'C5', 'C6'})
         cpl = {row['Designator']: row for row in e.csv_rows(output / 'jlcpcb-cpl.csv')}
-        self.assertEqual(set(cpl), {'R1', 'R2', 'C3', 'J2', 'R78', 'R79', 'C77'})
+        self.assertEqual(set(cpl), {'R1', 'R2', 'C3', 'J2', 'R78', 'R79', 'C77', 'C78'})
         self.assertEqual((cpl['R1']['Layer'], cpl['R1']['Rotation']), ('Top', '90'))
         # Bottom: (180 - 90) + 270 = 360 -> 0
         self.assertEqual((cpl['C3']['Layer'], cpl['C3']['Rotation']), ('Bottom', '0'))

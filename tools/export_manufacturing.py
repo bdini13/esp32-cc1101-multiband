@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 QUANTITY = 5
 KICAD_VERSION = '10.0.6'
 COMMISSIONING = 'docs/ordering.md'
-COMMISSIONING_BY_REVISION = {'A5': COMMISSIONING}
+COMMISSIONING_BY_REVISION = {'A6': COMMISSIONING}
 SOURCING = 'hardware/sourcing-jlcpcb.csv'
 GERBER_LAYERS = ('F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu', 'F.Paste', 'B.Paste',
                  'F.Silkscreen', 'B.Silkscreen', 'F.Mask', 'B.Mask', 'Edge.Cuts')
@@ -197,8 +197,8 @@ def population(parts):
     for ref, part in parts.items():
         if ref not in by_ref and not {'exclude_from_bom', 'exclude_from_pos_files'} <= part['attr']:
             raise ValueError('Board part missing from BOM: ' + ref)
-    if not {'R79', 'C77'} <= set(populated):
-        raise ValueError('R79 and C77 must be fitted: they keep plug-in ringing below the 5.8 V chip limit')
+    if not {'R79', 'C77', 'C78'} <= set(populated):
+        raise ValueError('R79, C77 and C78 must be fitted: they keep plug-in ringing below the 5.8 V chip limit')
     if 'R78' not in populated or 'J4' in by_ref or any('Jumper' in row['Footprint'] for row in rows):
         raise ValueError('R78 power link must be fitted: boards ship ready to run, without a jumper')
     if not populated:
@@ -316,9 +316,9 @@ def write_jlcpcb(directory, populated, placed, parts):
 def label_svg(path, title):
     """Expose off-board geometry, then place a banner above its safety margin.
 
-    KiCad's board-area-only viewBox clips the ESP antenna and fab labels even
-    though their SVG paths still exist. Reserve 10% of board width on all four
-    sides (about 9 mm), plus a separate banner and gap above that area.
+    KiCad's board-area-only viewBox clips the antenna connector and fab labels
+    even though their SVG paths still exist. Reserve 10% of the longer side all
+    round (about 9 mm), plus a separate banner and gap above that area.
     Keep every native geometry coordinate/transform and the physical scale.
     """
     tree = ET.parse(path)
@@ -330,7 +330,7 @@ def label_svg(path, title):
     x, y, width, height = map(float, svg.attrib['viewBox'].split())
     if not all(Decimal(str(v)).is_finite() for v in (x, y, width, height)) or min(width, height) <= 0:
         raise ValueError('Invalid assembly SVG viewBox')
-    margin, gap = width * 0.10, width * 0.01
+    margin, gap = max(width, height) * 0.10, width * 0.01
     expanded_width = width + 2 * margin
     banner = expanded_width * 0.085
     expanded_height = height + 2 * margin + banner + gap
@@ -388,13 +388,16 @@ def assembly_references(path, board, side, parts, populated):
                 raise ValueError('Unexpected outline for assembly reference mapping')
             ends = [tuple(Decimal(value) for value in one(node, key)[1:3]) for key in ('start', 'end')]
             outline.append(frozenset(ends))
-        expected_outline = {frozenset(pair) for pair in [((0, 0), (90, 0)), ((90, 0), (90, 36)),
-                                                        ((90, 36), (0, 36)), ((0, 36), (0, 0))]}
+        # hardware/audit_design.py checks the size; here it only has to be a rectangle from (0,0).
+        points = {point for edge in outline for point in edge} or {(0, 0)}
+        wide, tall = (max(point[axis] for point in points) for axis in (0, 1))
+        corners = [(0, 0), (wide, 0), (wide, tall), (0, tall)]
+        rectangle = {frozenset(pair) for pair in zip(corners, corners[1:] + corners[:1])}
         box = [Decimal(value) for value in svg.attrib['viewBox'].split()]
-        if (len(outline) != 4 or set(outline) != expected_outline or len(box) != 4
+        if (len(outline) != 4 or set(outline) != rectangle or len(box) != 4
                 or box[:2] != [0, 0] or svg.get('transform')
                 or any(not value.is_finite() for value in box)
-                or abs(box[2] - 90) > Decimal('0.02') or abs(box[3] - 36) > Decimal('0.02')):
+                or abs(box[2] - wide) > Decimal('0.02') or abs(box[3] - tall) > Decimal('0.02')):
             raise ValueError('Unknown native top SVG/board origin; cannot place assembly references')
         for dimension, size in (('width', box[2]), ('height', box[3])):
             physical = re.fullmatch(r'([0-9.]+)mm', svg.get(dimension, ''))

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Faults that once passed every check, planted in the real design files.
 
-A wrong part angle, a wrong supplier number, a wrong band table and a wrong
-header label are all invisible to ERC and DRC. Run with KiCad's Python. The
-project's own files are only read.
+A wrong part angle, a wrong supplier number, a wrong band table, a wrong header
+label and copper too close to an antenna are all invisible to ERC and DRC. Run
+with KiCad's Python. The project's own files are only read.
 """
 import copy
 from pathlib import Path
@@ -40,7 +40,8 @@ class DesignCheckTests(unittest.TestCase):
     def test_current_design_is_clean(self):
         self.assertEqual(self.errors(), [])
         self.assertEqual(a.band_errors(self.guide, self.nets), [])
-        self.assertEqual(a.header_label_errors(pcbnew.LoadBoard(self.path)), [])
+        board = pcbnew.LoadBoard(self.path)
+        self.assertEqual(a.header_label_errors(board) + a.antenna_errors(board), [])
 
     def test_every_wrong_turn_of_every_part_is_caught(self):
         basis = {row['LCSC Part #']: row['Basis'] for row in self.catalogue}
@@ -94,11 +95,55 @@ class DesignCheckTests(unittest.TestCase):
                 board = pcbnew.LoadBoard(self.path)
                 labels = {item.GetText(): item for item in board.GetDrawings()
                           if item.Type() == pcbnew.PCB_TEXT_T and board.GetLayerName(item.GetLayer()) == layer
-                          and item.GetText() in ('3V3', '5V') and a.mm(item.GetPosition())[0] < 25}
+                          and item.GetText() in ('3V3', '5V') and a.mm(item.GetPosition())[0] < 7}
                 labels['3V3'].SetText('5V')
                 labels['5V'].SetText('3V3')
                 self.assertEqual(a.header_label_errors(board),
                                  [f'J3 pin 1 is not labelled 3V3 on {layer}', f'J3 pin 2 is not labelled 5V on {layer}'])
+
+    def test_antenna_faults_are_caught(self):
+        def turn(angle):
+            def fault(board):
+                board.FindFootprintByReference('J2').SetOrientationDegrees(angle)
+            return fault
+
+        def track(net, layer, start, end):
+            def fault(board):
+                item = pcbnew.PCB_TRACK(board)
+                item.SetStart(pcbnew.VECTOR2I(*(pcbnew.FromMM(v) for v in start)))
+                item.SetEnd(pcbnew.VECTOR2I(*(pcbnew.FromMM(v) for v in end)))
+                item.SetWidth(pcbnew.FromMM(.25))
+                item.SetLayer(layer)
+                item.SetNet(board.FindNet(net))
+                board.Add(item)
+            return fault
+
+        def antenna_line_on_top(board):
+            for item in board.GetTracks():
+                if item.GetNetname() == '/RF_SMA' and item.GetLayer() == pcbnew.B_Cu:
+                    item.SetLayer(pcbnew.F_Cu)
+
+        def module_lower(board):
+            board.FindFootprintByReference('U1').Move(pcbnew.VECTOR2I(0, pcbnew.FromMM(3)))
+
+        board = pcbnew.LoadBoard(self.path)
+        x, y = a.mm(next(pad for pad in board.FindFootprintByReference('J2').Pads()
+                         if pad.GetNumber() == '1').GetPosition())
+        module = a.mm(board.FindFootprintByReference('U1').GetPosition())
+        antenna = module[0] - 4, module[1] - 10
+        for name, fault, message in (
+                ('left', turn(90), 'does not point straight out'), ('down', turn(180), 'does not point straight out'),
+                ('right', turn(270), 'does not point straight out'),
+                ('antenna line on top', antenna_line_on_top, 'by a short track on the bottom'),
+                ('supply under the connector', track('/+3V3_RF', pcbnew.F_Cu, (x - 2, y + 2), (x + 2, y + 2)),
+                 r'/\+3V3_RF runs under the metal base'),
+                ('module too low', module_lower, 'not at the top edge'),
+                ('ground on top', track('/GND', pcbnew.F_Cu, antenna, module), 'under the ESP32 antenna: /GND'),
+                ('ground inside', track('/GND', pcbnew.In1_Cu, antenna, module), 'under the ESP32 antenna: /GND')):
+            with self.subTest(fault=name):
+                board = pcbnew.LoadBoard(self.path)
+                fault(board)
+                self.assertRegex('; '.join(a.antenna_errors(board)), message)
 
 
 if __name__ == '__main__':

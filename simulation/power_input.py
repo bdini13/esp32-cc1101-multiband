@@ -20,10 +20,10 @@ from pathlib import Path
 
 LIMITS_V = {'u5': 5.8, 'u7': 6.0}
 SUPPLIES_V = 5.25, 5.5                         # upper limits of USB 2.0 and of USB-C
-AT_SWITCH = [(1e-6, .15)]                      # C75: value, loss at 5 V. D2, U7 and the fuse are here
-AT_USB_CHIP = [(4.7e-6, .45), (.1e-6, .10)]    # C9, C7. The damper is here
-TRACE = (.075, 15e-9)                          # 32 mm of 0.4 mm track between the two, ohms and henries
-DAMPER = (22e-6, .30, .47)                     # C77 value and loss at 5 V, R79
+AT_SWITCH = [(1e-6, .15)]                      # C75: value, loss at 5 V. D2, U7, the fuse and the damper are here
+AT_USB_CHIP = [(4.7e-6, .45), (.1e-6, .10)]    # C9, C7
+TRACE = (.040, 5.8e-9)                         # 18 mm of track between the two, ohms and henries
+DAMPER = (44e-6, .30, .47 + .02)               # C77 and C78 together, their loss at 5 V, R79 and its copper
 CLAMP = (6.8, .35)                             # D2 breakdown and dynamic resistance
 CABLES = {                                     # henries, cable ohms, fuse ohms
     'short stiff cable': (.35e-6, .08, .10), 'typical 1 m': (.70e-6, .15, .15),
@@ -40,14 +40,14 @@ def plug_in(cable, damper=DAMPER, supply=SUPPLIES_V[0], trace=TRACE, scale=1., d
     ind, r_cable, r_fuse = cable
     sw = usb = vd = i = it = peak_sw = peak_usb = 0.
     for _ in range(int(end/dt)):
-        i_damp = (usb - vd)/damper[2] if damper else 0.
+        i_damp = (sw - vd)/damper[2] if damper else 0.
         if damper:
             vd += i_damp/scale/biased(damper[0], damper[1], vd)*dt
         i += (supply - i*(r_cable + r_fuse) - sw)/ind*dt
         it += (sw - usb - it*trace[0])/trace[1]*dt
         clamp = max(0., (sw - CLAMP[0])/CLAMP[1])
-        sw += (i - clamp - it)/scale/sum(biased(c, k, sw) for c, k in AT_SWITCH)*dt
-        usb += (it - i_damp)/scale/sum(biased(c, k, usb) for c, k in AT_USB_CHIP)*dt
+        sw += (i - clamp - it - i_damp)/scale/sum(biased(c, k, sw) for c, k in AT_SWITCH)*dt
+        usb += it/scale/sum(biased(c, k, usb) for c, k in AT_USB_CHIP)*dt
         peak_sw, peak_usb = max(peak_sw, sw), max(peak_usb, usb)
     return peak_sw, peak_usb
 
@@ -86,9 +86,9 @@ def report():
     return {
         'kind': 'SIMULATION_NOT_MEASUREMENT', 'absolute_maximum_v': LIMITS_V,
         'plug_in_peak_v': {f'{supply} V supply': {
-            **{name: {'without_damper': peaks(cable, None, supply), 'with_r79_c77': peaks(cable, supply=supply)}
+            **{name: {'without_damper': peaks(cable, None, supply), 'with_damper': peaks(cable, supply=supply)}
                for name, cable in CABLES.items()},
-            'extreme corner': {'with_r79_c77': peaks(EXTREME[0], supply=supply, scale=EXTREME[1])}}
+            'extreme corner': {'with_damper': peaks(EXTREME[0], supply=supply, scale=EXTREME[1])}}
             for supply in SUPPLIES_V},
         'start_up': start_up(),
         'running_at_40c_ambient': [running(a) for a in (.15, .35, .56)],

@@ -9,7 +9,11 @@ The saved design embeds standard-library symbols and footprints, and the renders
 use installed component models. KiCad libraries use CC BY-SA 4.0 with an
 exception for electronic designs and generated files. The full libraries are not
 included here. See the [license and exception](https://www.kicad.org/libraries/license/).
-Custom footprints are described in [hardware/lib/README.md](hardware/lib/README.md).
+
+`ESP32-WROOM-32E_NarrowBoard.kicad_mod` is KiCad's ESP32-WROOM-32E footprint with a
+smaller keep-out area around the antenna. It stays under KiCad's license, not this
+project's. The other custom footprints are described in
+[hardware/lib/README.md](hardware/lib/README.md).
 
 ## Reference designs and data sheets
 

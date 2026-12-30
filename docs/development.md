@@ -40,7 +40,8 @@ Two lists in `hardware/` have to agree, and the audit compares them:
 
 The `Basis` column says how good that record is: `exact` is the drawing for that
 part number, `family` is the drawing of a near-identical part, `either way` fits
-after half a turn, `square` after a quarter turn, and `plain` has two equal ends.
+after half a turn, and `plain` has two equal ends. J2's pads look the same from
+every side, so its record uses `body`, the middle of the part's outline.
 
 ## Check the design
 
@@ -51,7 +52,7 @@ python3 tests/test_firmware.py
 python3 simulation/rf_chain.py --json reports/rf-simulation.json
 python3 simulation/power_input.py --json reports/power-simulation.json
 pio run -d firmware/bringup
-python3 tools/preflight.py --kicad-cli "$KICAD_CLI" --kicad-python "$KICAD_PYTHON" --output reports/preflight-A5.json
+python3 tools/preflight.py --kicad-cli "$KICAD_CLI" --kicad-python "$KICAD_PYTHON" --output reports/preflight-A6.json
 python3 tools/check_publication.py
 ```
 
@@ -71,7 +72,7 @@ Record a sign-off only when the owner has given it. Any later change to the
 design, tools or documents needs a new one.
 
 ```sh
-python3 tools/export_manufacturing.py --kicad-cli "$KICAD_CLI" --kicad-python "$KICAD_PYTHON" --output fabrication/A5-order
+python3 tools/export_manufacturing.py --kicad-cli "$KICAD_CLI" --kicad-python "$KICAD_PYTHON" --output fabrication/A6-order
 ```
 
 The folder must be new and is ignored by Git. The tool never places an order.
@@ -82,6 +83,7 @@ order form, and what to measure on the first board.
 ## Images
 
 The pictures are KiCad renders (`kicad-cli pcb render`), placed on a plain
-background; labels were added to the overview. J1, J2, U3, U4, U6 and B1 have no
-exact 3D model, so they are shown with close stand-ins. Regenerate the pictures
-and `docs/schematic.pdf` after a visible change.
+background; labels were added to the overview. J1, U3, U4, U6 and B1 have no exact
+3D model, so they are shown with close stand-ins, and J2 is a simple shape drawn
+from its data sheet. Regenerate the pictures and `docs/schematic.pdf` after a
+visible change.

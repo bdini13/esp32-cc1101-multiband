@@ -45,7 +45,7 @@ and are left unconnected.
 
 ## Expansion
 
-**Header J3**, 2.54 mm, pin 1 nearest the buttons:
+**Header J3**, 2.54 mm, pin 1 nearest the USB connector:
 3V3, 5V, GND, 13, 14, 16, 17, 22, 34, 35.
 
 GPIO16 and 17, marked **RF** on the board, control the antenna-side band switch.
@@ -79,7 +79,7 @@ has to suit the band in use.
   negotiation, so never use a trigger cable that supplies more than 5 V.
 - Use an adapter rated 1 A or more. The board does not ask a computer for
   permission to draw more than 100 mA, as is common for hobby ESP32 boards.
-- R79 and C77 stop the 5 V line from ringing when a cable is plugged in.
+- R79, C77 and C78 stop the 5 V line from ringing when a cable is plugged in.
 - U7 starts the main supply slowly. U10 stops current flowing back into USB.
 - U8 and U9 keep the USB chip and ESP32 from powering each other.
 - U11 holds the ESP32 in reset until its supply is valid.
@@ -96,10 +96,21 @@ has to suit the band in use.
 
 ## Board
 
-90 × 36 mm, four layers, 1.6 mm. The second layer is an unbroken ground plane.
-Radio and crystal traces stay on the top layer. The ESP32 antenna overhangs the
-top edge by 6.45 mm, so an enclosure needs at least 42.5 mm plus clearance.
-Four M2.5 holes.
+28 × 90 mm, four layers, 1.6 mm. With USB-C at the bottom, the ESP32 is at the
+upper left and the radio runs down the right side.
+
+- **Width.** 28 mm is about as narrow as this design goes. The ESP32's solder pads
+  take 19 mm and the antenna connector 7.3 mm; the rest is the gap between them
+  and the margin at each edge.
+- **Layers.** The second layer is an unbroken ground plane. Radio and crystal
+  traces stay on the top layer, apart from a 4 mm hop on the bottom that brings the
+  antenna line out from under the connector's metal base.
+- **Wi-Fi antenna.** It ends at the top edge with no copper under it. Keep metal
+  and cables away from that corner. Sitting beside the antenna connector costs
+  some Wi-Fi range; see the [review](review.md#wi-fi).
+- **Enclosure.** The SMA barrel passes the top edge by 7.3 mm, and USB-C opens at
+  the bottom edge. Three M2.5 holes, measured from the top left corner: 25.0 and
+  20.0 mm, 3.0 and 87.0 mm, 25.0 and 87.0 mm.
 
 ## Not included
 

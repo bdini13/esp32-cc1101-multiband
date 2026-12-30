@@ -33,7 +33,8 @@ BORROWED = dict(C42=.6, L40=3.3, C43=0, L41=6.8, C44=1.2, L42=10, L45=3.6, C45=8
                 L46=0, C47=10, L47=0, C48=0, L48=15, C49=6.2, L49=0,
                 L50=0, C50=0, L51=10, C51=0, C52=0, L52=2.2, C53=0, C54=0)
 FITTED = dict(BORROWED, C42=0, L40=5.6)
-NOMINAL = dict(pad=.095, q=45., esr=.25, esl=.35, sw_r=9., sw_c=.25, tvs=.4, sma=.35, balun_deg=30.)
+NOMINAL = dict(pad=.095, q=45., esr=.25, esl=.35, sw_r=9., sw_c=.25, tvs=.4, sma=.8, via=.7,
+               balun_deg=30.)
 
 
 class Ladder:
@@ -87,10 +88,11 @@ def chain(mhz, parts, env, path=None):
     """Return (impedance at the balun 50 ohm pin, power gain antenna->balun)."""
     n = Ladder(mhz, parts, env)
     path = path or BANDS[mhz][0]
-    n.stray(env['sma']); n.line(7)                       # SMA, RF_SMA
+    n.stray(env['sma']); n.line(3.9)                     # SMA pin, RF_SMA under the connector
+    n.series(complex(.02, n.w*env['via']*1e-9)); n.line(2.4)  # via, RF_SMA on the top
     n.stray(env['tvs']); n.pads(1); n.cap('C54'); n.pads(1)
     n.series(n.zcap(100)); n.pads(1); n.cap('C53'); n.pads(1); n.line(1)
-    n.ind('L52'); n.pads(1); n.cap('C52'); n.line(8.7)   # RF_COMBINED
+    n.ind('L52'); n.pads(1); n.cap('C52'); n.line(15.4)  # RF_COMBINED
     n.switch()                                           # U4
     if path == '315':
         n.line(8); n.pads(1); n.ind('L44'); n.pads(1); n.cap('C46'); n.line(1)
@@ -134,7 +136,8 @@ def at_chip(mhz, parts, env):
 def spread(rng, parts):
     env = dict(pad=rng.uniform(.06, .16), q=rng.uniform(28, 70), esr=rng.uniform(.1, .5),
                esl=rng.uniform(.25, .5), sw_r=rng.uniform(6, 12), sw_c=rng.uniform(.1, .45),
-               tvs=NOMINAL['tvs']*rng.uniform(.7, 1.3), sma=rng.uniform(.15, .7), balun_deg=rng.uniform(0, 90))
+               tvs=NOMINAL['tvs']*rng.uniform(.7, 1.3), sma=rng.uniform(.4, 1.2), via=rng.uniform(.4, 1.),
+               balun_deg=rng.uniform(0, 90))
     return {k: v*rng.uniform(.95, 1.05) for k, v in parts.items()}, env
 
 
@@ -151,20 +154,22 @@ def summary(parts, runs=2000, seed=1):
     return out
 
 
-def harmonics(parts):
-    """Rejection of the 2nd and 3rd harmonic relative to the carrier, dB."""
+def rejection(parts, others):
+    """Loss at other frequencies relative to the carrier, in each band, dB."""
     out = {}
     for mhz in BANDS:
         def through(f):
             z, gain = chain(f, parts, NOMINAL, BANDS[mhz][0])
             return 10*math.log10(gain) - mismatch_db(z, complex(50))
-        out[f'{mhz:g}'] = [round(through(mhz) - through(k*mhz), 1) for k in (2, 3)]
+        out[f'{mhz:g}'] = [round(through(mhz) - through(f), 1) for f in others(mhz)]
     return out
 
 
 def report():
     return {'kind': 'SIMULATION_NOT_MEASUREMENT', 'borrowed_values': summary(BORROWED),
-            'fitted_values': summary(FITTED), 'harmonic_rejection_db': harmonics(FITTED),
+            'fitted_values': summary(FITTED),
+            'harmonic_rejection_db': rejection(FITTED, lambda mhz: (2*mhz, 3*mhz)),
+            'wifi_2450_mhz_rejection_db': rejection(FITTED, lambda mhz: (2450.,)),
             'fitted': {k: v for k, v in FITTED.items() if v}}
 
 
@@ -179,6 +184,7 @@ def main():
             print(f"  {mhz:>7} MHz  mismatch {row['mismatch_db']:.2f} dB (95 % of spread below {row['mismatch_p95_db']:.2f})"
                   f"  antenna to chip {row['total_loss_db']:.1f} dB  return loss {row['return_loss_at_balun_db']:.0f} dB")
     print('harmonic rejection, 2nd and 3rd, dB:', r['harmonic_rejection_db'])
+    print('rejection of 2450 MHz Wi-Fi, dB:', r['wifi_2450_mhz_rejection_db'])
     if args.json:
         args.json.write_text(json.dumps(r, indent=2) + '\n')
 

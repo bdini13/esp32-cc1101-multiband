@@ -15,7 +15,7 @@ EXACT = {
     "D3": "APT1608LZGCK", "D4": "APT1608LZGCK",
     "B1": "B0310J50100AHF", "D1": "USBLC6-2SC6",
     "D2": "PESD5V0S1UL,315", "Q1": "MMBT3904-7-F", "Q2": "MMBT3904-7-F",
-    "J1": "TYPE-C-31-M-12", "J2": "132134",
+    "J1": "TYPE-C-31-M-12", "J2": "BWSMA-KWE-Z001",
     "Y1": "ABM8-26.000MHZ-10-D-1-G-T",
     "F1": "MF-NSMF075-2", "FB1": "BLM18AG601SN1D",
     "SW1": "KMR221NGLFS", "SW2": "KMR221NGLFS",
@@ -38,7 +38,7 @@ EXACT = {
     "R79": "RL0805FR-070R47L", "R80": "RC0402FR-074K7L", "R81": "RC0402FR-074K7L",
     "D5": "PESD5V0F1BL,315", "J3": "PZ254V-11-10P", "J5": "SM04B-SRSS-TB(LF)(SN)",
 }
-for ref in ("C1", "C2", "C13", "C77"):
+for ref in ("C1", "C2", "C13", "C77", "C78"):
     EXACT[ref] = "CC1206MKX5R8BB226"
 for ref in ("C11", "C20"):
     EXACT[ref] = "CC0603KRX5R6BB106"
@@ -79,7 +79,7 @@ def main():
         if (ref.startswith("L") and ref != "L1") or (ref.startswith(("C", "R")) and 40 <= int(ref[1:]) <= 54):
             notes = "RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB."
         if ref == "J2":
-            notes = "Amphenol standard SMA female, straight through-hole, 50 ohm."
+            notes = "BAT Wireless standard SMA female, right angle, through-hole, 50 ohm. Barrel points off the top edge."
         if ref == "J1":
             notes = "HRO base M-12 variant; do not substitute M-12A/B/C without drawing review."
         if ref == "D2":
@@ -120,7 +120,7 @@ def main():
             notes = "Fitted 0 ohm link: the main rail starts on a wall adapter or a computer."
         if ref == "C76":
             notes = "Buck input high-frequency bypass, directly at U6 pins 3 and 4."
-        if ref in ("R79", "C77"):
+        if ref in ("R79", "C77", "C78"):
             notes = "Plug-in damper: keeps cable ringing below U5's 5.8 V limit in simulation. Do not omit."
         if ref in ("R62", "D5"):
             notes = "Antenna static bleed and low-capacitance bidirectional ESD clamp at the SMA."
