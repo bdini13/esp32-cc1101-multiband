@@ -1,13 +1,13 @@
 {
-  "revision": "A6",
+  "revision": "A7",
   "reviews": [
     {
       "id": "owner",
       "status": "approved",
       "reviewer": "Bobby Dini (project owner)",
-      "evidence": "On 2026-12-30 the owner approved building this version, 28 mm wide, in chat, after being told that no engineer has reviewed it and the radio is untuned, so that the sign-off could be recorded, files exported for a quote and A6 published. Recorded by the AI assistant. Not an order approval.",
+      "evidence": "On 2026-12-30 the owner wrote \"Yes I sign off\" in chat when asked to sign off on building A7 as it is, after being told that no engineer has reviewed it and the radio is untuned. Recorded by the AI assistant. Not an order approval.",
       "requirement": "Owner accepts building this exact design for personal use with all automated checks passing, knowing that no outside engineer has reviewed it and that the RF matching is untuned.",
-      "design_fingerprint": "03abe7d3a89914be09d23070edbecbabbb62b602c68950fadc06673f15403eb3"
+      "design_fingerprint": "6ceac0a4a167d71cb40b06a15892c70019c6a61b1d86a019af8a20430e039308"
     }
   ]
 }

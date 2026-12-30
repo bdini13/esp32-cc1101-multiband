@@ -52,7 +52,7 @@ python3 tests/test_firmware.py
 python3 simulation/rf_chain.py --json reports/rf-simulation.json
 python3 simulation/power_input.py --json reports/power-simulation.json
 pio run -d firmware/bringup
-python3 tools/preflight.py --kicad-cli "$KICAD_CLI" --kicad-python "$KICAD_PYTHON" --output reports/preflight-A6.json
+python3 tools/preflight.py --kicad-cli "$KICAD_CLI" --kicad-python "$KICAD_PYTHON" --output reports/preflight-A7.json
 python3 tools/check_publication.py
 ```
 
@@ -72,7 +72,7 @@ Record a sign-off only when the owner has given it. Any later change to the
 design, tools or documents needs a new one.
 
 ```sh
-python3 tools/export_manufacturing.py --kicad-cli "$KICAD_CLI" --kicad-python "$KICAD_PYTHON" --output fabrication/A6-order
+python3 tools/export_manufacturing.py --kicad-cli "$KICAD_CLI" --kicad-python "$KICAD_PYTHON" --output fabrication/A7-order
 ```
 
 The folder must be new and is ignored by Git. The tool never places an order.

@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Generate the schematic.
 
-The RF topology and starting values follow the published M5Stack Cap CC1101
-Rev 0.3 reference schematic. They are captured as a reproducible design basis,
-not treated as proof that a different PCB layout is already tuned. Exact RF
-matching can only be confirmed on a built board; the owner accepts that risk
-for a low-volume personal build.
+The RF topology follows the published M5Stack Cap CC1101 Rev 0.3 reference
+schematic. The matching and filter values were chosen for this board's traces
+with simulation/rf_chain.py. Exact RF matching can only be confirmed on a built
+board; the owner accepts that risk for a low-volume personal build.
 """
 
 from pathlib import Path
@@ -67,8 +66,8 @@ def main():
     sch.set_paper_size("A2")
     sch.set_title_block(
         title="ESP32-WROOM-32E + CC1101 Multiband",
-        date="2026-12-29",
-        rev="A6 PROTOTYPE",
+        date="2026-12-30",
+        rev="A7 PROTOTYPE",
         company="Personal prototype",
         comments={
             1: "Personal low-volume prototype - RF matching untuned, no board tested yet",
@@ -305,24 +304,26 @@ def main():
         sch,
         "U1",
         {
-            "2": "+3V3", "3": "ESP_EN", "6": "EXP_GPIO34",
+            "2": "+3V3", "3": "ESP_EN_PIN", "6": "EXP_GPIO34",
             "7": "EXP_GPIO35", "8": "RF_SW0", "9": "RF_SW1",
             "10": "STATUS_LED", "11": "CC1101_GDO0", "12": "CC1101_GDO2",
-            "13": "EXP_GPIO14", "16": "EXP_GPIO13", "25": "ESP_IO0",
+            "13": "EXP_GPIO14", "16": "EXP_GPIO13", "23": "EXP_GPIO15",
+            "25": "ESP_IO0", "29": "EXP_GPIO5",
             "26": "RF_DISABLE", "27": "RF_OUT0", "28": "RF_OUT1",
-            "30": "SPI_SCLK", "31": "SPI_MISO", "33": "CC1101_CSN",
-            "34": "UART_RX_ESP", "35": "UART_TX_ESP", "36": "EXP_GPIO22",
-            "37": "SPI_MOSI", "[1,15,38,39]": "GND",
+            "30": "SPI_SCLK_PIN", "31": "SPI_MISO", "33": "CC1101_CSN",
+            "34": "UART_RX_ESP", "35": "UART_TX_PIN", "36": "EXP_GPIO22",
+            "37": "SPI_MOSI_PIN", "[1,15,38,39]": "GND",
         },
     )
-    for pin in ("4", "5", "14", "23", "24", "29"):
+    for pin in ("4", "5", "14", "24"):
         nc(sch, "U1", pin)
     passive_to_nets(
         sch, "Device:R", "R10", "10k", 125, 120,
         "ESP_EN", "+3V3", "Resistor_SMD:R_0603_1608Metric"
     )
-    # Supervisor replaces the EN RC: it also receives reset requests through
-    # MR so its output never has to discharge the former 1uF EN capacitor.
+    # The supervisor sets the start-up delay and takes reset requests through MR.
+    # C15 at the ESP32's pin only filters interference picked up by the long
+    # ESP_EN line. R14 keeps its discharge at 3.3 mA; U11's output allows 5 mA.
     add(sch, "ESP32_CC1101:TPS3808G33", "U11", "TPS3808G33DBVR", 510, 145,
         "Package_TO_SOT_SMD:SOT-23-6")
     labels(sch, "U11", {"1":"ESP_EN", "2":"GND", "3":"ESP_RESET_REQUEST_N",
@@ -330,6 +331,17 @@ def main():
     nc(sch, "U11", "4")  # CT open: specified reset delay 12..28ms.
     passive_to_nets(sch, "Device:C", "C10", "100nF", 540, 145,
                     "+3V3", "GND", "Capacitor_SMD:C_0402_1005Metric")
+    passive_to_nets(sch, "Device:R", "R14", "1k", 145, 120,
+                    "ESP_EN", "ESP_EN_PIN", "Resistor_SMD:R_0603_1608Metric")
+    passive_to_nets(sch, "Device:C", "C15", "10nF", 145, 135,
+                    "ESP_EN_PIN", "GND", "Capacitor_SMD:C_0402_1005Metric")
+    # Series resistors at the driving pins slow the edges of the long lines, as
+    # Espressif's schematic checklist advises. They keep noise out of the radio.
+    passive_to_nets(sch, "Device:R", "R82", "330R 1%", 125, 155,
+                    "UART_TX_PIN", "UART_TX_ESP", "Resistor_SMD:R_0603_1608Metric")
+    for ref, net, x in (("R83", "SPI_SCLK", 145), ("R84", "SPI_MOSI", 165)):
+        passive_to_nets(sch, "Device:R", ref, "49.9R 1%", x, 155,
+                        net + "_PIN", net, "Resistor_SMD:R_0402_1005Metric")
     # R74 and R11 are 1k because the buttons are specified from 1 mA upwards.
     passive_to_nets(sch, "Device:R", "R74", "1k", 540, 165,
                     "ESP_RESET_REQUEST_N", "+3V3", "Resistor_SMD:R_0603_1608Metric")
@@ -368,8 +380,8 @@ def main():
     labels(
         sch, "J3",
         {"1": "+3V3", "2": "VBUS_PROTECTED", "3": "GND",
-         "4": "EXP_GPIO13", "5": "EXP_GPIO14", "6": "RF_OUT0",
-         "7": "RF_OUT1", "8": "EXP_GPIO22", "9": "EXP_GPIO34",
+         "4": "EXP_GPIO13", "5": "EXP_GPIO14", "6": "EXP_GPIO15",
+         "7": "EXP_GPIO5", "8": "EXP_GPIO22", "9": "EXP_GPIO34",
          "10": "EXP_GPIO35"},
     )
 
@@ -394,7 +406,7 @@ def main():
     add(
         sch, "ESP32_CC1101:CC1101", "U2", "CC1101RGPR",
         275, 160,
-        "Package_DFN_QFN:Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm_ThermalVias",
+        "Package_DFN_QFN:Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm",
     )
     labels(
         sch,
@@ -463,14 +475,13 @@ def main():
                     "CC1101_CSN", "+3V3_RF", "Resistor_SMD:R_0603_1608Metric")
 
     # -------------------------------------------------------------- RF PATH
-    sch.add_text("MULTIBAND RF PATH - REFERENCE VALUES; VNA TUNING REQUIRED",
+    sch.add_text("MULTIBAND RF PATH - SIMULATED VALUES, NOT MEASURED",
                  (85, 230), size=2.0)
 
     # Differential CC1101 port to the 50-ohm broadband balun. C40/C41 are the
     # series coupling capacitors used by the M5Stack Rev 0.3 reference design.
-    # C42 (0.6 pF there) stays empty and L40 is 5.6 nH instead of 3.3 nH: the
-    # CC1101 wants an inductive load, and simulation/rf_chain.py shows these two
-    # changes cut the 868/915 MHz mismatch across the unknown strays.
+    # The other values differ from it. simulation/rf_chain.py compares both sets:
+    # these lose less signal and hold back harmonics far better on this board.
     passive_to_nets(
         sch, "Device:C", "C40", "100pF C0G", 28, 250,
         "CC1101_RF_N", "BAL_N", "Capacitor_SMD:C_0402_1005Metric"
@@ -493,7 +504,7 @@ def main():
     nc(sch, "B1", "6")
 
     passive_to_nets(
-        sch, "Device:L", "L40", "5.6nH 2%", 72, 250,
+        sch, "Device:L", "L40", "2.2nH 9%", 72, 250,
         "BALUN_50R", "BALUN_M1", "Inductor_SMD:L_0402_1005Metric"
     )
     passive_to_nets(
@@ -501,7 +512,7 @@ def main():
         "BALUN_M1", "GND", "Capacitor_SMD:C_0402_1005Metric"
     )
     passive_to_nets(
-        sch, "Device:L", "L41", "6.8nH 5%", 88, 250,
+        sch, "Device:L", "L41", "10nH 2%", 88, 250,
         "BALUN_M1", "RF_SWITCH_IN", "Inductor_SMD:L_0402_1005Metric"
     )
     passive_to_nets(
@@ -533,32 +544,33 @@ def main():
     labels(sch, "U4", {"8": "RF_315_OUT", "11": "RF_433_OUT",
                         "14": "RF868_B", "22": "RF_COMBINED"})
 
-    # 315 MHz branch: series L-L-L plus a series-L/shunt-C trap and DNP trim.
-    passive_to_nets(sch, "Device:L", "L42", "10nH 5%", 145, 245,
+    # 315 MHz branch: L45 and C45 trap the second harmonic; L43 and C46 are a low-pass.
+    # Empty places (DNP) and 0R links in all branches are kept for later trimming.
+    passive_to_nets(sch, "Device:L", "L42", "0R", 145, 245,
                     "RF_315_IN", "RF315_A", "Inductor_SMD:L_0402_1005Metric")
-    passive_to_nets(sch, "Device:L", "L43", "0R", 175, 245,
+    passive_to_nets(sch, "Device:L", "L43", "22nH 2%", 175, 245,
                     "RF315_A", "RF315_B", "Inductor_SMD:L_0402_1005Metric")
-    passive_to_nets(sch, "Device:L", "L44", "10nH 5%", 205, 245,
+    passive_to_nets(sch, "Device:L", "L44", "0R", 205, 245,
                     "RF315_B", "RF_315_OUT", "Inductor_SMD:L_0402_1005Metric")
-    passive_to_nets(sch, "Device:L", "L45", "3.6nH 5%", 145, 257,
+    passive_to_nets(sch, "Device:L", "L45", "5.6nH 2%", 145, 257,
                     "RF315_A", "RF315_TRAP", "Inductor_SMD:L_0402_1005Metric")
     passive_to_nets(sch, "Device:C", "C45", "8pF C0G", 160, 257,
                     "RF315_TRAP", "GND", "Capacitor_SMD:C_0402_1005Metric")
-    passive_to_nets(sch, "Device:C", "C46", "DNP", 205, 257,
+    passive_to_nets(sch, "Device:C", "C46", "10pF C0G", 205, 257,
                     "RF315_B", "GND", "Capacitor_SMD:C_0402_1005Metric")
 
     # 433 MHz branch.
-    passive_to_nets(sch, "Device:L", "L46", "0R", 145, 275,
+    passive_to_nets(sch, "Device:L", "L46", "3.6nH 3%", 145, 275,
                     "RF_433_IN", "RF433_A", "Inductor_SMD:L_0402_1005Metric")
-    passive_to_nets(sch, "Device:C", "C47", "10pF C0G", 145, 287,
+    passive_to_nets(sch, "Device:C", "C47", "1.2pF C0G", 145, 287,
                     "RF433_A", "GND", "Capacitor_SMD:C_0402_1005Metric")
     passive_to_nets(sch, "Device:L", "L47", "0R", 175, 275,
                     "RF433_A", "RF433_B", "Inductor_SMD:L_0402_1005Metric")
-    passive_to_nets(sch, "Device:C", "C48", "DNP", 175, 287,
+    passive_to_nets(sch, "Device:C", "C48", "8pF C0G", 175, 287,
                     "RF433_B", "GND", "Capacitor_SMD:C_0402_1005Metric")
-    passive_to_nets(sch, "Device:L", "L48", "15nH 5%", 205, 275,
+    passive_to_nets(sch, "Device:L", "L48", "22nH 2%", 205, 275,
                     "RF433_B", "RF433_C", "Inductor_SMD:L_0402_1005Metric")
-    passive_to_nets(sch, "Device:C", "C49", "6.2pF C0G", 205, 287,
+    passive_to_nets(sch, "Device:C", "C49", "8pF C0G", 205, 287,
                     "RF433_C", "GND", "Capacitor_SMD:C_0402_1005Metric")
     passive_to_nets(sch, "Device:L", "L49", "0R", 235, 275,
                     "RF433_C", "RF_433_OUT", "Inductor_SMD:L_0402_1005Metric")
@@ -568,7 +580,7 @@ def main():
                     "RF_868_915_IN", "RF868_A", "Inductor_SMD:L_0402_1005Metric")
     passive_to_nets(sch, "Device:C", "C50", "DNP", 160, 317,
                     "RF868_A", "GND", "Capacitor_SMD:C_0402_1005Metric")
-    passive_to_nets(sch, "Device:L", "L51", "10nH 5%", 205, 305,
+    passive_to_nets(sch, "Device:L", "L51", "22nH 2%", 205, 305,
                     "RF868_A", "RF868_B", "Inductor_SMD:L_0402_1005Metric")
     passive_to_nets(sch, "Device:C", "C51", "DNP", 220, 317,
                     "RF868_B", "GND", "Capacitor_SMD:C_0402_1005Metric")
@@ -577,7 +589,7 @@ def main():
     # static from the antenna; D5 clamps ESD at the connector.
     passive_to_nets(sch, "Device:C", "C52", "DNP", 310, 300,
                     "RF_COMBINED", "GND", "Capacitor_SMD:C_0402_1005Metric")
-    passive_to_nets(sch, "Device:L", "L52", "2.2nH 5%", 320, 250,
+    passive_to_nets(sch, "Device:L", "L52", "10nH 2%", 320, 250,
                     "RF_COMBINED", "RF_FEED", "Inductor_SMD:L_0402_1005Metric")
     passive_to_nets(sch, "Device:C", "C62", "100pF C0G", 335, 250,
                     "RF_FEED", "RF_SMA", "Capacitor_SMD:C_0402_1005Metric")
@@ -594,14 +606,14 @@ def main():
     )
     labels(sch, "J2", {"1": "RF_SMA", "2": "GND"})
     sch.add_text(
-        "RF VALUES START FROM M5STACK CAP CC1101 REV 0.3; C42 AND L40 ADJUSTED BY SIMULATION. NOT A TUNE CERTIFICATE.\n"
-        "Expect to retune matching parts after measurement. Owner accepts first-build RF risk.",
+        "RF TOPOLOGY FROM M5STACK CAP CC1101 REV 0.3; VALUES CHOSEN BY SIMULATION FOR THIS LAYOUT. NOT A TUNE CERTIFICATE.\n"
+        "Parts may need retuning after measurement. Owner accepts first-build RF risk.",
         (380, 365), size=1.0,
     )
 
     # Board-level note.
     sch.add_text(
-        "REV A6 PERSONAL PROTOTYPE\n"
+        "REV A7 PERSONAL PROTOTYPE\n"
         "Transmit disabled by default. Use the correct removable antenna for each band.\n"
         "Regulatory limits depend on region, modulation, power, and application.",
         (285, 18), size=1.2,

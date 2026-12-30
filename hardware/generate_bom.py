@@ -12,30 +12,30 @@ EXACT = {
     "U7": "TPS22918DBVR", "U8": "TXU0202DCUR",
     "U9": "SN74LVC2G125DCTR", "U10": "LM66100DCKR", "U11": "TPS3808G33DBVR",
     "L1": "FXL0420-4R7-M", "R78": "RC0402JR-070RL",
-    "D3": "APT1608LZGCK", "D4": "APT1608LZGCK",
+    "D3": "19-217/GHC-YR1S2/6T", "D4": "19-217/GHC-YR1S2/6T",
     "B1": "B0310J50100AHF", "D1": "USBLC6-2SC6",
     "D2": "PESD5V0S1UL,315", "Q1": "MMBT3904-7-F", "Q2": "MMBT3904-7-F",
     "J1": "TYPE-C-31-M-12", "J2": "BWSMA-KWE-Z001",
     "Y1": "ABM8-26.000MHZ-10-D-1-G-T",
     "F1": "MF-NSMF075-2", "FB1": "BLM18AG601SN1D",
     "SW1": "KMR221NGLFS", "SW2": "KMR221NGLFS",
-    "L40": "LQW15AN5N6B80D", "L41": "0402HP-6N8XJRW",
-    "L42": "0402HP-10NXJRW", "L44": "0402HP-10NXJRW",
-    "L45": "0402HP-3N6XJRW", "L48": "0402HP-15NXJRW",
-    "L51": "0402HP-10NXJRW", "L52": "0402HP-2N2XJRW",
+    "L40": "LQW15AN2N2C10D", "L41": "LQW15AN10NG00D", "L52": "LQW15AN10NG00D",
+    "L43": "LQW15AN22NG00D", "L48": "LQW15AN22NG00D", "L51": "LQW15AN22NG00D",
+    "L45": "LQW15AN5N6B80D", "L46": "LQW15AN3N6B80D",
     "R1": "RC0603FR-075K1L", "R2": "RC0603FR-075K1L",
     "R3": "RC0603FR-071KL", "R4": "RC0603FR-071ML",
     "R5": "RC0603FR-0722K1L", "R6": "RC0603FR-0747K5L", "R10": "RC0603FR-0710KL",
     "R11": "RC0603FR-071KL", "R12": "RC0603FR-07330RL",
-    "R13": "RC0603FR-07330RL", "R20": "RC0603FR-0710KL",
+    "R13": "RC0603FR-07330RL", "R14": "RC0603FR-071KL", "R20": "RC0603FR-0710KL",
     "R21": "RC0603FR-0710KL", "R30": "RC0402FR-0756KL",
     "R31": "RC0603FR-0710KL", "R32": "RC0603FR-0710KL",
     "C5": "CC1206KKX7RCBB472", "C75": "CC0603KRX7R7BB105",
-    "C44": "CC0402BRNPO9BN1R2",
-    "C45": "CC0402CRNPO9BN8R0", "C47": "CC0402JRNPO9BN100",
-    "C49": "CC0402CRNPO9BN6R2", "C70": "CC0402KRX7R9BB103",
+    "C44": "CC0402BRNPO9BN1R2", "C47": "CC0402BRNPO9BN1R2",
+    "C45": "CC0402CRNPO9BN8R0", "C48": "CC0402CRNPO9BN8R0", "C49": "CC0402CRNPO9BN8R0",
+    "C46": "CC0402JRNPO9BN100",
+    "C15": "CC0402KRX7R9BB103", "C70": "CC0402KRX7R9BB103",
     "R62": "RC0402FR-07100KL", "R74": "RC0603FR-071KL",
-    "R79": "RL0805FR-070R47L", "R80": "RC0402FR-074K7L", "R81": "RC0402FR-074K7L",
+    "R79": "RL0805FR-070R47L", "R80": "RC0402FR-074K7L", "R81": "RC0402FR-074K7L", "R82": "RC0603FR-07330RL",
     "D5": "PESD5V0F1BL,315", "J3": "PZ254V-11-10P", "J5": "SM04B-SRSS-TB(LF)(SN)",
 }
 for ref in ("C1", "C2", "C13", "C77", "C78"):
@@ -50,9 +50,9 @@ for ref in ("R33", "R34", "R35", "R36", "R72", "R73"):
     EXACT[ref] = "RC0603FR-0710KL"
 for ref in ("R71", "R76", "R77"):
     EXACT[ref] = "RC0603FR-07100KL"
-for ref in ("R60", "R61"):
+for ref in ("R60", "R61", "R83", "R84"):
     EXACT[ref] = "RC0402FR-0749R9L"
-for ref in ("L43", "L46", "L47", "L49", "L50"):
+for ref in ("L42", "L44", "L47", "L49", "L50"):
     EXACT[ref] = "RC0402JR-070RL"
 for ref in ("C4", "C6", "C7", "C10", "C12", "C14", "C21", "C22", "C23", "C24", "C25", "C26", "C30", "C60", "C61", "C71", "C72", "C73", "C74", "C76"):
     EXACT[ref] = "GRM155R71C104KA88D"
@@ -77,7 +77,7 @@ def main():
         if ref.startswith(("C", "L", "R")):
             notes = "Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
         if (ref.startswith("L") and ref != "L1") or (ref.startswith(("C", "R")) and 40 <= int(ref[1:]) <= 54):
-            notes = "RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB."
+            notes = "Radio filter value chosen by simulation. Change it only after measuring a real board."
         if ref == "J2":
             notes = "BAT Wireless standard SMA female, right angle, through-hole, 50 ohm. Barrel points off the top edge."
         if ref == "J1":
@@ -110,6 +110,10 @@ def main():
             notes = "Local 1 uF input bypass for U7."
         if ref == "C10":
             notes = "U11 supply bypass, not an ESP_EN timing capacitor."
+        if ref in ("C15", "R14"):
+            notes = "Interference filter at the ESP32 reset pin. R14 limits what U11 has to discharge."
+        if ref in ("R82", "R83", "R84"):
+            notes = "Series resistor at the driving pin; slows the edges of a long line."
         if ref in ("C40", "C41", "C62"):
             notes = "Murata C0G100pF50V +/-5% RF DC block; verify complete RF path with device models and conducted measurements."
         if ref in ("C1", "C2", "C13"):

@@ -127,7 +127,7 @@
 (symbol "CC1101" (pin_names (offset 0.5)) (in_bom yes) (on_board yes)
 (property "Reference" "U" (at 0 17.78 0) (effects (font (size 1.27 1.27))))
 (property "Value" "CC1101" (at 0 20.32 0) (effects (font (size 1.27 1.27))))
-(property "Footprint" "Package_DFN_QFN:Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm_ThermalVias" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+(property "Footprint" "Package_DFN_QFN:Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
 (property "Datasheet" "https://www.ti.com/lit/ds/symlink/cc1101.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
 (symbol "CC1101_0_1" (rectangle (start -10.16 15.24) (end 10.16 -15.24) (stroke (width 0.254) (type default)) (fill (type background))))
 (symbol "CC1101_1_1"

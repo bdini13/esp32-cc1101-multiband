@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 QUANTITY = 5
 KICAD_VERSION = '10.0.6'
 COMMISSIONING = 'docs/ordering.md'
-COMMISSIONING_BY_REVISION = {'A6': COMMISSIONING}
+COMMISSIONING_BY_REVISION = {'A7': COMMISSIONING}
 SOURCING = 'hardware/sourcing-jlcpcb.csv'
 GERBER_LAYERS = ('F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu', 'F.Paste', 'B.Paste',
                  'F.Silkscreen', 'B.Silkscreen', 'F.Mask', 'B.Mask', 'Edge.Cuts')

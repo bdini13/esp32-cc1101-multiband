@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "A6",
+  "revision": "A7",
   "scope": "Boards for the owner's personal use, bought fully assembled. Closed means the design task is done, not that a built board passed a test. order_checklist items are confirmed on the order form; hardware_validation items on the first board.",
   "items": [
     {
@@ -19,13 +19,13 @@
       "id": "D02",
       "stage": "prototype_release",
       "status": "closed",
-      "summary": "Reset is held by a voltage supervisor; RESET and BOOT buttons work through it.",
+      "summary": "Reset is held by a voltage supervisor, and R14 and C15 filter interference at the ESP32 pin. The RESET button works through the supervisor.",
       "evidence": [
         "hardware/generate_schematic.py",
         "hardware/audit_design.py",
         "docs/design.md"
       ],
-      "acceptance": "U11 releases 12 to 28 ms after the 3.3 V rail is valid."
+      "acceptance": "U11 releases 12 to 28 ms after the 3.3 V rail is valid. R14 keeps the discharge of C15 at 3.3 mA; U11 allows 5 mA."
     },
     {
       "id": "D03",
@@ -67,13 +67,13 @@
       "id": "D06",
       "stage": "prototype_release",
       "status": "closed",
-      "summary": "RF matching starts from a published reference design and is adjusted for this layout by simulation.",
+      "summary": "RF matching and filter values are chosen for this layout by simulation, on the circuit of a published reference design.",
       "evidence": [
         "simulation/rf_chain.py",
         "reports/rf-simulation.json",
         "docs/review.md"
       ],
-      "acceptance": "C42 empty and L40 5.6 nH. Simulated mismatch loss is 0.88 dB or less on all bands for 95 % of the modelled spread. Not a measurement; see H04."
+      "acceptance": "Audit compares every value with the simulated one. Simulated mismatch loss is 0.74 dB or less on all bands for 95 % of the modelled spread, and the second harmonic is held back by 25 dB or more. Not a measurement; see H04."
     },
     {
       "id": "D07",
@@ -91,12 +91,12 @@
       "id": "D08",
       "stage": "prototype_release",
       "status": "closed",
-      "summary": "No via drill touches a solder land, so no filled or capped vias are needed.",
+      "summary": "No via hole is within 0.1 mm of a solder land, so no filled or capped vias are needed. No hole is smaller than 0.3 mm.",
       "evidence": [
         "hardware/esp32-cc1101-multiband.kicad_pcb",
         "hardware/audit_design.py"
       ],
-      "acceptance": "Audit checks every land. Thermal vias under U1 to U5 are normal practice."
+      "acceptance": "Audit checks every land, the hole sizes and the hole count. Ground vias under U1 to U5 are normal practice."
     },
     {
       "id": "D09",
@@ -108,7 +108,7 @@
         "hardware/audit_design.py",
         "docs/design.md"
       ],
-      "acceptance": "Audit checks the pin order. The two share GPIO13 and GPIO22."
+      "acceptance": "Audit checks the pin order and that each printed number is that GPIO. The two share GPIO13 and GPIO22."
     },
     {
       "id": "D10",
@@ -121,7 +121,7 @@
         "hardware/jlcpcb-catalog.csv",
         "hardware/audit_design.py"
       ],
-      "acceptance": "115 of 115 fitted positions. Audit compares each number with the supplier's name for it and each angle with the assembler's drawing. Stock is checked again under M03."
+      "acceptance": "122 of 122 fitted positions. Audit compares each number with the supplier's name for it and each angle with the assembler's drawing. Stock is checked again under M03."
     },
     {
       "id": "D11",
@@ -136,6 +136,18 @@
       "acceptance": "Audit checks both areas. Simulated Wi-Fi loss beside the connector is 2 to 3.5 dB. Not a measurement; see H05."
     },
     {
+      "id": "D12",
+      "stage": "prototype_release",
+      "status": "closed",
+      "summary": "Noise: data lines keep clear of the radio and its crystal, and every chip's capacitors are wired straight to its supply pins.",
+      "evidence": [
+        "hardware/esp32-cc1101-multiband.kicad_pcb",
+        "hardware/audit_design.py",
+        "docs/review.md"
+      ],
+      "acceptance": "Audit measures the copper between each supply pin and its capacitors, 4 mm at most, and how long any data line runs within 0.6 mm of radio copper, 2 mm at most."
+    },
+    {
       "id": "F01",
       "stage": "prototype_release",
       "status": "closed",
@@ -145,7 +157,7 @@
         "firmware/bringup/README.md",
         "tests/test_firmware.py"
       ],
-      "acceptance": "Host tests pass and the firmware compiles. It cannot receive or transmit yet."
+      "acceptance": "Host tests pass, the firmware compiles, and the audit traces its radio pins to the CC1101. It cannot receive or transmit yet."
     },
     {
       "id": "M01",
@@ -165,7 +177,7 @@
       "evidence": [
         "docs/ordering.md"
       ],
-      "acceptance": "Preview orientation matches the table in the ordering guide. U3, U4, U5 and B1 fit their pads even when turned, so look for the dot. Eleven bottom parts; J2 and J3 are through-hole."
+      "acceptance": "Preview orientation matches the table in the ordering guide. U3, U4, U5 and B1 fit their pads even when turned, so look for the dot. Sixteen bottom parts; J2 and J3 are through-hole."
     },
     {
       "id": "M04",
@@ -181,7 +193,7 @@
       "id": "M03",
       "stage": "order_checklist",
       "status": "requires_supplier",
-      "summary": "Confirm live stock; B1 (balun) had none on 2026-12-29 and must be pre-ordered.",
+      "summary": "Confirm live stock; B1 (balun) had none on 2026-12-30 and must be pre-ordered.",
       "evidence": [
         "hardware/sourcing-jlcpcb.csv",
         "docs/ordering.md"

@@ -36,21 +36,21 @@ The ESP32 controls the radio over SPI and sets both band switches.
 | 4 | Both band switches, V3 |
 | 25 | Status LED, on when high |
 | 13, 22 | I²C SDA and SCL, with 4.7 kΩ pull-ups |
-| 14 | Free |
+| 5, 14, 15 | Free |
 | 34, 35 | Free, input only |
 | 0, 1, 3 | BOOT button, serial TX, serial RX |
 
-GPIO6 to 11 belong to the module's flash. GPIO2, 5, 12 and 15 are strapping pins
-and are left unconnected.
+GPIO6 to 11 belong to the module's flash. GPIO2 and 12 decide how the ESP32 starts
+and are left unconnected. GPIO5, 14 and 15 can go high or pulse for a moment at
+start-up, so do not use them for something that must stay off then, such as a relay.
 
 ## Expansion
 
 **Header J3**, 2.54 mm, pin 1 nearest the USB connector:
-3V3, 5V, GND, 13, 14, 16, 17, 22, 34, 35.
+3V3, 5V, GND, 13, 14, 15, 5, 22, 34, 35.
 
-GPIO16 and 17, marked **RF** on the board, control the antenna-side band switch.
-Use them for measuring only. The 5V pin comes straight from USB through the
-fuse, so do not feed power into it while USB is connected.
+The numbers are GPIOs. The 5V pin comes straight from USB through the fuse, so do
+not feed power into it while USB is connected.
 
 **I²C port J5** is a four-pin JST SH connector wired for Qwiic and STEMMA QT
 modules: GND, 3.3 V, SDA (GPIO13), SCL (GPIO22). It takes displays and sensors
@@ -82,14 +82,17 @@ has to suit the band in use.
 - R79, C77 and C78 stop the 5 V line from ringing when a cable is plugged in.
 - U7 starts the main supply slowly. U10 stops current flowing back into USB.
 - U8 and U9 keep the USB chip and ESP32 from powering each other.
-- U11 holds the ESP32 in reset until its supply is valid.
+- U11 holds the ESP32 in reset until its supply is valid. R14 and C15 keep
+  interference on that line from resetting it by accident.
 
 ## Radio
 
-- The matching parts start from the
-  [M5Stack Cap CC1101](https://docs.m5stack.com/en/cap/Cap_CC1101) schematic. C42
-  is left empty and L40 is 5.6 nH because this board has longer traces; see the
-  [review](review.md#radio).
+- The circuit follows the
+  [M5Stack Cap CC1101](https://docs.m5stack.com/en/cap/Cap_CC1101) schematic. The
+  filter values were chosen by simulation for this board's longer traces and for
+  weaker harmonics; see the [review](review.md#radio).
+- R82, R83 and R84 slow the edges on the serial and SPI lines, so that less of
+  their noise reaches the radio.
 - C62 blocks DC at the antenna, R62 drains static charge, and D5 clamps
   electrostatic discharge.
 - The crystal is 26 MHz with 15 pF load capacitors. It is rated from −40 to +85 °C.

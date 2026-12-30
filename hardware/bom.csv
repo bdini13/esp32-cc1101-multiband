@@ -14,6 +14,7 @@ C11,10uF,Capacitor_SMD:C_0603_1608Metric,CC0603KRX5R6BB106,no,1,5,VERIFY_STOCK_A
 C12,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 C13,22uF 25V,Capacitor_SMD:C_1206_3216Metric,CC1206MKX5R8BB226,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"22uF 25V X5R 1206, chosen for DC-bias margin."
 C14,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+C15,10nF,Capacitor_SMD:C_0402_1005Metric,CC0402KRX7R9BB103,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Interference filter at the ESP32 reset pin. R14 limits what U11 has to discharge.
 C20,10uF,Capacitor_SMD:C_0603_1608Metric,CC0603KRX5R6BB106,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 C21,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 C22,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
@@ -26,18 +27,18 @@ C31,15pF C0G,Capacitor_SMD:C_0402_1005Metric,CC0402JRNPO9BN150,no,1,5,VERIFY_STO
 C32,15pF C0G,Capacitor_SMD:C_0402_1005Metric,CC0402JRNPO9BN150,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,15 pF C0G starting value uses TI typical 2.5 pF total stray: 15/2+2.5=10 pF. Measure/trim.
 C40,100pF C0G,Capacitor_SMD:C_0402_1005Metric,GRM1555C1H101JA01D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Murata C0G100pF50V +/-5% RF DC block; verify complete RF path with device models and conducted measurements.
 C41,100pF C0G,Capacitor_SMD:C_0402_1005Metric,GRM1555C1H101JA01D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Murata C0G100pF50V +/-5% RF DC block; verify complete RF path with device models and conducted measurements.
-C42,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-C43,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-C44,1.2pF C0G,Capacitor_SMD:C_0402_1005Metric,CC0402BRNPO9BN1R2,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-C45,8pF C0G,Capacitor_SMD:C_0402_1005Metric,CC0402CRNPO9BN8R0,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-C46,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-C47,10pF C0G,Capacitor_SMD:C_0402_1005Metric,CC0402JRNPO9BN100,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-C48,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-C49,6.2pF C0G,Capacitor_SMD:C_0402_1005Metric,CC0402CRNPO9BN6R2,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-C50,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-C51,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-C52,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-C53,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+C42,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,Radio filter value chosen by simulation. Change it only after measuring a real board.
+C43,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,Radio filter value chosen by simulation. Change it only after measuring a real board.
+C44,1.2pF C0G,Capacitor_SMD:C_0402_1005Metric,CC0402BRNPO9BN1R2,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Radio filter value chosen by simulation. Change it only after measuring a real board.
+C45,8pF C0G,Capacitor_SMD:C_0402_1005Metric,CC0402CRNPO9BN8R0,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Radio filter value chosen by simulation. Change it only after measuring a real board.
+C46,10pF C0G,Capacitor_SMD:C_0402_1005Metric,CC0402JRNPO9BN100,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Radio filter value chosen by simulation. Change it only after measuring a real board.
+C47,1.2pF C0G,Capacitor_SMD:C_0402_1005Metric,CC0402BRNPO9BN1R2,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Radio filter value chosen by simulation. Change it only after measuring a real board.
+C48,8pF C0G,Capacitor_SMD:C_0402_1005Metric,CC0402CRNPO9BN8R0,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Radio filter value chosen by simulation. Change it only after measuring a real board.
+C49,8pF C0G,Capacitor_SMD:C_0402_1005Metric,CC0402CRNPO9BN8R0,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Radio filter value chosen by simulation. Change it only after measuring a real board.
+C50,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,Radio filter value chosen by simulation. Change it only after measuring a real board.
+C51,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,Radio filter value chosen by simulation. Change it only after measuring a real board.
+C52,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,Radio filter value chosen by simulation. Change it only after measuring a real board.
+C53,DNP,Capacitor_SMD:C_0402_1005Metric,,yes,0,0,DNP_DEFAULT,Radio filter value chosen by simulation. Change it only after measuring a real board.
 C60,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 C61,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 C62,100pF C0G,Capacitor_SMD:C_0402_1005Metric,GRM1555C1H101JA01D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Murata C0G100pF50V +/-5% RF DC block; verify complete RF path with device models and conducted measurements.
@@ -52,8 +53,8 @@ C77,22uF 25V,Capacitor_SMD:C_1206_3216Metric,CC1206MKX5R8BB226,no,1,5,VERIFY_STO
 C78,22uF 25V,Capacitor_SMD:C_1206_3216Metric,CC1206MKX5R8BB226,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Plug-in damper: keeps cable ringing below U5's 5.8 V limit in simulation. Do not omit.
 D1,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,USBLC6-2SC6,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
 D2,PESD5V0S1UL,Diode_SMD:D_SOD-882,"PESD5V0S1UL,315",no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Nexperia SOD-882, 5 V unidirectional clamp on the USB supply."
-D3,STATUS GREEN,LED_SMD:LED_0603_1608Metric,APT1608LZGCK,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
-D4,POWER GREEN,LED_SMD:LED_0603_1608Metric,APT1608LZGCK,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
+D3,STATUS GREEN,LED_SMD:LED_0603_1608Metric,19-217/GHC-YR1S2/6T,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
+D4,POWER GREEN,LED_SMD:LED_0603_1608Metric,19-217/GHC-YR1S2/6T,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
 D5,PESD5V0F1BL,Diode_SMD:D_SOD-882,"PESD5V0F1BL,315",no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Antenna static bleed and low-capacitance bidirectional ESD clamp at the SMA.
 F1,750mA PTC,Fuse:Fuse_1206_3216Metric,MF-NSMF075-2,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Bourns 1206, hold 0.75 A at 23 C, 6 V. NOT a USB current limiter; test fault/thermal behavior."
 FB1,600R@100MHz,Inductor_SMD:L_0603_1608Metric,BLM18AG601SN1D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Murata 0603, 600 ohm at 100 MHz, 0.5 A, DCR <=0.38 ohm."
@@ -62,19 +63,19 @@ J2,SMA FEMALE RIGHT-ANGLE 50 OHM,Connector_Coaxial:SMA_BAT_Wireless_BWSMA-KWE-Z0
 J3,EXPANSION,Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical,PZ254V-11-10P,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
 J5,I2C 3V3,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,SM04B-SRSS-TB(LF)(SN),no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
 L1,4.7uH FXL0420,Inductor_SMD:L_Changjiang_FXL0420,FXL0420-4R7-M,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Molded 4.7uH +/-20%, 105 mohm DCR, 3 A saturation."
-L40,5.6nH 2%,Inductor_SMD:L_0402_1005Metric,LQW15AN5N6B80D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-L41,6.8nH 5%,Inductor_SMD:L_0402_1005Metric,0402HP-6N8XJRW,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-L42,10nH 5%,Inductor_SMD:L_0402_1005Metric,0402HP-10NXJRW,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-L43,0R,Inductor_SMD:L_0402_1005Metric,RC0402JR-070RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-L44,10nH 5%,Inductor_SMD:L_0402_1005Metric,0402HP-10NXJRW,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-L45,3.6nH 5%,Inductor_SMD:L_0402_1005Metric,0402HP-3N6XJRW,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-L46,0R,Inductor_SMD:L_0402_1005Metric,RC0402JR-070RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-L47,0R,Inductor_SMD:L_0402_1005Metric,RC0402JR-070RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-L48,15nH 5%,Inductor_SMD:L_0402_1005Metric,0402HP-15NXJRW,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-L49,0R,Inductor_SMD:L_0402_1005Metric,RC0402JR-070RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-L50,0R,Inductor_SMD:L_0402_1005Metric,RC0402JR-070RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-L51,10nH 5%,Inductor_SMD:L_0402_1005Metric,0402HP-10NXJRW,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
-L52,2.2nH 5%,Inductor_SMD:L_0402_1005Metric,0402HP-2N2XJRW,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,RF starting value; choose RF-rated series/Q/SRF and tune on actual PCB.
+L40,2.2nH 9%,Inductor_SMD:L_0402_1005Metric,LQW15AN2N2C10D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Radio filter value chosen by simulation. Change it only after measuring a real board.
+L41,10nH 2%,Inductor_SMD:L_0402_1005Metric,LQW15AN10NG00D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Radio filter value chosen by simulation. Change it only after measuring a real board.
+L42,0R,Inductor_SMD:L_0402_1005Metric,RC0402JR-070RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Radio filter value chosen by simulation. Change it only after measuring a real board.
+L43,22nH 2%,Inductor_SMD:L_0402_1005Metric,LQW15AN22NG00D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Radio filter value chosen by simulation. Change it only after measuring a real board.
+L44,0R,Inductor_SMD:L_0402_1005Metric,RC0402JR-070RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Radio filter value chosen by simulation. Change it only after measuring a real board.
+L45,5.6nH 2%,Inductor_SMD:L_0402_1005Metric,LQW15AN5N6B80D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Radio filter value chosen by simulation. Change it only after measuring a real board.
+L46,3.6nH 3%,Inductor_SMD:L_0402_1005Metric,LQW15AN3N6B80D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Radio filter value chosen by simulation. Change it only after measuring a real board.
+L47,0R,Inductor_SMD:L_0402_1005Metric,RC0402JR-070RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Radio filter value chosen by simulation. Change it only after measuring a real board.
+L48,22nH 2%,Inductor_SMD:L_0402_1005Metric,LQW15AN22NG00D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Radio filter value chosen by simulation. Change it only after measuring a real board.
+L49,0R,Inductor_SMD:L_0402_1005Metric,RC0402JR-070RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Radio filter value chosen by simulation. Change it only after measuring a real board.
+L50,0R,Inductor_SMD:L_0402_1005Metric,RC0402JR-070RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Radio filter value chosen by simulation. Change it only after measuring a real board.
+L51,22nH 2%,Inductor_SMD:L_0402_1005Metric,LQW15AN22NG00D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Radio filter value chosen by simulation. Change it only after measuring a real board.
+L52,10nH 2%,Inductor_SMD:L_0402_1005Metric,LQW15AN10NG00D,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Radio filter value chosen by simulation. Change it only after measuring a real board.
 Q1,MMBT3904-7-F,Package_TO_SOT_SMD:SOT-23,MMBT3904-7-F,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
 Q2,MMBT3904-7-F,Package_TO_SOT_SMD:SOT-23,MMBT3904-7-F,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
 R1,5.1k 1%,Resistor_SMD:R_0603_1608Metric,RC0603FR-075K1L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
@@ -87,6 +88,7 @@ R10,10k,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_A
 R11,1k,Resistor_SMD:R_0603_1608Metric,RC0603FR-071KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R12,330R 1%,Resistor_SMD:R_0603_1608Metric,RC0603FR-07330RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R13,330R 1%,Resistor_SMD:R_0603_1608Metric,RC0603FR-07330RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R14,1k,Resistor_SMD:R_0603_1608Metric,RC0603FR-071KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Interference filter at the ESP32 reset pin. R14 limits what U11 has to discharge.
 R20,10k,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R21,10k,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R30,56k 1%,Resistor_SMD:R_0402_1005Metric,RC0402FR-0756KL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
@@ -109,6 +111,9 @@ R78,0R,Resistor_SMD:R_0402_1005Metric,RC0402JR-070RL,no,1,5,VERIFY_STOCK_AND_ASS
 R79,0.47R 1%,Resistor_SMD:R_0805_2012Metric,RL0805FR-070R47L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Plug-in damper: keeps cable ringing below U5's 5.8 V limit in simulation. Do not omit.
 R80,4.7k,Resistor_SMD:R_0402_1005Metric,RC0402FR-074K7L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
 R81,4.7k,Resistor_SMD:R_0402_1005Metric,RC0402FR-074K7L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"Verify selected tolerance, voltage/current rating and applicable DC-bias derating."
+R82,330R 1%,Resistor_SMD:R_0603_1608Metric,RC0603FR-07330RL,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Series resistor at the driving pin; slows the edges of a long line.
+R83,49.9R 1%,Resistor_SMD:R_0402_1005Metric,RC0402FR-0749R9L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Series resistor at the driving pin; slows the edges of a long line.
+R84,49.9R 1%,Resistor_SMD:R_0402_1005Metric,RC0402FR-0749R9L,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,Series resistor at the driving pin; slows the edges of a long line.
 SW1,RESET,Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2,KMR221NGLFS,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"C&K KMR221NG LFS, silver contact rated from 1 mA; the 1k pullups R11 and R74 give 3.3 mA. NG = no ground terminal; do not fit KMR221G."
 SW2,BOOT,Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2,KMR221NGLFS,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,"C&K KMR221NG LFS, silver contact rated from 1 mA; the 1k pullups R11 and R74 give 3.3 mA. NG = no ground terminal; do not fit KMR221G."
 TP1,GND,TestPoint:TestPoint_Pad_D1.0mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,
@@ -124,7 +129,7 @@ TP10,RF_SW0,TestPoint:TestPoint_Pad_D1.0mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,
 TP11,RF_SW1,TestPoint:TestPoint_Pad_D1.0mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,
 TP12,UART_TX_ESP,TestPoint:TestPoint_Pad_D1.0mm,,no,0,0,PCB_FEATURE_NO_PURCHASE,
 U1,ESP32-WROOM-32E-N8,ESP32_CC1101_RF:ESP32-WROOM-32E_NarrowBoard,ESP32-WROOM-32E-N8,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
-U2,CC1101RGPR,Package_DFN_QFN:Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm_ThermalVias,CC1101RGPR,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
+U2,CC1101RGPR,Package_DFN_QFN:Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm,CC1101RGPR,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,
 U3,PE42442A-Z,ESP32_CC1101_RF:pSemi_PE42442_QFN24,PE42442A-Z,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,30 MHz to 6 GHz switch; its rating does not validate the complete RF chain.
 U4,PE42442A-Z,ESP32_CC1101_RF:pSemi_PE42442_QFN24,PE42442A-Z,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,30 MHz to 6 GHz switch; its rating does not validate the complete RF chain.
 U5,CP2102N-A02-GQFN24,Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm,CP2102N-A02-GQFN24,no,1,5,VERIFY_STOCK_AND_ASSEMBLY,

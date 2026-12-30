@@ -16,17 +16,33 @@ import xml.etree.ElementTree as ET
 import pcbnew
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / 'tools'))
+sys.path[:0] = [str(HERE), str(HERE.parent / 'tools'), str(HERE.parent / 'simulation')]
 from export_manufacturing import jlc_rotation  # The function that writes the order file.
+from rf_chain import FITTED  # The filter values that were simulated.
+from route_metrics import Network
 
 TWO_EQUAL_ENDS = {'R', 'C', 'L', 'F', 'FB'}
-HEADER_LABELS = ('3V3', '5V', 'GND', '13', '14', 'RF16', 'RF17', '22', '34', '35')
+HEADER_LABELS = ('3V3', '5V', 'GND', '13', '14', '15', '5', '22', '34', '35')
 SMA_BASE = 3.0  # Half the side of J2's metal base, which sits flat on the board.
 ADJUSTED = {'J1', 'J3'}  # Edited copies of KiCad's footprints; the rest must match a library.
 # ESP32-WROOM-32E data sheet, pin definitions: module pad -> GPIO.
-SWITCH_GPIOS = {'26': 4, '8': 32, '9': 33, '27': 16, '28': 17}
+MODULE_GPIOS = {'6': 34, '7': 35, '8': 32, '9': 33, '10': 25, '11': 26, '12': 27, '13': 14, '14': 12, '16': 13,
+                '23': 15, '24': 2, '25': 0, '26': 4, '27': 16, '28': 17, '29': 5, '30': 18, '31': 19, '33': 21,
+                '34': 3, '35': 1, '36': 22, '37': 23}
+# CC1101 data sheet, pinout table: name of the pin number in the firmware -> pad it must reach.
+RADIO_PADS = {'kSclk': '1', 'kMiso': '2', 'kMosi': '20', 'kChipSelect': '7', 'kGdo0': '6', 'kGdo2': '3'}
+SERIES_RESISTORS = ('R82', 'R83', 'R84')
 # PE42442 data sheet, tables 5 and 7, V3 low: (V1, V2) -> pad of the port that is on.
 SWITCH_PORTS = {(1, 0): '14', (0, 1): '11', (1, 1): '8', (0, 0): '5'}
+# Supply pin -> its bypass capacitors.
+BYPASS = {'U1.2': ('C11', 'C12'), 'U2.4': ('C21',), 'U2.5': ('C30',), 'U2.9': ('C22',), 'U2.11': ('C23',),
+          'U2.14': ('C24',), 'U2.15': ('C25',), 'U2.18': ('C26',), 'U3.16': ('C60',), 'U4.16': ('C61',),
+          'U5.5': ('C4',), 'U5.6': ('C6', 'C3'), 'U5.7': ('C7', 'C9'), 'U6.3': ('C76', 'C1'), 'U7.1': ('C75',),
+          'U8.3': ('C74',), 'U8.7': ('C71',), 'U9.8': ('C72',), 'U10.1': ('C73',), 'U11.6': ('C10',)}
+DATA_LINE = re.compile('/(SPI_|UART_|USB_D|EXP_|CC1101_(CSN|GDO)|BUCK_)')
+THERMAL_PADS = {('U2', '21'), ('U3', '25'), ('U4', '25'), ('U5', '25')}
+# JLCPCB adds a fee for holes under 0.3 mm and for more than 150,000 holes per square metre.
+MIN_HOLE, MAX_HOLES = 0.3, int(0.028 * 0.090 * 150_000)
 
 
 def csv_rows(path):
@@ -115,7 +131,7 @@ def band_errors(guide, nets):
     if [row[0].split()[0] for row in table] != ['Path', 'All', '315', '433', '868/915']:
         return ['Band table in docs/design.md is missing or has other rows']
     columns = [[int(pin) for pin in re.findall(r'[0-9]+', cell)] for cell in table[0][1:]]
-    gpio = {nets.get(('U1', pad)): number for pad, number in SWITCH_GPIOS.items()}
+    gpio = {nets.get(('U1', pad)): number for pad, number in MODULE_GPIOS.items()}
     errors = []
     for path, *cells in table[1:]:
         level = {pin: int(value) for pins, cell in zip(columns, cells)
@@ -128,6 +144,109 @@ def band_errors(guide, nets):
                     wanted and wanted not in nets.get((switch, port), '')):
                 errors.append(f'Band table row "{path}" does not select that path in {switch}')
     return errors
+
+
+def firmware_errors(source, nets):
+    """Radio pin numbers in the firmware, traced through the wiring to the CC1101."""
+    pads = {number: pad for pad, number in MODULE_GPIOS.items()}
+    beyond = {nets[ref, '1']: nets[ref, '2'] for ref in SERIES_RESISTORS}
+    errors = []
+    for name, target in RADIO_PADS.items():
+        number = re.search(rf'\b{name} = ([0-9]+)', source)
+        net = nets.get(('U1', pads.get(int(number[1]) if number else None)))
+        if net is None or beyond.get(net, net) != nets['U2', target]:
+            errors.append(f'Firmware pin {name} does not reach CC1101 pin {target}')
+    return errors
+
+
+def bypass_errors(board, reach=4., ground=1.6):
+    """Capacitors wired the long way round.
+
+    ERC, DRC and a straight-line distance all accept a capacitor that sits beside
+    its pin but is joined to it at the far end of the board.
+    """
+    pads = {f'{f.GetReference()}.{p.GetNumber()}': p for f in board.GetFootprints() for p in f.Pads()}
+    vias = [mm(v.GetPosition()) for v in board.GetTracks()
+            if v.Type() == pcbnew.PCB_VIA_T and v.GetNetname() == '/GND']
+    errors, copper = [], {}
+    for pin, capacitors in BYPASS.items():
+        net = pads[pin].GetNetname()
+        copper.setdefault(net, Network(board, net))
+        for ref in capacitors:
+            try:
+                length = sum(part.get('length_mm', 0) for part in copper[net].path(pin, ref + '.1')[1])
+            except RuntimeError:
+                length = math.inf
+            if length > reach:
+                errors.append(f'{pin} reaches {ref} through {length:.0f} mm of copper')
+            if min(math.dist(mm(pads[ref + '.2'].GetPosition()), via) for via in vias) > ground:
+                errors.append(f'{ref} has no ground via beside it')
+    return errors
+
+
+def noise_errors(board, classes, gap=.6, length=2.):
+    """Data lines that run beside radio or crystal copper on the same layer.
+
+    DRC accepts 0.15 to 0.2 mm, which prevents a short circuit but not interference.
+    Close to the CC1101 its own pin spacing leaves less, so a short stretch is allowed.
+    """
+    quiet = {net for net, name in classes.items() if name in ('RF_LOCAL', 'ANALOG_LOCAL')}
+    lines = [t for t in board.GetTracks() if DATA_LINE.match(t.GetNetname())]
+    errors = []
+    for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+        copper = {}
+        for item in [*board.GetTracks(), *board.GetPads()]:
+            if item.GetNetname() in quiet and item.IsOnLayer(layer):
+                copper.setdefault(item.GetNetname(), []).append(item)
+        for name, items in copper.items():
+            near = {}
+            for line in lines:
+                if not line.IsOnLayer(layer):
+                    continue
+                via = line.Type() == pcbnew.PCB_VIA_T
+                half = (line.GetWidth(layer) if via else line.GetWidth()) // 2
+                zone = pcbnew.SHAPE_POLY_SET()
+                box = line.GetBoundingBox()
+                box.Inflate(pcbnew.FromMM(gap))
+                for item in items:
+                    if item.GetBoundingBox().Intersects(box):
+                        item.TransformShapeToPolygon(zone, layer, pcbnew.FromMM(gap) + half, 5000, pcbnew.ERROR_OUTSIDE)
+                if not zone.OutlineCount():
+                    continue
+                start, end = line.GetStart(), line.GetEnd()
+                steps = max(1, round(pcbnew.ToMM((end - start).EuclideanNorm()) / .05))
+                inside = sum(zone.Contains(pcbnew.VECTOR2I(start.x + (end.x - start.x) * k // steps,
+                                                           start.y + (end.y - start.y) * k // steps))
+                             for k in range(steps + 1))
+                near[line.GetNetname()] = near.get(line.GetNetname(), 0) + inside * .05
+            errors += [f'{net} runs {run:.1f} mm within {gap} mm of {name}' for net, run in near.items() if run > length]
+    return errors
+
+
+def hole_errors(board, gap=.1):
+    """Small or too many holes cost extra; a hole beside a solder land can draw the solder away."""
+    vias = [t for t in board.GetTracks() if t.Type() == pcbnew.PCB_VIA_T]
+    holes = [v.GetDrillValue() for v in vias]
+    holes += [min(p.GetDrillSize()) for p in board.GetPads() if p.GetDrillSize().x]
+    errors = [] if pcbnew.ToMM(min(holes)) >= MIN_HOLE else [f'A hole is smaller than {MIN_HOLE} mm']
+    if len(holes) > MAX_HOLES:
+        errors.append(f'{len(holes)} holes, more than {MAX_HOLES}')
+    for pad in board.GetPads():
+        name = pad.GetParentFootprint().GetReference(), pad.GetNumber()
+        if pad.GetDrillSize().x or name in THERMAL_PADS:
+            continue
+        for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+            if pad.IsOnLayer(layer):
+                shape = pad.GetEffectiveShape(layer)
+                errors += [f'A via hole is within {gap} mm of the solder land of {".".join(name)}' for v in vias
+                           if shape.Collide(v.GetPosition(), v.GetDrillValue() // 2 + pcbnew.FromMM(gap))]
+    return errors
+
+
+def simulated_value(text):
+    """'22nH 2%' -> 22.0. An empty place (DNP) and a 0 ohm link are 0, as in the simulation."""
+    value = re.match('([0-9.]+)(nH|pF) ', text)
+    return float(value[1]) if value else {'DNP': 0, '0R': 0}.get(text)
 
 
 def header_label_errors(board):
@@ -192,8 +311,8 @@ def main():
     parser.add_argument('--output',type=Path,help='Optional JSON report')
     args=parser.parse_args()
     metadata = json.loads(args.metadata.read_text())
-    if metadata.get('schema_version') != 1 or metadata.get('revision') != 'A6':
-        raise ValueError('These checks describe revision A6; update them with the design')
+    if metadata.get('schema_version') != 1 or metadata.get('revision') != 'A7':
+        raise ValueError('These checks describe revision A7; update them with the design')
     board_path = args.board or args.metadata.parent / metadata['board']
     if not board_path.is_file():
         raise ValueError('Board file is missing: ' + str(board_path))
@@ -271,6 +390,9 @@ def main():
           "Buck uses manufacturer TSOT26 land pattern")
     for ref, pins in {
         'U7': {1:'VBUS_PROTECTED',2:'GND',3:'MAIN_POWER_EN',4:'POWER_SLEW',5:'MAIN_5V_SLEW',6:'MAIN_5V_SLEW'},
+        'U1': {1:'GND',2:'+3V3',3:'ESP_EN_PIN',15:'GND',25:'ESP_IO0',34:'UART_RX_ESP',35:'UART_TX_PIN',38:'GND',39:'GND'},
+        'R14': {1:'ESP_EN',2:'ESP_EN_PIN'}, 'C15': {1:'ESP_EN_PIN',2:'GND'},
+        'R82': {1:'UART_TX_PIN',2:'UART_TX_ESP'}, 'R83': {1:'SPI_SCLK_PIN',2:'SPI_SCLK'}, 'R84': {1:'SPI_MOSI_PIN',2:'SPI_MOSI'},
         'U8': {1:'UART_TX_ESP',2:'GND',3:'+3V3_USB',4:'UART_RX_USB',5:'UART_TX_USB',6:'ESP_EN',7:'+3V3',8:'UART_RX_ESP'},
         'U9': {1:'GND',2:'AUTO_DTR_N',3:'AUTO_RTS_MAIN_N',4:'GND',5:'AUTO_RTS_N',6:'AUTO_DTR_MAIN_N',7:'GND',8:'+3V3'},
         'U10': {1:'MAIN_5V_SLEW',2:'GND',3:'VBUS_SWITCHED',4:'GND',5:'GND',6:'VBUS_SWITCHED'},
@@ -292,7 +414,7 @@ def main():
         'R62': {1:'RF_SMA',2:'GND'}, 'D5': {1:'RF_SMA',2:'GND'},
         'R80': {1:'EXP_GPIO13',2:'+3V3'}, 'R81': {1:'EXP_GPIO22',2:'+3V3'},
         'J3': {1:'+3V3',2:'VBUS_PROTECTED',3:'GND',4:'EXP_GPIO13',5:'EXP_GPIO14',
-               6:'RF_OUT0',7:'RF_OUT1',8:'EXP_GPIO22',9:'EXP_GPIO34',10:'EXP_GPIO35'},
+               6:'EXP_GPIO15',7:'EXP_GPIO5',8:'EXP_GPIO22',9:'EXP_GPIO34',10:'EXP_GPIO35'},
         'J5': {1:'GND',2:'+3V3',3:'EXP_GPIO13',4:'EXP_GPIO22','MP':'GND'},
         'L1': {1:'BUCK_SW',2:'+3V3'}, 'C14': {1:'BUCK_BST',2:'BUCK_SW'},
         'C70': {1:'POWER_SLEW',2:'GND'},
@@ -316,17 +438,28 @@ def main():
           {node for node,name in nets.items() if name == ct_net} == {('U11','4')},
           'U11 CT is explicitly unconnected for 12..28ms delay')
     check(not any(ref.startswith('C') and name == '/ESP_EN' for (ref,pin),name in nets.items()),
-          'No capacitor on ESP_EN; supervisor is not asked to discharge old C10')
+          'No capacitor directly on ESP_EN: C15 sits behind R14, which keeps its discharge within the 5 mA of U11')
+    faults = firmware_errors((HERE.parent / 'firmware/bringup/src/main.cpp').read_text(), nets)
+    check(not faults, '; '.join(faults) or 'Every radio pin number in the firmware reaches the right CC1101 pin')
+    for number, name in enumerate(HEADER_LABELS, 1):
+        if name.isdigit():
+            check(nets.get(('J3', str(number))) in {nets.get(('U1', p)) for p, gpio in MODULE_GPIOS.items() if gpio == int(name)},
+                  f'J3 pin {number} is GPIO{name} of the ESP32')
     for ref, expected in {
         'U8':'TXU0202DCUR', 'U9':'SN74LVC2G125DCTR',
         'U10':'LM66100DCKR', 'U11':'TPS3808G33DBVR',
         'Q1':'MMBT3904-7-F', 'Q2':'MMBT3904-7-F',
         'C10':'100nF', 'C72':'100nF', 'C73':'100nF', 'C74':'100nF', 'C75':'1uF',
         'R72':'10k', 'R73':'10k', 'R11':'1k', 'R74':'1k', 'R76':'100k', 'R77':'100k',
-        'C62':'100pF C0G', 'C42':'DNP', 'L40':'5.6nH 2%', 'R62':'100k',
-        'R79':'0.47R 1%', 'R80':'4.7k', 'R81':'4.7k', 'D5':'PESD5V0F1BL',
+        'R14':'1k', 'C15':'10nF', 'R82':'330R 1%', 'R83':'49.9R 1%', 'R84':'49.9R 1%',
+        'C40':'100pF C0G', 'C41':'100pF C0G', 'C62':'100pF C0G', 'R62':'100k', 'R79':'0.47R 1%', 'R80':'4.7k', 'R81':'4.7k', 'D5':'PESD5V0F1BL',
     }.items():
         value_is(ref, expected)
+    check({ref for ref in comps if re.fullmatch('[CL][45][0-9]', ref)} == {'C40', 'C41', *FITTED},
+          'The radio simulation covers every matching and filter part')
+    wrong = [ref for ref, value in FITTED.items() if simulated_value(comps[ref].findtext('value')) != value]
+    check(not wrong, 'Not the simulated value: ' + ', '.join(wrong) if wrong else
+          'Every matching and filter part has the value that was simulated')
     for ref in ('C1','C2','C13','C77','C78'):
         check(comps[ref].findtext('value') == '22uF 25V' and
               comps[ref].findtext('footprint') == 'Capacitor_SMD:C_1206_3216Metric',
@@ -354,7 +487,7 @@ def main():
         net_is(ref, 1, "+3V3_RF")
         net_is(ref, 2, "GND")
 
-    # Component-to-pin distances are placement checks, not routed lengths.
+    # Component-to-pin distances are placement checks; bypass_errors measures the copper.
     for ic, pin, cap, limit in (
         ("U1", 2, "C11", 3.0), ("U1", 2, "C12", 3.0),
         ("U2", 4, "C21", 3.5), ("U2", 9, "C22", 3.5),
@@ -423,27 +556,23 @@ def main():
     # DRC and net parity both pass with a badly grounded RF switch or an
     # open via in a solder land, so check the geometry explicitly.
     vias = [t for t in board.GetTracks() if t.Type() == pcbnew.PCB_VIA_T]
-    for ref in ('U3', 'U4'):
-        ep = pad(ref, 25)
+    for ref, pin, wanted in (('U2', 21, 5), ('U3', 25, 9), ('U4', 25, 9)):
+        ep = pad(ref, pin)
         count = sum(v.GetNetname() == '/GND' and ep.HitTest(v.GetPosition()) for v in vias)
-        check(count >= 9, f'{ref} exposed pad has at least nine direct ground vias')
-    in_land = []
-    for ref, fp in footprints.items():
-        for land in fp.Pads():
-            if land.GetDrillSize().x or (ref, land.GetNumber()) in {('U3','25'),('U4','25'),('U5','25')}:
-                continue
-            for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
-                if land.IsOnLayer(layer):
-                    shape = land.GetEffectiveShape(layer)
-                    in_land += [f'{ref}.{land.GetNumber()}' for v in vias
-                                if shape.Collide(v.GetPosition(), v.GetDrillValue() // 2)]
-    check(not in_land, 'No via drill touches a component solder land (exposed pads excepted)')
-    measurements['via_drills_in_solder_lands'] = in_land
+        check(count >= wanted, f'{ref} exposed pad has at least {wanted} direct ground vias')
+    faults = hole_errors(board)
+    check(not faults, '; '.join(faults) or 'Holes: none under 0.3 mm, no more than 378, and none within 0.1 mm of '
+          'a solder land (exposed pads excepted)')
+    faults = bypass_errors(board)
+    check(not faults, '; '.join(faults) or 'Every supply pin reaches its capacitors through 4 mm of copper or less, '
+          'with a ground via beside each')
     # In1 is the unbroken ground reference; RF, crystal and USB stay on top.
     settings = json.loads(board_path.with_suffix('.kicad_pro').read_text())
     classes = {e['pattern']: e['netclass'] for e in settings['net_settings']['netclass_patterns']}
     tracks = [t for t in board.GetTracks() if t.Type() != pcbnew.PCB_VIA_T]
     check(not any(t.GetLayer() == pcbnew.In1_Cu for t in tracks), 'No signal tracks on the In1 ground plane')
+    faults = noise_errors(board, classes)
+    check(not faults, '; '.join(faults) or 'No data line runs more than 2 mm within 0.6 mm of radio or crystal copper')
     top_only = {'RF_LOCAL', 'ANALOG_LOCAL', 'USB'}
     # Two short bottom hops: one joins the two D- contacts of the USB-C connector,
     # one brings the antenna line out from under the SMA (see antenna_errors).
@@ -495,6 +624,7 @@ def main():
         'C62':'Capacitor_SMD:C_0402_1005Metric',
         'J2':'Connector_Coaxial:SMA_BAT_Wireless_BWSMA-KWE-Z001',
         'U1':'ESP32_CC1101_RF:ESP32-WROOM-32E_NarrowBoard',
+        'U2':'Package_DFN_QFN:Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm',
     }
     for ref, expected in expected_footprints.items():
         check(comps[ref].findtext('footprint') == expected,
@@ -555,7 +685,11 @@ def main():
         'C73':'GRM155R71C104KA88D', 'C74':'GRM155R71C104KA88D', 'C75':'CC0603KRX7R7BB105',
         'C76':'GRM155R71C104KA88D', 'R78':'RC0402JR-070RL',
         'C77':'CC1206MKX5R8BB226', 'C78':'CC1206MKX5R8BB226', 'R79':'RL0805FR-070R47L', 'L1':'FXL0420-4R7-M',
-        'L40':'LQW15AN5N6B80D', 'R62':'RC0402FR-07100KL', 'D5':'PESD5V0F1BL,315',
+        'L40':'LQW15AN2N2C10D', 'L41':'LQW15AN10NG00D', 'L52':'LQW15AN10NG00D', 'L45':'LQW15AN5N6B80D',
+        'L46':'LQW15AN3N6B80D', 'L43':'LQW15AN22NG00D', 'L48':'LQW15AN22NG00D', 'L51':'LQW15AN22NG00D',
+        'R14':'RC0603FR-071KL', 'C15':'CC0402KRX7R9BB103', 'R82':'RC0603FR-07330RL',
+        'R83':'RC0402FR-0749R9L', 'R84':'RC0402FR-0749R9L',
+        'D3':'19-217/GHC-YR1S2/6T', 'D4':'19-217/GHC-YR1S2/6T', 'R62':'RC0402FR-07100KL', 'D5':'PESD5V0F1BL,315',
         'R80':'RC0402FR-074K7L', 'R81':'RC0402FR-074K7L',
         'J2':'BWSMA-KWE-Z001', 'J3':'PZ254V-11-10P', 'J5':'SM04B-SRSS-TB(LF)(SN)', 'F1':'MF-NSMF075-2',
         'R36':'RC0603FR-0710KL', 'R72':'RC0603FR-0710KL', 'R73':'RC0603FR-0710KL',

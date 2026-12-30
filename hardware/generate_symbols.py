@@ -74,7 +74,7 @@ def main():
         symbol('ABM8', [(1, 'XTAL1', 'passive'), (2, 'GND', 'passive'),
                        (3, 'XTAL2', 'passive'), (4, 'GND', 'passive')],
                'ESP32_CC1101_RF:Abracon_ABM8_4Pin_3.2x2.5mm', 'https://abracon.com/Resonators/abm8.pdf'),
-        symbol('CC1101', cc, 'Package_DFN_QFN:Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm_ThermalVias', 'https://www.ti.com/lit/ds/symlink/cc1101.pdf'),
+        symbol('CC1101', cc, 'Package_DFN_QFN:Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm', 'https://www.ti.com/lit/ds/symlink/cc1101.pdf'),
         symbol('B0310J50100AHF', bal, 'ESP32_CC1101_RF:TTM_B0310J50100AHF', 'https://cdn.ttm.com/repository/products/wireless-xinger/balun-transformers/B0310J50100AHF/B0310J50100AHF.pdf'),
     ]
     target = HERE / 'lib' / 'ESP32_CC1101.kicad_sym'

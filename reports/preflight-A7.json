@@ -1,28 +1,28 @@
 {
   "report_type": "prototype_preflight",
   "schema_version": 2,
-  "generated_utc": "2026-12-30T13:39:49.683807+00:00",
-  "revision": "A6",
+  "generated_utc": "2026-12-30T20:39:00.731535+00:00",
+  "revision": "A7",
   "board": "hardware/esp32-cc1101-multiband.kicad_pcb",
   "schematic": "hardware/esp32-cc1101-multiband.kicad_sch",
   "kicad_version": "10.0.6",
   "status": "REQUIRES_OWNER_ORDER_APPROVAL",
   "scope": "Design-file checks for a personal prototype. An order is not a validated product; nothing here is a bench or RF result. Order-form checks and first-board tests stay listed as open.",
   "schematic_parity": "Fresh CLI XML compared to candidate references, values, footprints and numbered pad nets.",
-  "design_fingerprint": "03abe7d3a89914be09d23070edbecbabbb62b602c68950fadc06673f15403eb3",
+  "design_fingerprint": "6ceac0a4a167d71cb40b06a15892c70019c6a61b1d86a019af8a20430e039308",
   "fingerprint_schema": 1,
   "review_requirements_sha256": "fce85a3ff969fa504f44bcdb10e006b68d1f972fd353666e9c772cf8732d8558",
-  "review_records_sha256": "b326377df32e0683de2d0f56fa61800535874019f9bb6e4666383f00313a92c7",
+  "review_records_sha256": "85e112d92be068b5855c0b4511972862a6f53ee63ed5b3cce35369677228a425",
   "input_sha256": {
-    "README.md": "7d406276c28b565f27234bfdd5357c5e69801c92fe6d058b1e4c2d82b396691d",
-    "docs/design.md": "1df35f2fcc4a97b82091878cccfb50e2d9dbe7a470344de02e21b9a595252ac2",
-    "docs/development.md": "dcdb28ee6a31d76ba2a8ddcd29ec58adfb31b95681f2a03495ae0c7e9997ef82",
-    "docs/images/bottom.jpg": "c6b62bf6b039e59e145e7ed75c0723e3c926b697b765f53b1b888ab801096e8d",
-    "docs/images/hero.jpg": "212fcd14f9f17e0d6b9a6c440806316b437fa7b4552add5fb075655cda64a0f6",
-    "docs/images/overview.png": "e0fa36335b18d54e079789de2178e7818caf3e536ce7c486ceee1070ae358bc1",
-    "docs/ordering.md": "b370e39c92a53449ec564a9fccb23f812d15d817d2b8cb1dde7d1490dff6783d",
-    "docs/review.md": "45db552ce0f34fdfd6cbb7788d8b7c9a5898bb3c484b21e5b83c1ad5896920c8",
-    "docs/schematic.pdf": "f771df85fa35d303b80d56f9c9f66b26b88167f4bb4857fa117181ce31277f0c",
+    "README.md": "ba70c4d52f7e16a1c37cea0d4d141a1a2d8e984fa4b5335d000c005cc0df0c6b",
+    "docs/design.md": "f7af146ad5b9d38ff2d633176357f0880518273865017d115a497ed19633f662",
+    "docs/development.md": "9854bfb3924c908ebb2b0f9f48083c22ee33899061bf47960b2ff2e4d2eaaa10",
+    "docs/images/bottom.jpg": "45dd77aa2e3a1f12c96717d3546383c0767693b77aa9afbcdfb1899cfc660e73",
+    "docs/images/hero.jpg": "a8577f05185e6bce4fd065c80767991ebcb282a8e24dca106564127cd4b1f789",
+    "docs/images/overview.png": "174229e2fe07e1a4a039dc74f2bfbc671fb3d714a45d1a47d83323a45de8d441",
+    "docs/ordering.md": "6d32b72a7305d1c5f2aed5d31cffab8175c7fe7f29df60c2a5b4e85eb58687c1",
+    "docs/review.md": "14ce063f8ab06fcf3a4871069ac82d27d15e43e5624eedbad3e395beea139c88",
+    "docs/schematic.pdf": "c592da05e2e38e7d6b657ef33d879eaaac36f46fd1f80d36d8e14a4748e7cb53",
     "firmware/bringup/README.md": "6e2e4406bc4fc28762dc19e8f64b47a5be80fb541ac79331022f35cdd732f8d2",
     "firmware/bringup/include/radio_diagnostics.h": "b1a7831f06d4790510b479efc87a7a0d96c8881ae796d556b2d44c7793b17913",
     "firmware/bringup/include/rf_boot.h": "a3388d3f0d01425d239f35ddcd8dedd2f361ee728e0ca67d895d6d7464fb3d0b",
@@ -32,39 +32,39 @@
     "firmware/bringup/tests/diagnostics_test.cpp": "8fca43b1fe6499325183f279b426c879a657aef3a301edfc49a21b6956e2ec62",
     "firmware/bringup/tests/rf_boot_test.cpp": "0723e2f9e54b8c0d22595095be92decc8e994c72ca7340547a23164a919b4790",
     "hardware/audit_connectivity.py": "e284f07cf94b0321805def45848f83da3961011ca82be75599d100cb3f053a15",
-    "hardware/audit_design.py": "73aa2be0eadf4802d7b38fb0f0d90ccc3b3499c77730cff1c1baa278384ebce5",
-    "hardware/bom.csv": "98ebfe12cd8ef47375579daf0049e6c98d22d8f03ccd98c82dd872bd8a6b222f",
-    "hardware/design-revision.json": "88c2ecda4e99aa5ab35b878df6935b7bbe12bba1fe378ab03ea8b93314fa4b0c",
-    "hardware/engineering-items.json": "65d6bffe1c9bfcfa07c077a07a750d80e7500743ac9d8b4b4163bcf8a6103b04",
-    "hardware/esp32-cc1101-multiband.kicad_pcb": "68b5937a27eb006695271d979305cd4b7a9c1e75098cc4dfadbed6461a5093c0",
-    "hardware/esp32-cc1101-multiband.kicad_pro": "dc612997552cdd75e94c7ee154fa10520809bf64b7b01e1b28e03774a0561450",
-    "hardware/esp32-cc1101-multiband.kicad_sch": "4067f8e22b9f42610f44e570610f0c5df49f3b4e25099acc238aa9aeb7d79fc0",
-    "hardware/esp32-cc1101-multiband.xml": "0d48717fc29d26cdd8cb0a90cc1b9e4639013dd6b57ab9c2462c3e95f71a8396",
+    "hardware/audit_design.py": "bc791423d55edd81ae1e0355328d44488388398a18b97929ca0927e8bc8df878",
+    "hardware/bom.csv": "7e78d0c80bba0957a7959629748b0925b72c47fc69e6f87c8a0f75bffda5d6b6",
+    "hardware/design-revision.json": "5a868871031635121624023eb27de0cf4032455aed18aebb77c1db78cc1de190",
+    "hardware/engineering-items.json": "6544eaf2fd83726c1b8ce2b6587503c85f1dd7a8b7e7ea7e4efcf8c73ea7bab2",
+    "hardware/esp32-cc1101-multiband.kicad_pcb": "d57f1ef213dc4e11d12493da018e019c6d380d706bb97c04ea2e706b15c748ef",
+    "hardware/esp32-cc1101-multiband.kicad_pro": "bb3cda61f1a5084663f44e95a77402a3fdcb8b646c007e92235b5a0c14f9d555",
+    "hardware/esp32-cc1101-multiband.kicad_sch": "ea89bc8e7c5f79fb37173162f0591579c4a18b50a74735b711aa5931daa03d93",
+    "hardware/esp32-cc1101-multiband.xml": "4b58700dff0991d53588617b7d609022bf3564eb8f13bc27b9687161b44ad34d",
     "hardware/fp-lib-table": "61a0a06cc1768a363cac99c2bb00e257ecfa999a6fdfd6fa514d69a325798a8a",
-    "hardware/generate_bom.py": "3794592454dc9ed894fdc52d4f98889c54cd5f467f7c51f73b2d82cb05cd71a8",
-    "hardware/generate_schematic.py": "81ae825aff23a0f9a3e496ce9ee8fe725b7942488430b5538522143ef3e92238",
-    "hardware/generate_symbols.py": "9a1dd7b7aff55b06007729ca71ee961f3ed073d9cb3d5c36a390c8356b23db1e",
-    "hardware/jlcpcb-catalog.csv": "760c051d5d49e5f22efedf19d57900f7051e1d719ba5afbc83ab7fd7c5f1de25",
-    "hardware/lib/ESP32_CC1101.kicad_sym": "fbf2f75b047da47e095e61b343ce745e6c795720630bdef482e9c09391ade5c6",
-    "hardware/lib/README.md": "d34e2fc3a80d9634754068b56bcf4da2f403d7c3619c1e1d2d4e9dc024ff5c6a",
+    "hardware/generate_bom.py": "7b5afa2657ec28b7cb7487f3ae153e17d7dc46ed38998b79f602175c6ac0e9d2",
+    "hardware/generate_schematic.py": "e118ed94b6c9392893744a8d082d330fe686ac67fafd1d73e9012b0d86f37aa1",
+    "hardware/generate_symbols.py": "0be536ab5ad478e7eefdeadbdb82da1e0834cc73c570917440889715725ff04e",
+    "hardware/jlcpcb-catalog.csv": "862b25966a9c5e71e2b75d0b55069166a4d2616aef8aab4ddf8ac2e443b49a08",
+    "hardware/lib/ESP32_CC1101.kicad_sym": "8de4d3fd54b054794fb24cb5f77543e192b73ef6ab7ef3fe5e2048a817fa66f4",
+    "hardware/lib/README.md": "726d5b80022dbb83e07235318ffd80619a684c97a1b42636e9c4e63cfac43cf0",
     "hardware/lib/esp32_cc1101.3dshapes/BWSMA-KWE-Z001.wrl": "82380792d16db907fe1c3c5351c3b8f9fec1847b5240256a89846d018bcdd9c3",
     "hardware/lib/esp32_cc1101.pretty/Abracon_ABM8_4Pin_3.2x2.5mm.kicad_mod": "46e9aa35638184b490456c8f2071676846f0c2ac63c607efa8094ae04ee0d878",
     "hardware/lib/esp32_cc1101.pretty/Diodes_TSOT26.kicad_mod": "76df35c9566860d84982a3623d5a357039af42702e7e0f611c71682de70f3097",
-    "hardware/lib/esp32_cc1101.pretty/ESP32-WROOM-32E_NarrowBoard.kicad_mod": "77328dd9eb6ace2d8e5b434fe750b564e162e48e9a84f30af1808b715259e833",
+    "hardware/lib/esp32_cc1101.pretty/ESP32-WROOM-32E_NarrowBoard.kicad_mod": "a5114f32d0555c3d443be38b3132d17d04613616a6496599465cbd4a6d296e22",
     "hardware/lib/esp32_cc1101.pretty/TTM_B0310J50100AHF.kicad_mod": "4de59aa713a3e3ffe21f10771175d70db3bbaa45282f1378d2e15964af73e156",
     "hardware/lib/esp32_cc1101.pretty/pSemi_PE42442_QFN24.kicad_mod": "442c46c2e1428373552c79599769c67a6dad33e9d03341d1b778dc7cc3f0f4a5",
     "hardware/requirements-eda.txt": "ccd1c1fda302fa84412d13c4c2bcf4053d0b5df2bf9301f6f0acdc6d6d9e8044",
     "hardware/route_metrics.py": "cb735209022dbef812efc291704aa72355755cf0ca389eda120f7e5be24b2d25",
-    "hardware/sourcing-jlcpcb.csv": "b2b0e3d1d3c6caec5897806d1581af6d7ba72667ce48f1b4e181b3c4e8b61eda",
+    "hardware/sourcing-jlcpcb.csv": "6d019606d689ab15da1fd1ad16fc3cdf53a90b77e35914b6ebf6af113fc10813",
     "hardware/sym-lib-table": "980d185f33842b19d4197b58f0b63cd4ef4a84d47d39e7e7c60159ea6bc8d90f",
     "reports/power-simulation.json": "12dc96ed228e5de6e0b81d558770025216d08c8b9bb7cd509aeb0bbecbe85f78",
-    "reports/rf-simulation.json": "6fdccc7844298b814c1f3a311990458802e54183ddd30b02192f501cd8a682ca",
+    "reports/rf-simulation.json": "4249b903558949e7124cc26e7abce5ca8e437520261cb19748fbbd29b4777693",
     "simulation/power_input.py": "1fb09d55f1860dcad27397245498d0ebf8b8a60929459732db23e502e2c5e1b2",
-    "simulation/rf_chain.py": "1c855c109eaf023e5a7e959a09ac8bd27714367ad546acb696523bf12ebff5b3",
+    "simulation/rf_chain.py": "05160bc624a9912bc037cea9f65eff8eb8ffad8f658dddd5c498def216d3cf0f",
     "tests/test_connectivity.py": "d7bea6037f6d702998736b4768077e9acdae5763bfca603166b9f0c834e0d8eb",
-    "tests/test_design_checks.py": "ea047b50eb5e6825116529058bfcf131cb04e5eaaf42f5e05ca5c206971fccf3",
+    "tests/test_design_checks.py": "28748a00b42aefb3b55cf723c7b544caa80f6c42de3b8b8201c1276947275dd5",
     "tests/test_erc_exclusions.py": "526ed4e1b8f5e80cbb036c1826514d6af43de9ed77540c3f2d6a6d63dc095387",
-    "tests/test_export_manufacturing.py": "29e70f68c5266df3fb632b7cdd9d4d7cba8bb7058484e22d77e13533c2b51bfd",
+    "tests/test_export_manufacturing.py": "6a073a1ce26ec5f098c8b24eda840252d25f5738d8bae352e267715eaceaac22",
     "tests/test_firmware.py": "f399ef144efaf22280be8dec58448c1433c76bc2d9645854bfeec8ba287f8d72",
     "tests/test_preflight.py": "63c057ba76331711f9d053a69cd1edac9f2451a957e979594ca1168989fdd2bb",
     "tests/test_preflight_revision.py": "2877dc5f2f59817e71568842f58c81ad4f847c64406ec8372d88c7465602b679",
@@ -72,7 +72,7 @@
     "tests/test_route_metrics.py": "3d282e3ea469559e7cd3de97ce74e06e8a01b6533eefeb6202a97a994d243bc4",
     "tools/apply_erc_exclusions.py": "16d717e79f0e6a91bf56206dcbc9cb31b168a21336eed031267e09eea3879716",
     "tools/check_publication.py": "9336d28b57b23ab99dbffdca7d9e702ca9a45fe1273f34d76abce6a34d7bece3",
-    "tools/export_manufacturing.py": "b2147a968cf69d8edc62a48f332317c496f761a94f384cbda0b4094529b8da89",
+    "tools/export_manufacturing.py": "1bdb3592660467ba888972808234270baecd3aff32c3ec97526f732c0894f66a",
     "tools/preflight.py": "c19d18f83ed74b84e5fe0c76228022625a0dcf27603e9b870d4365535dad8a1e",
     "tools/sanitize_netlist_paths.py": "c2e811fec0e7c7e890e33981389b22b396cedeefc93a5906fcb6c9efc1ad042a"
   },
@@ -91,7 +91,7 @@
   "blockers": [],
   "engineering_items": {
     "schema_version": 1,
-    "revision": "A6",
+    "revision": "A7",
     "scope": "Boards for the owner's personal use, bought fully assembled. Closed means the design task is done, not that a built board passed a test. order_checklist items are confirmed on the order form; hardware_validation items on the first board.",
     "items": [
       {
@@ -110,13 +110,13 @@
         "id": "D02",
         "stage": "prototype_release",
         "status": "closed",
-        "summary": "Reset is held by a voltage supervisor; RESET and BOOT buttons work through it.",
+        "summary": "Reset is held by a voltage supervisor, and R14 and C15 filter interference at the ESP32 pin. The RESET button works through the supervisor.",
         "evidence": [
           "hardware/generate_schematic.py",
           "hardware/audit_design.py",
           "docs/design.md"
         ],
-        "acceptance": "U11 releases 12 to 28 ms after the 3.3 V rail is valid."
+        "acceptance": "U11 releases 12 to 28 ms after the 3.3 V rail is valid. R14 keeps the discharge of C15 at 3.3 mA; U11 allows 5 mA."
       },
       {
         "id": "D03",
@@ -158,13 +158,13 @@
         "id": "D06",
         "stage": "prototype_release",
         "status": "closed",
-        "summary": "RF matching starts from a published reference design and is adjusted for this layout by simulation.",
+        "summary": "RF matching and filter values are chosen for this layout by simulation, on the circuit of a published reference design.",
         "evidence": [
           "simulation/rf_chain.py",
           "reports/rf-simulation.json",
           "docs/review.md"
         ],
-        "acceptance": "C42 empty and L40 5.6 nH. Simulated mismatch loss is 0.88 dB or less on all bands for 95 % of the modelled spread. Not a measurement; see H04."
+        "acceptance": "Audit compares every value with the simulated one. Simulated mismatch loss is 0.74 dB or less on all bands for 95 % of the modelled spread, and the second harmonic is held back by 25 dB or more. Not a measurement; see H04."
       },
       {
         "id": "D07",
@@ -182,12 +182,12 @@
         "id": "D08",
         "stage": "prototype_release",
         "status": "closed",
-        "summary": "No via drill touches a solder land, so no filled or capped vias are needed.",
+        "summary": "No via hole is within 0.1 mm of a solder land, so no filled or capped vias are needed. No hole is smaller than 0.3 mm.",
         "evidence": [
           "hardware/esp32-cc1101-multiband.kicad_pcb",
           "hardware/audit_design.py"
         ],
-        "acceptance": "Audit checks every land. Thermal vias under U1 to U5 are normal practice."
+        "acceptance": "Audit checks every land, the hole sizes and the hole count. Ground vias under U1 to U5 are normal practice."
       },
       {
         "id": "D09",
@@ -199,7 +199,7 @@
           "hardware/audit_design.py",
           "docs/design.md"
         ],
-        "acceptance": "Audit checks the pin order. The two share GPIO13 and GPIO22."
+        "acceptance": "Audit checks the pin order and that each printed number is that GPIO. The two share GPIO13 and GPIO22."
       },
       {
         "id": "D10",
@@ -212,7 +212,7 @@
           "hardware/jlcpcb-catalog.csv",
           "hardware/audit_design.py"
         ],
-        "acceptance": "115 of 115 fitted positions. Audit compares each number with the supplier's name for it and each angle with the assembler's drawing. Stock is checked again under M03."
+        "acceptance": "122 of 122 fitted positions. Audit compares each number with the supplier's name for it and each angle with the assembler's drawing. Stock is checked again under M03."
       },
       {
         "id": "D11",
@@ -227,6 +227,18 @@
         "acceptance": "Audit checks both areas. Simulated Wi-Fi loss beside the connector is 2 to 3.5 dB. Not a measurement; see H05."
       },
       {
+        "id": "D12",
+        "stage": "prototype_release",
+        "status": "closed",
+        "summary": "Noise: data lines keep clear of the radio and its crystal, and every chip's capacitors are wired straight to its supply pins.",
+        "evidence": [
+          "hardware/esp32-cc1101-multiband.kicad_pcb",
+          "hardware/audit_design.py",
+          "docs/review.md"
+        ],
+        "acceptance": "Audit measures the copper between each supply pin and its capacitors, 4 mm at most, and how long any data line runs within 0.6 mm of radio copper, 2 mm at most."
+      },
+      {
         "id": "F01",
         "stage": "prototype_release",
         "status": "closed",
@@ -236,7 +248,7 @@
           "firmware/bringup/README.md",
           "tests/test_firmware.py"
         ],
-        "acceptance": "Host tests pass and the firmware compiles. It cannot receive or transmit yet."
+        "acceptance": "Host tests pass, the firmware compiles, and the audit traces its radio pins to the CC1101. It cannot receive or transmit yet."
       },
       {
         "id": "M01",
@@ -256,7 +268,7 @@
         "evidence": [
           "docs/ordering.md"
         ],
-        "acceptance": "Preview orientation matches the table in the ordering guide. U3, U4, U5 and B1 fit their pads even when turned, so look for the dot. Eleven bottom parts; J2 and J3 are through-hole."
+        "acceptance": "Preview orientation matches the table in the ordering guide. U3, U4, U5 and B1 fit their pads even when turned, so look for the dot. Sixteen bottom parts; J2 and J3 are through-hole."
       },
       {
         "id": "M04",
@@ -272,7 +284,7 @@
         "id": "M03",
         "stage": "order_checklist",
         "status": "requires_supplier",
-        "summary": "Confirm live stock; B1 (balun) had none on 2026-12-29 and must be pre-ordered.",
+        "summary": "Confirm live stock; B1 (balun) had none on 2026-12-30 and must be pre-ordered.",
         "evidence": [
           "hardware/sourcing-jlcpcb.csv",
           "docs/ordering.md"
@@ -353,7 +365,7 @@
       "evidence": [
         "docs/ordering.md"
       ],
-      "acceptance": "Preview orientation matches the table in the ordering guide. U3, U4, U5 and B1 fit their pads even when turned, so look for the dot. Eleven bottom parts; J2 and J3 are through-hole."
+      "acceptance": "Preview orientation matches the table in the ordering guide. U3, U4, U5 and B1 fit their pads even when turned, so look for the dot. Sixteen bottom parts; J2 and J3 are through-hole."
     },
     {
       "id": "M04",
@@ -369,7 +381,7 @@
       "id": "M03",
       "stage": "order_checklist",
       "status": "requires_supplier",
-      "summary": "Confirm live stock; B1 (balun) had none on 2026-12-29 and must be pre-ordered.",
+      "summary": "Confirm live stock; B1 (balun) had none on 2026-12-30 and must be pre-ordered.",
       "evidence": [
         "hardware/sourcing-jlcpcb.csv",
         "docs/ordering.md"
@@ -435,7 +447,7 @@
   "erc": {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-30T08:39:45",
+    "date": "2026-12-30T15:38:56",
     "ignored_checks": [
       {
         "description": "Global label only appears once in the schematic",
@@ -462,7 +474,7 @@
     "sheets": [
       {
         "path": "/",
-        "uuid_path": "/f2d91574-ad4a-4b04-9b26-4db2df167882",
+        "uuid_path": "/a0346820-49aa-4e08-add5-5c30b313dbba",
         "violations": []
       }
     ],
@@ -471,7 +483,7 @@
   "candidate_drc": {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-30T08:39:46",
+    "date": "2026-12-30T15:38:57",
     "ignored_checks": [
       {
         "description": "Footprint has no courtyard defined",
@@ -507,7 +519,7 @@
   "erc_native_exclusions": {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-30T08:39:47",
+    "date": "2026-12-30T15:38:58",
     "ignored_checks": [
       {
         "description": "Global label only appears once in the schematic",
@@ -533,7 +545,7 @@
     "sheets": [
       {
         "path": "/",
-        "uuid_path": "/f2d91574-ad4a-4b04-9b26-4db2df167882",
+        "uuid_path": "/a0346820-49aa-4e08-add5-5c30b313dbba",
         "violations": [
           {
             "comment": "A4-LM66100-ST-GND: U10.5 unused open-drain ST intentionally tied to GND per TI LM66100 SLVSEZ8A section 5. Only U10.5/PWR1.1 is excluded. https://www.ti.com/lit/ds/symlink/lm66100.pdf",
@@ -546,7 +558,7 @@
                   "x": 5.2324,
                   "y": 0.4445
                 },
-                "uuid": "d83329e6-d423-4bb1-8187-83b02b7a7b65"
+                "uuid": "5bc75963-2501-418c-8dd9-35d340b81707"
               },
               {
                 "description": "Symbol PWR1 Pin 1 [Power output, Line]",
@@ -554,7 +566,7 @@
                   "x": 1.3462,
                   "y": 0.8255
                 },
-                "uuid": "9492efd0-2758-4339-a8e2-de92490fd3c8"
+                "uuid": "317b35e6-05b0-42c7-81fc-64641843b5cf"
               }
             ],
             "severity": "warning",
@@ -567,7 +579,7 @@
   },
   "artifact_audit": {
     "status": "PASS",
-    "revision": "A6",
+    "revision": "A7",
     "board": "hardware/esp32-cc1101-multiband.kicad_pcb",
     "netlist": "fresh.xml",
     "bom": "hardware/bom.csv",
@@ -755,6 +767,82 @@
       },
       {
         "check": "U7.6 -> MAIN_5V_SLEW",
+        "pass": true
+      },
+      {
+        "check": "U1.1 -> GND",
+        "pass": true
+      },
+      {
+        "check": "U1.2 -> +3V3",
+        "pass": true
+      },
+      {
+        "check": "U1.3 -> ESP_EN_PIN",
+        "pass": true
+      },
+      {
+        "check": "U1.15 -> GND",
+        "pass": true
+      },
+      {
+        "check": "U1.25 -> ESP_IO0",
+        "pass": true
+      },
+      {
+        "check": "U1.34 -> UART_RX_ESP",
+        "pass": true
+      },
+      {
+        "check": "U1.35 -> UART_TX_PIN",
+        "pass": true
+      },
+      {
+        "check": "U1.38 -> GND",
+        "pass": true
+      },
+      {
+        "check": "U1.39 -> GND",
+        "pass": true
+      },
+      {
+        "check": "R14.1 -> ESP_EN",
+        "pass": true
+      },
+      {
+        "check": "R14.2 -> ESP_EN_PIN",
+        "pass": true
+      },
+      {
+        "check": "C15.1 -> ESP_EN_PIN",
+        "pass": true
+      },
+      {
+        "check": "C15.2 -> GND",
+        "pass": true
+      },
+      {
+        "check": "R82.1 -> UART_TX_PIN",
+        "pass": true
+      },
+      {
+        "check": "R82.2 -> UART_TX_ESP",
+        "pass": true
+      },
+      {
+        "check": "R83.1 -> SPI_SCLK_PIN",
+        "pass": true
+      },
+      {
+        "check": "R83.2 -> SPI_SCLK",
+        "pass": true
+      },
+      {
+        "check": "R84.1 -> SPI_MOSI_PIN",
+        "pass": true
+      },
+      {
+        "check": "R84.2 -> SPI_MOSI",
         "pass": true
       },
       {
@@ -1054,11 +1142,11 @@
         "pass": true
       },
       {
-        "check": "J3.6 -> RF_OUT0",
+        "check": "J3.6 -> EXP_GPIO15",
         "pass": true
       },
       {
-        "check": "J3.7 -> RF_OUT1",
+        "check": "J3.7 -> EXP_GPIO5",
         "pass": true
       },
       {
@@ -1194,7 +1282,39 @@
         "pass": true
       },
       {
-        "check": "No capacitor on ESP_EN; supervisor is not asked to discharge old C10",
+        "check": "No capacitor directly on ESP_EN: C15 sits behind R14, which keeps its discharge within the 5 mA of U11",
+        "pass": true
+      },
+      {
+        "check": "Every radio pin number in the firmware reaches the right CC1101 pin",
+        "pass": true
+      },
+      {
+        "check": "J3 pin 4 is GPIO13 of the ESP32",
+        "pass": true
+      },
+      {
+        "check": "J3 pin 5 is GPIO14 of the ESP32",
+        "pass": true
+      },
+      {
+        "check": "J3 pin 6 is GPIO15 of the ESP32",
+        "pass": true
+      },
+      {
+        "check": "J3 pin 7 is GPIO5 of the ESP32",
+        "pass": true
+      },
+      {
+        "check": "J3 pin 8 is GPIO22 of the ESP32",
+        "pass": true
+      },
+      {
+        "check": "J3 pin 9 is GPIO34 of the ESP32",
+        "pass": true
+      },
+      {
+        "check": "J3 pin 10 is GPIO35 of the ESP32",
         "pass": true
       },
       {
@@ -1266,15 +1386,35 @@
         "pass": true
       },
       {
+        "check": "R14 value is 1k",
+        "pass": true
+      },
+      {
+        "check": "C15 value is 10nF",
+        "pass": true
+      },
+      {
+        "check": "R82 value is 330R 1%",
+        "pass": true
+      },
+      {
+        "check": "R83 value is 49.9R 1%",
+        "pass": true
+      },
+      {
+        "check": "R84 value is 49.9R 1%",
+        "pass": true
+      },
+      {
+        "check": "C40 value is 100pF C0G",
+        "pass": true
+      },
+      {
+        "check": "C41 value is 100pF C0G",
+        "pass": true
+      },
+      {
         "check": "C62 value is 100pF C0G",
-        "pass": true
-      },
-      {
-        "check": "C42 value is DNP",
-        "pass": true
-      },
-      {
-        "check": "L40 value is 5.6nH 2%",
         "pass": true
       },
       {
@@ -1295,6 +1435,14 @@
       },
       {
         "check": "D5 value is PESD5V0F1BL",
+        "pass": true
+      },
+      {
+        "check": "The radio simulation covers every matching and filter part",
+        "pass": true
+      },
+      {
+        "check": "Every matching and filter part has the value that was simulated",
         "pass": true
       },
       {
@@ -1806,19 +1954,31 @@
         "pass": true
       },
       {
-        "check": "U3 exposed pad has at least nine direct ground vias",
+        "check": "U2 exposed pad has at least 5 direct ground vias",
         "pass": true
       },
       {
-        "check": "U4 exposed pad has at least nine direct ground vias",
+        "check": "U3 exposed pad has at least 9 direct ground vias",
         "pass": true
       },
       {
-        "check": "No via drill touches a component solder land (exposed pads excepted)",
+        "check": "U4 exposed pad has at least 9 direct ground vias",
+        "pass": true
+      },
+      {
+        "check": "Holes: none under 0.3 mm, no more than 378, and none within 0.1 mm of a solder land (exposed pads excepted)",
+        "pass": true
+      },
+      {
+        "check": "Every supply pin reaches its capacitors through 4 mm of copper or less, with a ground via beside each",
         "pass": true
       },
       {
         "check": "No signal tracks on the In1 ground plane",
+        "pass": true
+      },
+      {
+        "check": "No data line runs more than 2 mm within 0.6 mm of radio or crystal copper",
         "pass": true
       },
       {
@@ -1919,6 +2079,10 @@
       },
       {
         "check": "U1 uses the independently specified land pattern",
+        "pass": true
+      },
+      {
+        "check": "U2 uses the independently specified land pattern",
         "pass": true
       },
       {
@@ -2034,7 +2198,63 @@
         "pass": true
       },
       {
-        "check": "L40 populated BOM part is LQW15AN5N6B80D",
+        "check": "L40 populated BOM part is LQW15AN2N2C10D",
+        "pass": true
+      },
+      {
+        "check": "L41 populated BOM part is LQW15AN10NG00D",
+        "pass": true
+      },
+      {
+        "check": "L52 populated BOM part is LQW15AN10NG00D",
+        "pass": true
+      },
+      {
+        "check": "L45 populated BOM part is LQW15AN5N6B80D",
+        "pass": true
+      },
+      {
+        "check": "L46 populated BOM part is LQW15AN3N6B80D",
+        "pass": true
+      },
+      {
+        "check": "L43 populated BOM part is LQW15AN22NG00D",
+        "pass": true
+      },
+      {
+        "check": "L48 populated BOM part is LQW15AN22NG00D",
+        "pass": true
+      },
+      {
+        "check": "L51 populated BOM part is LQW15AN22NG00D",
+        "pass": true
+      },
+      {
+        "check": "R14 populated BOM part is RC0603FR-071KL",
+        "pass": true
+      },
+      {
+        "check": "C15 populated BOM part is CC0402KRX7R9BB103",
+        "pass": true
+      },
+      {
+        "check": "R82 populated BOM part is RC0603FR-07330RL",
+        "pass": true
+      },
+      {
+        "check": "R83 populated BOM part is RC0402FR-0749R9L",
+        "pass": true
+      },
+      {
+        "check": "R84 populated BOM part is RC0402FR-0749R9L",
+        "pass": true
+      },
+      {
+        "check": "D3 populated BOM part is 19-217/GHC-YR1S2/6T",
+        "pass": true
+      },
+      {
+        "check": "D4 populated BOM part is 19-217/GHC-YR1S2/6T",
         "pass": true
       },
       {
@@ -2128,13 +2348,12 @@
       "U5.6_to_C3.1_mm": 1.24,
       "U7.1_to_C75.1_mm": 2.487,
       "U8.7_to_C71.1_mm": 1.914,
-      "U8.3_to_C74.1_mm": 2.158,
-      "U9.8_to_C72.1_mm": 2.31,
+      "U8.3_to_C74.1_mm": 1.74,
+      "U9.8_to_C72.1_mm": 2.009,
       "U10.1_to_C73.1_mm": 1.668,
       "U11.6_to_C10.1_mm": 1.701,
       "U2.8_to_Y1.1_mm": 3.468,
       "U2.10_to_Y1.3_mm": 3.479,
-      "via_drills_in_solder_lands": [],
       "R79.1_to_U7.1_mm": 7.896,
       "D5.1_to_J2.1_mm": 5.12,
       "buck_bypass_pad_distances_mm": [
@@ -2143,7 +2362,7 @@
       ]
     },
     "parity_mismatches": [],
-    "footprints": 145
+    "footprints": 150
   },
   "route_screens": {
     "status": "PASS_SCREEN_ONLY",
@@ -2187,8 +2406,8 @@
         "to": "U5.7",
         "net": "/VBUS_PROTECTED",
         "assumed_current_A": 0.02,
-        "modeled_R_ohm_at_80C": 0.03362,
-        "modeled_drop_mV": 0.672,
+        "modeled_R_ohm_at_80C": 0.03285,
+        "modeled_drop_mV": 0.657,
         "copper_path_length_mm": 17.249,
         "via_transitions": 2,
         "minimum_trace_width_mm": 0.4
@@ -2198,9 +2417,9 @@
         "to": "U10.1",
         "net": "/MAIN_5V_SLEW",
         "assumed_current_A": 0.5,
-        "modeled_R_ohm_at_80C": 0.01358,
-        "modeled_drop_mV": 6.792,
-        "copper_path_length_mm": 6.249,
+        "modeled_R_ohm_at_80C": 0.01356,
+        "modeled_drop_mV": 6.778,
+        "copper_path_length_mm": 6.235,
         "via_transitions": 1,
         "minimum_trace_width_mm": 0.4
       },
@@ -2242,8 +2461,8 @@
         "to": "U2.4",
         "net": "/+3V3_RF",
         "assumed_current_A": 0.1,
-        "modeled_R_ohm_at_80C": 0.10312,
-        "modeled_drop_mV": 10.312,
+        "modeled_R_ohm_at_80C": 0.10158,
+        "modeled_drop_mV": 10.158,
         "copper_path_length_mm": 33.638,
         "via_transitions": 4,
         "minimum_trace_width_mm": 0.2
@@ -2253,9 +2472,9 @@
         "to": "U2.9",
         "net": "/+3V3_RF",
         "assumed_current_A": 0.1,
-        "modeled_R_ohm_at_80C": 0.0692,
-        "modeled_drop_mV": 6.92,
-        "copper_path_length_mm": 22.709,
+        "modeled_R_ohm_at_80C": 0.06739,
+        "modeled_drop_mV": 6.739,
+        "copper_path_length_mm": 22.619,
         "via_transitions": 4,
         "minimum_trace_width_mm": 0.15
       },
@@ -2264,19 +2483,19 @@
         "to": "U3.16",
         "net": "/+3V3_RF",
         "assumed_current_A": 0.1,
-        "modeled_R_ohm_at_80C": 0.05194,
-        "modeled_drop_mV": 5.194,
-        "copper_path_length_mm": 21.741,
-        "via_transitions": 2,
-        "minimum_trace_width_mm": 0.2
+        "modeled_R_ohm_at_80C": 0.04144,
+        "modeled_drop_mV": 4.144,
+        "copper_path_length_mm": 21.135,
+        "via_transitions": 0,
+        "minimum_trace_width_mm": 0.3
       },
       {
         "from": "FB1.2",
         "to": "U4.16",
         "net": "/+3V3_RF",
         "assumed_current_A": 0.1,
-        "modeled_R_ohm_at_80C": 0.16571,
-        "modeled_drop_mV": 16.571,
+        "modeled_R_ohm_at_80C": 0.16494,
+        "modeled_drop_mV": 16.494,
         "copper_path_length_mm": 41.857,
         "via_transitions": 2,
         "minimum_trace_width_mm": 0.2
@@ -2356,36 +2575,7 @@
       "via_span_mm": 1.6,
       "limitations": "Least-resistance single copper path, parallel paths ignored. Pad/contact spreading, components, cable and ground-return resistance omitted. All layer transitions charged full via-barrel resistance. Clock lengths use pin-center/crystal-center contacts. Not an ampacity/thermal rating or tolerance guarantee."
     },
-    "oscillator_Q1_pad_projected_digital_clearances_under_1mm": [
-      {
-        "net": "/CC1101_CSN",
-        "layer": "F.Cu",
-        "clearance_mm": 0.8421,
-        "start_mm": [
-          24.0575,
-          59.6191
-        ],
-        "end_mm": [
-          22.4384,
-          58.0
-        ],
-        "via": false
-      },
-      {
-        "net": "/CC1101_CSN",
-        "layer": "F.Cu",
-        "clearance_mm": 0.8916,
-        "start_mm": [
-          24.0575,
-          61.3037
-        ],
-        "end_mm": [
-          24.0575,
-          59.6191
-        ],
-        "via": false
-      }
-    ],
+    "oscillator_Q1_pad_projected_digital_clearances_under_1mm": [],
     "digital_copper_projected_under_Q1_pad": [],
     "oscillator_screen_scope": "All copper layers projected onto full rectangular pad envelope; rounded corners ignored conservatively. Ground plane shielding does not waive this screen.",
     "oscillator_guidance_source": "https://www.ti.com/lit/ds/symlink/cc1101.pdf"

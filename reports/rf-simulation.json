@@ -2,100 +2,102 @@
   "kind": "SIMULATION_NOT_MEASUREMENT",
   "borrowed_values": {
     "315": {
-      "mismatch_db": 0.2,
-      "mismatch_p95_db": 0.31,
+      "mismatch_db": 0.21,
+      "mismatch_p95_db": 0.32,
       "total_loss_db": 3.4,
       "return_loss_at_balun_db": 16.0
     },
     "433.92": {
-      "mismatch_db": 0.15,
+      "mismatch_db": 0.14,
       "mismatch_p95_db": 0.36,
       "total_loss_db": 3.56,
-      "return_loss_at_balun_db": 13.2
+      "return_loss_at_balun_db": 13.1
     },
     "868.35": {
-      "mismatch_db": 1.48,
-      "mismatch_p95_db": 1.83,
-      "total_loss_db": 4.14,
-      "return_loss_at_balun_db": 16.3
+      "mismatch_db": 1.45,
+      "mismatch_p95_db": 1.81,
+      "total_loss_db": 4.1,
+      "return_loss_at_balun_db": 16.7
     },
     "915": {
       "mismatch_db": 1.14,
-      "mismatch_p95_db": 1.59,
-      "total_loss_db": 3.82,
-      "return_loss_at_balun_db": 18.3
+      "mismatch_p95_db": 1.58,
+      "total_loss_db": 3.8,
+      "return_loss_at_balun_db": 18.9
     }
   },
   "fitted_values": {
     "315": {
-      "mismatch_db": 0.1,
-      "mismatch_p95_db": 0.21,
-      "total_loss_db": 3.32,
-      "return_loss_at_balun_db": 14.3
+      "mismatch_db": 0.05,
+      "mismatch_p95_db": 0.14,
+      "total_loss_db": 3.27,
+      "return_loss_at_balun_db": 13.9
     },
     "433.92": {
-      "mismatch_db": 0.04,
-      "mismatch_p95_db": 0.21,
-      "total_loss_db": 3.47,
-      "return_loss_at_balun_db": 11.6
+      "mismatch_db": 0.17,
+      "mismatch_p95_db": 0.4,
+      "total_loss_db": 3.13,
+      "return_loss_at_balun_db": 20.4
     },
     "868.35": {
-      "mismatch_db": 0.68,
-      "mismatch_p95_db": 0.88,
-      "total_loss_db": 3.37,
-      "return_loss_at_balun_db": 24.2
+      "mismatch_db": 0.45,
+      "mismatch_p95_db": 0.72,
+      "total_loss_db": 2.84,
+      "return_loss_at_balun_db": 20.8
     },
     "915": {
-      "mismatch_db": 0.45,
-      "mismatch_p95_db": 0.82,
-      "total_loss_db": 3.15,
-      "return_loss_at_balun_db": 33.6
+      "mismatch_db": 0.36,
+      "mismatch_p95_db": 0.74,
+      "total_loss_db": 2.8,
+      "return_loss_at_balun_db": 19.5
     }
   },
   "harmonic_rejection_db": {
     "315": [
-      10.5,
-      16.0
+      29.5,
+      29.8
     ],
     "433.92": [
-      16.5,
-      36.5
+      25.1,
+      42.2
     ],
     "868.35": [
-      9.3,
-      21.3
+      25.5,
+      32.5
     ],
     "915": [
-      11.5,
-      21.2
+      27.4,
+      31.1
     ]
   },
   "wifi_2450_mhz_rejection_db": {
     "315": [
-      27.3
+      53.3
     ],
     "433.92": [
-      63.8
+      74.6
     ],
     "868.35": [
-      20.7
+      33.0
     ],
     "915": [
-      20.7
+      33.0
     ]
   },
   "fitted": {
-    "L40": 5.6,
-    "L41": 6.8,
+    "L40": 2.2,
+    "L41": 10,
     "C44": 1.2,
-    "L42": 10,
-    "L45": 3.6,
+    "L45": 5.6,
     "C45": 8,
-    "L44": 10,
-    "C47": 10,
-    "L48": 15,
-    "C49": 6.2,
-    "L51": 10,
-    "L52": 2.2
+    "L43": 22,
+    "C46": 10,
+    "L46": 3.6,
+    "C47": 1.2,
+    "C48": 8,
+    "L48": 22,
+    "C49": 8,
+    "L51": 22,
+    "L52": 10
   }
 }

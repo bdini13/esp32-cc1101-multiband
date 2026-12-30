@@ -10,7 +10,7 @@ manufacturers' drawings and have not been proven on a built board.
 | `Abracon_ABM8_4Pin_3.2x2.5mm` | Crystal. Pads 1 and 3 are the crystal, 2 and 4 are ground. |
 | `Diodes_TSOT26` | AP63203 converter. |
 | `pSemi_PE42442_QFN24` | Band switch, 4 mm, 0.5 mm pitch, 2.75 mm exposed pad. Four paste windows cover about 58 % of the pad. The board adds nine ground vias between them. |
-| `ESP32-WROOM-32E_NarrowBoard` | KiCad's own ESP32-WROOM-32E pads. Only the keep-out area around the antenna is smaller, so that the antenna connector fits beside it. |
+| `ESP32-WROOM-32E_NarrowBoard` | KiCad's own ESP32-WROOM-32E pads. The keep-out area around the antenna is smaller, so that the antenna connector fits beside it. The ground pad has eight 0.3 mm holes instead of twelve of 0.2 mm, which cost extra. |
 
 J1 (USB-C) and J3 (header) are edited copies of KiCad's footprints, changed only in
 the board file. J1's outline is not printed, because it crosses the board edge. J3

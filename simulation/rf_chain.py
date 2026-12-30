@@ -30,12 +30,16 @@ EPS_EFF = 3.3         # 0.35 mm microstrip on 0.21 mm of FR-4
 LINE = {'wide': 51.0, 'thin': 63.0}   # 0.35 mm and 0.20 mm traces, ohms
 TRACE_LOSS = .76, .00575              # copper and FR-4, dB per metre: fixed part, and per MHz
 
-# Starting values borrowed from the M5Stack Cap CC1101 (nH, pF; 0 = 0 ohm link
-# or not fitted). This board has longer traces, so FITTED changes two of them.
+# Values in nH and pF; 0 = 0 ohm link or not fitted. BORROWED is the published
+# M5Stack Cap CC1101, kept for comparison. FITTED is what this board carries, on
+# the same positions: chosen here for its longer traces, to lose little and to
+# hold back harmonics. audit_design.py compares FITTED with the schematic.
 BORROWED = dict(C42=.6, L40=3.3, C43=0, L41=6.8, C44=1.2, L42=10, L45=3.6, C45=8, L43=0, C46=0, L44=10,
                 L46=0, C47=10, L47=0, C48=0, L48=15, C49=6.2, L49=0,
-                L50=0, C50=0, L51=10, C51=0, C52=0, L52=2.2, C53=0, C54=0)
-FITTED = dict(BORROWED, C42=0, L40=5.6)
+                L50=0, C50=0, L51=10, C51=0, C52=0, L52=2.2, C53=0)
+FITTED = dict(C42=0, L40=2.2, C43=0, L41=10, C44=1.2, L42=0, L45=5.6, C45=8, L43=22, C46=10, L44=0,
+              L46=3.6, C47=1.2, L47=0, C48=8, L48=22, C49=8, L49=0,
+              L50=0, C50=0, L51=22, C51=0, C52=0, L52=10, C53=0)
 NOMINAL = dict(pad=.095, q=45., esr=.25, esl=.35, sw_r=9., sw_c=.25, tvs=.4, sma=.8, via=.7,
                balun_deg=30.)
 
@@ -96,7 +100,7 @@ def chain(mhz, parts, env, path=None):
     path = path or BANDS[mhz][0]
     n.stray(env['sma']); n.line(3.9)                     # SMA pin, RF_SMA under the connector
     n.series(complex(.02, n.w*env['via']*1e-9)); n.line(2.4)  # via, RF_SMA on the top
-    n.stray(env['tvs']); n.pads(1); n.cap('C54'); n.pads(1)
+    n.stray(env['tvs']); n.pads(2)                       # D5, R62, C62
     n.series(n.zcap(100)); n.pads(1); n.cap('C53'); n.pads(1); n.line(1)
     n.ind('L52'); n.pads(1); n.cap('C52'); n.line(15.4)  # RF_COMBINED
     n.switch()                                           # U4

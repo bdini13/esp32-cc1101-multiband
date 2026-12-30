@@ -27,7 +27,7 @@ class ExportTests(unittest.TestCase):
         patch.object(e, 'ROOT', self.root).start()
         for name in ('hardware', 'docs', 'tools'):
             (self.root / name).mkdir()
-        self.board = self.root / 'hardware/A6-routing-candidate.kicad_pcb'
+        self.board = self.root / 'hardware/A7-routing-candidate.kicad_pcb'
         self.parts = {
             'R1': ('R_0402', '10k', 'F.Cu', 'smd'),
             'R2': ('R_0402', '10k', 'B.Cu', 'smd'),
@@ -42,18 +42,18 @@ class ExportTests(unittest.TestCase):
             'MH1': ('MountingHole_2.7mm_M2.5', 'Hole', 'F.Cu', 'exclude_from_bom exclude_from_pos_files'),
         }
         self.write_board()
-        (self.root / 'hardware/A6-routing-candidate.kicad_pro').write_text('{}')
+        (self.root / 'hardware/A7-routing-candidate.kicad_pro').write_text('{}')
         (self.root / 'hardware/design.kicad_sch').write_text('TEST FIXTURE')
         self.metadata = self.root / 'hardware/design-revision.json'
         self.metadata.write_text(json.dumps({
-            'schema_version': 1, 'revision': 'A6', 'board': self.board.name,
+            'schema_version': 1, 'revision': 'A7', 'board': self.board.name,
             'schematic': 'design.kicad_sch', 'engineering_items_file': 'engineering-items.json'}))
         self.ledger = self.root / 'hardware/engineering-items.json'
-        self.ledger.write_text(json.dumps({'schema_version': 1, 'revision': 'A6', 'items': [
+        self.ledger.write_text(json.dumps({'schema_version': 1, 'revision': 'A7', 'items': [
             {'id': 'rf', 'status': 'closed', 'summary': 'TEST FIXTURE ONLY',
              'evidence': [e.COMMISSIONING]}]}))
         self.reviews = self.root / 'hardware/preorder-reviews.json'
-        self.reviews.write_text(json.dumps({'revision': 'A6', 'reviews': [
+        self.reviews.write_text(json.dumps({'revision': 'A7', 'reviews': [
             {'id': name, 'status': 'approved', 'requirement': 'TEST ONLY',
              'reviewer': 'TEST FIXTURE ONLY', 'evidence': 'TEST FIXTURE ONLY'}
             for name in sorted(e.p.REQUIRED_REVIEWS)]}))
@@ -477,9 +477,9 @@ class ExportTests(unittest.TestCase):
         for revision, document in e.COMMISSIONING_BY_REVISION.items():
             with self.subTest(revision=revision):
                 self.assertTrue((root / document).is_file())
-        guide = (root / e.COMMISSIONING_BY_REVISION['A6']).read_text()
+        guide = (root / e.COMMISSIONING_BY_REVISION['A7']).read_text()
         self.assertIn('no jumper', guide)
-        self.assertEqual(set(e.COMMISSIONING_BY_REVISION), {'A6'})
+        self.assertEqual(set(e.COMMISSIONING_BY_REVISION), {'A7'})
 
     def test_boards_must_ship_ready_to_run(self):
         original = [dict(row) for row in self.bom]

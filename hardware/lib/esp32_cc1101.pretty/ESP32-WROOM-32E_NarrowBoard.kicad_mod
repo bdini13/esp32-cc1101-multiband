@@ -425,16 +425,6 @@
 		(zone_connect 2)
 		(uuid "9ba1d427-114b-416b-ae8b-4700160943fe")
 	)
-	(pad "39" thru_hole circle
-		(at -2.9 1.76)
-		(size 0.6 0.6)
-		(drill 0.2)
-		(property pad_prop_heatsink)
-		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
-		(zone_connect 2)
-		(uuid "ce7b7428-c404-4260-9685-16e992f05f8f")
-	)
 	(pad "39" smd rect
 		(at -2.9 2.46)
 		(size 0.9 0.9)
@@ -442,16 +432,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(zone_connect 2)
 		(uuid "e52d4089-e6e0-4c24-b2a5-9c1ed6b1b81a")
-	)
-	(pad "39" thru_hole circle
-		(at -2.9 3.16)
-		(size 0.6 0.6)
-		(drill 0.2)
-		(property pad_prop_heatsink)
-		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
-		(zone_connect 2)
-		(uuid "09bc0902-28f8-44d8-a552-c426fcb93a45")
 	)
 	(pad "39" smd rect
 		(at -2.9 3.86)
@@ -464,7 +444,7 @@
 	(pad "39" thru_hole circle
 		(at -2.2 1.06)
 		(size 0.6 0.6)
-		(drill 0.2)
+		(drill 0.3)
 		(property pad_prop_heatsink)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -474,7 +454,7 @@
 	(pad "39" thru_hole circle
 		(at -2.2 2.46)
 		(size 0.6 0.6)
-		(drill 0.2)
+		(drill 0.3)
 		(property pad_prop_heatsink)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -484,7 +464,7 @@
 	(pad "39" thru_hole circle
 		(at -2.2 3.86)
 		(size 0.6 0.6)
-		(drill 0.2)
+		(drill 0.3)
 		(property pad_prop_heatsink)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -502,7 +482,7 @@
 	(pad "39" thru_hole circle
 		(at -1.5 1.76)
 		(size 0.6 0.6)
-		(drill 0.2)
+		(drill 0.3)
 		(property pad_prop_heatsink)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -520,7 +500,7 @@
 	(pad "39" thru_hole circle
 		(at -1.5 3.16)
 		(size 0.6 0.6)
-		(drill 0.2)
+		(drill 0.3)
 		(property pad_prop_heatsink)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -538,7 +518,7 @@
 	(pad "39" thru_hole circle
 		(at -0.8 1.06)
 		(size 0.6 0.6)
-		(drill 0.2)
+		(drill 0.3)
 		(property pad_prop_heatsink)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -548,7 +528,7 @@
 	(pad "39" thru_hole circle
 		(at -0.8 2.46)
 		(size 0.6 0.6)
-		(drill 0.2)
+		(drill 0.3)
 		(property pad_prop_heatsink)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -558,7 +538,7 @@
 	(pad "39" thru_hole circle
 		(at -0.8 3.86)
 		(size 0.6 0.6)
-		(drill 0.2)
+		(drill 0.3)
 		(property pad_prop_heatsink)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
@@ -573,16 +553,6 @@
 		(zone_connect 2)
 		(uuid "9d3e96e9-c7b8-4be9-a136-ecdf4e373ecf")
 	)
-	(pad "39" thru_hole circle
-		(at -0.1 1.76)
-		(size 0.6 0.6)
-		(drill 0.2)
-		(property pad_prop_heatsink)
-		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
-		(zone_connect 2)
-		(uuid "e4d8df3c-9f3f-492d-82e1-c9b739d671ae")
-	)
 	(pad "39" smd rect
 		(at -0.1 2.46)
 		(size 0.9 0.9)
@@ -590,16 +560,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(zone_connect 2)
 		(uuid "1e3b1760-ba4c-46f1-b4ca-9c34d582b98a")
-	)
-	(pad "39" thru_hole circle
-		(at -0.1 3.16)
-		(size 0.6 0.6)
-		(drill 0.2)
-		(property pad_prop_heatsink)
-		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
-		(zone_connect 2)
-		(uuid "4b46ff6e-d505-4eee-af48-3262617fb004")
 	)
 	(pad "39" smd rect
 		(at -0.1 3.86)

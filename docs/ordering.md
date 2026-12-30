@@ -23,13 +23,13 @@ signed off the exact design. The steps are in
 | Stackup | `JLC04161H-7628` (0.2104 mm prepreg); the layout depends on it |
 | Copper | 1 oz outer, 0.5 oz inner |
 | Finish | ENIG |
-| Smallest via | 0.2 mm hole, 0.5 mm pad |
+| Smallest via | 0.3 mm hole, 0.5 mm pad |
 | Smallest track and gap | 0.15 mm |
 | Via covering | Tented; no filled or capped vias |
 | Assembly service | **Standard.** Economic does not place the ESP32 module |
 | Assembly | Both sides, every listed part |
 | Through-hole parts | J2 (SMA) and J3 (pin header) |
-| Bottom parts | C3, C9, C11, C12, C22, C75, C77, C78, R4, R79, U10 |
+| Bottom parts | C3, C9, C11, C12, C15, C22, C75, C77, C78, R4, R14, R79, R82, R83, R84, U10 |
 | Placement check | Turn on "confirm parts placement" |
 
 **Holding the board.** Standard assembly asks for boards of at least 70 × 70 mm
@@ -38,7 +38,7 @@ with a plain strip, called an edge rail, on two sides
 board is only 28 mm wide, so the assembler has to add rails.
 
 Their [terms](https://jlcpcb.com/help/article/terms-and-conditions-of-jlcpcb-assembly-service)
-also ask for 2.5 mm between parts and the edge. Fifteen parts sit closer to a long
+also ask for 2.5 mm between parts and the edge. Seventeen parts sit closer to a long
 side than that, the nearest at 0.7 mm, because the board is so narrow. Rails are
 meant for this, since they move the edge away from the parts, but expect a question
 about it. Tell them:
@@ -55,11 +55,13 @@ about it. Tell them:
 The alignment marks (fiducials) that the machines need are already on both sides.
 Some are nearer to the edge than the assembler asks for; the rails solve that too.
 
-**Cost.** For five boards, expect about $30 per board in parts plus about $200 in
-assembly fees: set-up for two sides, loading 58 part types, a stencil, fixtures
+**Cost.** For five boards, expect about $29 per board in parts plus about $200 in
+assembly fees: set-up for two sides, loading 56 part types, a stencil, fixtures
 and X-ray. Bare boards, shipping, duty and rail removal are extra. The fees are an
 estimate from the [price list](https://jlcpcb.com/help/article/pcb-assembly-price)
-of 2026-10-22, so go by the quote.
+of 2026-10-22, so go by the quote. The board has 372 holes, none under 0.3 mm, which
+stays below the limits for JLCPCB's
+[extra charges](https://jlcpcb.com/help/article/in-what-cases-will-there-be-charged-extra).
 
 ## 3. Check the placement preview
 
@@ -89,8 +91,8 @@ Look hardest at these:
 
 - **U3, U4, U5 and B1** still fit their pads when turned. Only the pin 1 dot shows
   it.
-- **B1, D3, D4 and Y1**: the drawing for the exact part number was not available, so
-  their corrections come from near-identical parts.
+- **B1 and Y1**: the drawing for the exact part number was not available, so their
+  corrections come from near-identical parts.
 
 Y1 sits at a slant on purpose. Y1, D5, the buttons, resistors, capacitors and
 inductors work either way round.
@@ -98,8 +100,8 @@ inductors work either way round.
 ## 4. Parts
 
 The [sourcing list](../hardware/sourcing-jlcpcb.csv) has a catalogue number,
-stock and price for every part, read on 2026-12-28. The number and name of every
-part were checked again on the supplier's own pages on 2026-12-29.
+stock and price for every part, read on 2026-12-30 from a public copy of the
+supplier's catalogue. Live stock may differ.
 
 - **B1, the balun, had zero stock.** Ask the assembler to pre-order it; DigiKey
   listed about 32,000 on 2026-12-29. Do not substitute it: the footprint and

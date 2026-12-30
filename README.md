@@ -11,7 +11,7 @@ adapter. It replaces a breadboard, two modules and a bundle of jumper wires.
 ![Angled view of the board standing upright: ESP32 module and antenna connector at the top, USB-C at the bottom](docs/images/hero.jpg)
 
 This is a personal, low-volume, AI-assisted project, not a product. The design
-(revision A6) passes its automated checks. **No board has been ordered or tested
+(revision A7) passes its automated checks. **No board has been ordered or tested
 yet**, and the pictures are KiCad renders.
 
 ## What is on it
@@ -56,7 +56,7 @@ talk to the CC1101. It does not receive or transmit.
 <details>
 <summary>Bottom of the board</summary>
 
-![Bottom view: eleven small parts, labelled test points and the header labels](docs/images/bottom.jpg)
+![Bottom view: sixteen small parts, labelled test points and the header labels](docs/images/bottom.jpg)
 
 </details>
 
